@@ -49,14 +49,16 @@ class CoinController extends Controller
             $hashrate = $hashrate / pow(1000, $am);
         }
 
-        $ads = Cache::remember(
-            'algorithm_ads_' . $coin->algorithm->slug,
-            now()->endOfDay(),
-            fn() => $this->getAds(AdCategory::where('name', 'miners')->value('id'))->whereIn('asic_models.id', ViewModel::where('viewable_type', 'asic-model')->select('viewable_id', DB::raw('count(*) as views_count'))
-                ->groupBy('viewable_id')->orderBy('views_count', 'desc')->limit(30)->pluck('viewable_id'))
-                ->join('algorithms', 'algorithms.id', '=', 'asic_models.algorithm_id')->where('algorithms.slug', $coin->algorithm->slug)
-                ->orderByDesc('ads.ordering_id')->limit(14)->get()
-        );
+        if ($coin->algorithm) {
+            $ads = Cache::remember(
+                'algorithm_ads_' . $coin->algorithm->slug,
+                now()->endOfDay(),
+                fn() => $this->getAds(AdCategory::where('name', 'miners')->value('id'))->whereIn('asic_models.id', ViewModel::where('viewable_type', 'asic-model')->select('viewable_id', DB::raw('count(*) as views_count'))
+                    ->groupBy('viewable_id')->orderBy('views_count', 'desc')->limit(30)->pluck('viewable_id'))
+                    ->join('algorithms', 'algorithms.id', '=', 'asic_models.algorithm_id')->where('algorithms.slug', $coin->algorithm->slug)
+                    ->orderByDesc('ads.ordering_id')->limit(14)->get()
+            );
+        }
 
         return view('wiki.coins.show', [
             'coin' => $coin,
@@ -67,7 +69,7 @@ class CoinController extends Controller
             'measurement' => $measurement,
             'difficultyData' => $coin->difficultyData(),
             'rub' => Coin::where('abbreviation', 'RUB')->select('id')->first()?->rate ?? 1,
-            'ads' => $ads,
+            'ads' => $ads ?? [],
             'data' => Cache::get('home_page_data'),
         ]);
     }
