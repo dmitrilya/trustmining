@@ -50,8 +50,8 @@
     </div>
 @else
     <div class="card bg-white/40 dark:bg-slate-900/40 border border-slate-300 dark:border-slate-700 overflow-hidden shadow shadow-logo-color rounded-xl p-2 sm:p-4">
-        <div class="h-full grid grid-cols-1 md:grid-cols-2 lg:grid-cols-7 gap-3 sm:gap-6">
-            <div class="lg:col-span-4 sm:border-r border-slate-300 dark:border-slate-700 sm:pr-6">
+        <div class="h-full grid grid-cols-1 md:grid-cols-2 lg:grid-cols-7 gap-2 md:gap-4">
+            <div class="lg:col-span-4 md:border-r border-slate-300 dark:border-slate-700 md:pr-4">
                 @if (count($hosting->images))
                     <div class="w-full aspect-4/3 overflow-hidden rounded-xl justify-center items-center">
                         <a class="block w-full" href="{{ route('company.hostings', ['user' => $hosting->user->slug]) }}" draggable="false"

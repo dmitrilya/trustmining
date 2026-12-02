@@ -1,10 +1,10 @@
 <div style="min-height: 228px" class="space-y-2 sm:space-y-4">
-    <div class="flex p-1 bg-slate-50 dark:bg-slate-900 rounded-xl w-full max-w-xs mx-auto">
-        <button @click="view = 'day'" :class="view === 'day' ? 'bg-white dark:bg-slate-800 shadow-lg' : 'opacity-80'"
+    <div class="flex p-1 bg-white/80 dark:bg-slate-900/80 rounded-xl w-full max-w-xs mx-auto">
+        <button @click="view = 'day'" :class="view === 'day' ? 'bg-white dark:bg-slate-800 shadow shadow-logo-color' : 'opacity-80'"
             class="flex-1 py-1.5 text-xs text-slate-800 dark:text-slate-200 font-bold rounded-lg transition">{{ __('Day') }}</button>
-        <button @click="view = 'month'" :class="view === 'month' ? 'bg-white dark:bg-slate-800 shadow-lg' : 'opacity-80'"
+        <button @click="view = 'month'" :class="view === 'month' ? 'bg-white dark:bg-slate-800 shadow shadow-logo-color' : 'opacity-80'"
             class="flex-1 py-1.5 text-xs text-slate-800 dark:text-slate-200 font-bold rounded-lg transition">{{ __('Month') }}</button>
-        <button @click="view = 'year'" :class="view === 'year' ? 'bg-white dark:bg-slate-800 shadow-lg' : 'opacity-80'"
+        <button @click="view = 'year'" :class="view === 'year' ? 'bg-white dark:bg-slate-800 shadow shadow-logo-color' : 'opacity-80'"
             class="flex-1 py-1.5 text-xs text-slate-800 dark:text-slate-200 font-bold rounded-lg transition">{{ __('Year') }}</button>
     </div>
 

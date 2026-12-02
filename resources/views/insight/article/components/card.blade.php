@@ -32,9 +32,9 @@
                 'subscribers' => $article->channel->active_subscribers_count,
             ])
             <h3 itemprop="headline"
-                class="mt-1.5 mb-2 sm:mt-2 sm:mb-3 text-xs sm:text-sm font-bold text-slate-800 dark:text-slate-200 h-8 sm:h-10">
+                class="mt-1.5 mb-2 sm:mt-2 sm:mb-3 text-xs sm:text-sm font-bold text-slate-800 dark:text-slate-200 line-clamp-2">
                 {{ $article->title }}</h3>
-            <p itemprop="description" class="text-xs text-slate-600 dark:text-slate-400 h-12">
+            <p itemprop="description" class="text-xs text-slate-600 dark:text-slate-400 line-clamp-3">
                 {{ $article->subtitle }}</p>
         </div>
         <div class="mt-1 xs:mt-2">

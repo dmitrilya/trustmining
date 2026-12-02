@@ -198,11 +198,20 @@
     }
 
     span.term {
-        color: rgb(99 102 241);
+        color: var(--color-amber-600);
         cursor: pointer;
 
         &:hover {
-            color: rgb(79 70 229);
+            color: var(--color-amber-500);
+        }
+    }
+
+    .dark span.term {
+        color: var(--color-amber-400);
+        cursor: pointer;
+
+        &:hover {
+            color: var(--color-amber-500);
         }
     }
 

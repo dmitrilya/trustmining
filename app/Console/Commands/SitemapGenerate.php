@@ -13,9 +13,10 @@ use App\Models\Ad\AdCategory;
 use App\Models\Database\AsicBrand;
 use App\Models\Database\AsicModel;
 use App\Models\Database\GPUBrand;
+use App\Models\Database\Algorithm;
+use App\Models\Database\Coin;
 use App\Models\Blog\BlogArticle;
 use App\Models\Insight\Channel;
-use App\Models\Database\Coin;
 use App\Models\Dictionary\DictionaryCategory;
 use App\Models\Forum\ForumCategory;
 use App\Models\Morph\View;
@@ -89,16 +90,16 @@ class SitemapGenerate extends Command
         $out .= $this->addUrl('metrics');
         $out .= $this->addUrl('metrics/network');
         $out .= $this->addUrl('metrics/coin');
-        foreach (Coin::whereHas('networkHashrates')->select('name')->get() as $coin) {
-            $out .= $this->addUrl('metrics/network/' . strtolower($coin->name) . '/hashrate');
+        foreach (Coin::whereHas('networkHashrates')->select('slug')->get() as $coin) {
+            $out .= $this->addUrl('metrics/network/' . $coin->slug . '/hashrate');
         }
 
-        foreach (Coin::whereHas('networkDifficulties')->select('name')->get() as $coin) {
-            $out .= $this->addUrl('metrics/network/' . strtolower($coin->name) . '/difficulty');
+        foreach (Coin::whereHas('networkDifficulties')->select('slug')->get() as $coin) {
+            $out .= $this->addUrl('metrics/network/' . $coin->slug . '/difficulty');
         }
 
-        foreach (Coin::whereHas('coinRates')->select('name')->get() as $coin) {
-            $out .= $this->addUrl('metrics/coin/' . strtolower($coin->name) . '/rate');
+        foreach (Coin::whereHas('coinRates')->select('slug')->get() as $coin) {
+            $out .= $this->addUrl('metrics/coin/' . $coin->slug . '/rate');
         }
 
         $users = User::whereHas('offices', fn($q) => $q->where('moderation', 'false'))->with([
@@ -112,7 +113,7 @@ class SitemapGenerate extends Command
         foreach ($users as $user) {
             $out .= $this->addUrl('company/' . $user->slug . '/shop');
             if ($user->company && !$user->company->moderation) $out .= $this->addUrl('company/' . $user->slug . '/about', $user->company->updated_at);
-            
+
             $hostings = $user->hostings()->where('moderation', false)->select(['id', 'user_id', 'city_id', 'updated_at'])->get();
             if ($hostings->count()) {
                 $out .= $this->addUrl('company/' . $user->slug . '/hostings', $hostings->sortByDesc('updated_at')->first()->updated_at);
@@ -224,6 +225,16 @@ class SitemapGenerate extends Command
 
         $out .= $this->addUrl('wiki');
         $out .= $this->addUrl('wiki/dictionary');
+        $out .= $this->addUrl('wiki/algorithms');
+        $out .= $this->addUrl('wiki/coins');
+
+        foreach (Algorithm::with(['coins:algorithm_id,slug'])->get() as $algorithm) {
+            $out .= $this->addUrl('wiki/algorithms/' . $algorithm->slug);
+
+            foreach ($algorithm->coins as $coin) {
+                $out .= $this->addUrl('wiki/coins/' . $coin->slug);
+            }
+        }
 
         foreach (DictionaryCategory::with(['dictionaryTerms'])->get() as $category) {
             $out .= $this->addUrl('wiki/dictionary/' . $category->name);

@@ -587,6 +587,17 @@ return [
                 'title' => ':name Algorithm - Detailed Information | TM Wiki',
                 'description' => 'Historical background of :name, mined coins, the best equipment, and other useful information on the TrustMining website'
             ]
+        ],
+
+        'coins' => [
+            'title' => 'Cryptocurrencies Available for Mining | TM Wiki',
+            'description' => 'Discover which coins can be mined using ASICs. Full list of coins, algorithms, live profitability, and calculators on the TrustMining website',
+            'header' => 'Cryptocurrencies for Mining',
+
+            'coin' => [
+                'title' => ':name - Overview & Mining | TM Wiki',
+                'description' => 'Everything about :name cryptocurrency: description, development history, news, network specifications, best ASIC miners, and mining pools on the TrustMining website'
+            ]
         ]
     ],
 

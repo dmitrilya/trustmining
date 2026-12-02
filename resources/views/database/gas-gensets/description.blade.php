@@ -1,9 +1,12 @@
-<div x-data="{ show: false }" class="ql-snow">
+<div x-data="{
+    show: false,
+    fullHeight: '86px'
+}" class="ql-snow">
     <h2 class="font-extrabold tracking-tight text-slate-800 dark:text-slate-200">
         {{ __('Description') }}</h2>
 
-    <div itemprop="description" style="overflow-y: hidden; max-height: 5rem" :style="{ maxHeight: show ? $el.scrollHeight + 'px' : '5rem' }"
-        class="ql-editor mt-5 text-xxs xxs:text-xs sm:text-sm text-slate-600 dark:text-slate-400 transition ease-in-out">
+    <div itemprop="description" style="max-height: 86px" :style="show ? 'max-height: ' + fullHeight : 'max-height: 86px'" x-ref="content"
+        class="ql-editor overflow-hidden! mt-5 text-xxs xxs:text-xs sm:text-sm text-slate-600 dark:text-slate-400 transition-[max-height] duration-500 ease-in-out will-change-[max-height] transform-gpu">
         <p>
             {!! __('gpu_description.text_p1', ['model' => $model->name, 'brand' => $brand->name, 'country' => __($brand->country)]) !!}
         </p>
@@ -81,7 +84,8 @@
         <p>{!! __('gpu_description.text_summary', ['brand' => $brand->name, 'model' => $model->name]) !!}</p>
     </div>
 
-    <button @click="show = !show" class="mt-2 block w-fit ml-auto text-xs xs:text-sm text-indigo-500 hover:text-indigo-600">
+    <button @click="fullHeight = $refs.content.scrollHeight + 'px'; $nextTick(() => { show = !show })"
+        class="mt-2 block w-fit ml-auto text-xs xs:text-sm text-indigo-500 hover:text-indigo-600">
         <span x-text="!show ? '{{ __('Show all') }}' : '{{ __('Hide') }}'"></span>
     </button>
 </div>

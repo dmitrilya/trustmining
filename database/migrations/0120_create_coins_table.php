@@ -16,7 +16,10 @@ return new class extends Migration
         Schema::create('coins', function (Blueprint $table) {
             $table->id();
             $table->string('name');
+            $table->string('slug');
             $table->string('abbreviation');
+            $table->json('caption');
+            $table->json('description');
             $table->foreignId('algorithm_id')->nullable()->constrained()->cascadeOnUpdate();
             $table->unsignedFloat('profit', 12, 8)->nullable();
             $table->unsignedDouble('difficulty', 24, 2)->nullable();
@@ -26,6 +29,13 @@ return new class extends Migration
             $table->boolean('paymentable')->default(false);
             $table->smallInteger('target')->nullable();
             $table->timestamps();
+        });
+
+        Schema::create('coin_rates', function (Blueprint $table) {
+            $table->foreignId('coin_id')->constrained()->cascadeOnUpdate();
+            $table->unsignedFloat('rate', 16, 8);
+            $table->timestamp('created_at')->useCurrent();
+            $table->primary(['coin_id', 'created_at']);
         });
     }
 
@@ -37,5 +47,6 @@ return new class extends Migration
     public function down()
     {
         Schema::dropIfExists('coins');
+        Schema::dropIfExists('coin_rates');
     }
 };

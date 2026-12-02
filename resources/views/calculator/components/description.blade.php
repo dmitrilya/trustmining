@@ -1,9 +1,13 @@
-<div x-data="{ show: false }" class="mt-6 md:mt-0 md:p-2 md:pt-0 lg:p-4 lg:pt-0">
+<div x-data="{
+    show: false,
+    fullHeight: '64px'
+}" class="mt-6 md:mt-0 md:p-2 md:pt-0 lg:p-4 lg:pt-0">
     <h2 class="mb-2 sm:mb-3 font-extrabold tracking-tight text-slate-800 dark:text-slate-200">
         {{ __('Profitability analysis overview') }}
     </h2>
 
-    <div itemprop="description" :class="show ? '' : 'line-clamp-3'" class="ql-editor overflow-hidden! text-xs sm:text-sm text-slate-600 dark:text-slate-400 transition ease-in-out">
+    <div itemprop="description" style="max-height: 64px" :style="show ? 'max-height: ' + fullHeight : 'max-height: 64px'" x-ref="content"
+        class="ql-editor overflow-hidden! text-xs sm:text-sm text-slate-600 dark:text-slate-400 transition-[max-height] duration-500 ease-in-out will-change-[max-height] transform-gpu">
         @php
             $BASE_TARIFF = 5;
             $BASE_UPTIME = 99.7;
@@ -251,7 +255,8 @@
         </p>
     </div>
 
-    <button @click="show = !show" class="mt-2 block w-fit ml-auto text-xs xs:text-sm text-indigo-500 hover:text-indigo-600">
+    <button @click="fullHeight = $refs.content.scrollHeight + 'px'; $nextTick(() => { show = !show })"
+        class="mt-2 block w-fit ml-auto text-xs xs:text-sm text-indigo-500 hover:text-indigo-600">
         <span x-text="!show ? '{{ __('Show all') }}' : '{{ __('Hide') }}'"></span>
     </button>
 </div>

@@ -129,12 +129,12 @@ $webRoutes = function () {
 
         Route::group(['prefix' => 'algorithms'], function () {
             Route::get('/', [AlgorithmController::class, 'index'])->name('algorithms');
-            Route::get('/{algorithm:name}', [AlgorithmController::class, 'show'])->name('algorithm.show');
+            Route::get('/{algorithm:slug}', [AlgorithmController::class, 'show'])->name('algorithm.show');
         });
 
         Route::group(['prefix' => 'coins'], function () {
             Route::get('/', [CoinController::class, 'index'])->name('coins');
-            Route::get('/{coin:name}', [CoinController::class, 'show'])->name('coin.show');
+            Route::get('/{coin:slug}', [CoinController::class, 'show'])->name('coin.show');
         });
     });
 

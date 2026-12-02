@@ -19,6 +19,11 @@ class Coin extends Model
      * @var array<int, string>
      */
     protected $fillable = [
+        'name',
+        'slug',
+        'abbreviation',
+        'caption',
+        'description',
         'profit',
         'difficulty',
         'fee',
@@ -33,6 +38,16 @@ class Coin extends Model
             get: fn() => $this->latestRate?->rate ?? 0,
         );
     }
+
+    /**
+     * The attributes that should be casted to native types.
+     *
+     * @var array
+     */
+    protected $casts = [
+        'caption' => 'array',
+        'description' => 'array',
+    ];
 
     public function algorithm()
     {
