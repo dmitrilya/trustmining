@@ -31,6 +31,7 @@
                         </div>
 
                         <a class="block w-fit ml-auto text-xs sm:text-sm text-indigo-500 hover:text-indigo-600"
+                            aria-label="{{ __('Learn more about') }} {{ $term->name }}"
                             href="{{ route('dictionary.term', ['dictionaryCategory' => $category->name, 'dictionaryTerm' => $term->name]) }}">{{ __('Details') }}</a>
                     </div>
                 @endforeach
