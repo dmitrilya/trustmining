@@ -83,14 +83,14 @@ class MetricsController extends Controller
         $coinNames = $request->coins;
         if (empty($coinNames) || !is_array($coinNames)) return response()->json(['success' => false], 404);
 
-        $coinsModels = Coin::whereIn('abbreviation', $coinNames)->get(['id', 'name', 'abbreviation']);
+        $coinsModels = Coin::whereIn('abbreviation', $coinNames)->get(['id', 'name', 'slug', 'abbreviation']);
         if (!$coinsModels->count()) return response()->json(['success' => false], 404);
 
-        $thirtyDaysAgo = now()->subDays(30)->startOfDay();
+        $threeMonthsAgo = now()->subMonths(3)->startOfDay();
         $responseCoins = [];
 
         foreach ($coinsModels as $coin) {
-            $historyData = $coin->coinRates()->where('created_at', '>=', $thirtyDaysAgo)->select([
+            $historyData = $coin->coinRates()->where('created_at', '>=', $threeMonthsAgo)->select([
                 DB::raw("DATE(created_at) as date"),
                 DB::raw("AVG(rate) as avg_rate")
             ])->groupBy(DB::raw("DATE(created_at)"))->orderBy('date', 'asc')->pluck('avg_rate')->toArray();
@@ -107,13 +107,14 @@ class MetricsController extends Controller
 
             $responseCoins[$coin->abbreviation] = [
                 'name' => $coin->name,
+                'slug' => $coin->slug,
                 'rate' => $coin->rate,
                 'change' => round($changePercent, 2),
                 'history' => $historyData
             ];
         }
 
-        return response()->json(['success' => true, 'coins'   => $responseCoins]);
+        return response()->json(['success' => true, 'coins' => $responseCoins]);
     }
 
     public function difficulty(Request $request, Coin $coin)

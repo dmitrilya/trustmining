@@ -68,7 +68,7 @@ export function prepareRates() {
                     </div>`;
 
                 popover.innerHTML += `
-                    <a class="block w-full no-underline" href="/metrics/coin/${data.name.toLowerCase()}/rate">
+                    <a class="block w-full no-underline" href="/wiki/coins/${data.slug}">
                         <button type="button" class="w-full flex items-center justify-center px-4 py-1.5 rounded-lg font-extrabold text-xxs sm:text-xs text-slate-800 dark:text-slate-200 uppercase tracking-widest shadow hover:shadow-md hover:-translate-y-0.5 focus:outline-none transition ease-in-out duration-100 bg-white/40 dark:bg-slate-900/40 border-0 ring-1 ring-inset ring-slate-300 dark:ring-slate-700 shadow-logo-color hover:shadow-logo-color">
                             ${__('Details')}
                         </button>

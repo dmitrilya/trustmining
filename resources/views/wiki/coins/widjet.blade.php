@@ -65,7 +65,7 @@ $watch('currentTheme', value => {
         }">
     <main>
         <div itemscope itemtype="https://schema.org/ViewAction">
-            <a target="_blank" class="flex items-center mb-4 px-2 lg:px-4" href="{{ route('home') }}">
+            <a target="_blank" class="flex items-center mb-4 px-2 lg:px-4" href="{{ route('coin.show', ['coin' => $coin->slug]) }}">
                 <x-application-logo lang="en" />
                 <h1 class="ml-1.5 text-[0.9rem] font-bold text-slate-800 dark:text-slate-200">
                     {{ $coin->abbreviation }} STAT
