@@ -170,7 +170,7 @@ export var roulette = () => ({
 
             if (response.data.success) {
                 this.wonPrize = response.data.prize;
-                this.timeToSpin = response.data.timeToSpin || 604800;
+                this.timeToSpin = response.data.time_to_spin || 604800;
                 this.updateFormattedTime();
 
                 const container = tape.parentElement;
@@ -194,8 +194,8 @@ export var roulette = () => ({
                     finalIndex = backupIndices.length > 0 ? backupIndices[backupIndices.length - 1] : allMatchingIndices[0];
                 }
 
-                const cardsPerSecond = 10;
-                const animationDurationMs = Math.max(5000, Math.floor((finalIndex / cardsPerSecond) * 1000));
+                const cardsPerSecond = 8;
+                const animationDurationMs = Math.max(5000, Math.min(15000, Math.floor((finalIndex / cardsPerSecond) * 1000)));
 
                 this.animationDuration = animationDurationMs;
 
@@ -215,7 +215,7 @@ export var roulette = () => ({
 
                     this.startTimer();
                     window.dispatchEvent(new CustomEvent('open-modal', { detail: 'roulette_prize' }));
-                }, animationDurationMs + 200);
+                }, animationDurationMs + 500);
             } else {
                 this.isSpinning = false;
                 window.pushToastAlert(response.data.message || __('Request error'), 'error');

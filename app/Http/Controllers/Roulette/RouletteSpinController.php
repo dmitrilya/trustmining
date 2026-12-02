@@ -22,6 +22,9 @@ class RouletteSpinController extends Controller
      */
     public function spin(Request $request): JsonResponse
     {
+        $PERIOD = (int) config('settings.roulette.period', 7);
+        $EXTRA_SPIN_NAME = config('settings.roulette.extra_spin_name');
+
         $user = $request->user();
 
         $deviceUuid = $request->cookie('tm_device_uuid');
@@ -44,7 +47,8 @@ class RouletteSpinController extends Controller
 
         return response()->json([
             'success' => true,
-            'prize' => $prize
+            'prize' => $prize,
+            'time_to_spin' => $prize->name == $EXTRA_SPIN_NAME ? 86400 : 86400 * $PERIOD
         ])->cookie('tm_device_uuid', $deviceUuid, 2628000);
     }
 }

@@ -62,6 +62,7 @@
                     </div>
 
                     <a class="block w-fit ml-auto text-xs sm:text-sm text-indigo-500 hover:text-indigo-600 mt-2 sm:mt-3"
+                        aria-label="{{ __('Learn more about') }} {{ $coin->name }}"
                         href="{{ route('coin.show', ['coin' => $coin->slug]) }}">{{ __('Details') }}</a>
                 </div>
             @endforeach
