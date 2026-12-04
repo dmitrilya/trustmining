@@ -1,4 +1,4 @@
-<div class="bg-white/40 dark:bg-slate-900/40 border border-slate-300 dark:border-slate-700 shadow shadow-logo-color rounded-xl p-2 sm:p-4 lg:p-6">
+<x-block.card class="p-2 sm:p-4 lg:p-6">
     <div class="md:grid grid-cols-5 gap-4 lg:gap-6" x-data="{ rate: 1, profits: {{ $algorithm->max_profit }}, profitNumber: 0, period: 30 }">
         <div class="col-span-2">
             <div class="w-full">
@@ -71,4 +71,4 @@
             </div>
         </div>
     </div>
-</div>
+</x-block.card>

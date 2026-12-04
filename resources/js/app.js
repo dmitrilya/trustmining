@@ -6,7 +6,7 @@ import { modelsData } from './modelsData';
 import { calculatorAlpine } from './calculatorAlpine';
 import { adsStatistics } from './statistics';
 import { roulette } from './roulette';
-import { hashrateConverter } from './hashrate-converter';
+import { hashrateConverter, currencyConverter } from './instruments';
 import { tgAuth } from './tgAuth';
 import { votingWidget } from './voting';
 import { search } from './search';
@@ -55,6 +55,7 @@ document.addEventListener('alpine:init', () => {
     Alpine.data('calculator', calculatorAlpine);
     Alpine.data('roulette', roulette);
     Alpine.data('hashrateConverter', hashrateConverter);
+    Alpine.data('currencyConverter', currencyConverter);
     Alpine.data('tgAuth', tgAuth);
     Alpine.data('adsStatisticsData', adsStatistics);
     Alpine.data('votingWidget', votingWidget);
@@ -110,7 +111,7 @@ window.adjustRate = function (rate, currency = 'usdt') {
     if (currency === 'rub') decimals = numericRate >= 10000 ? 0 : numericRate >= 100 ? 1 : 2;
     else decimals = numericRate >= 5000 ? 1 : numericRate >= 40 ? 2 : numericRate >= 10 ? 4 : 8;
 
-    return new Intl.NumberFormat('en-US', { minimumFractionDigits: decimals, maximumFractionDigits: decimals }).format(numericRate);
+    return new Intl.NumberFormat('en-US', { minimumFractionDigits: decimals, maximumFractionDigits: decimals, useGrouping: false }).format(numericRate);
 }
 
 window.__ = (key) => window.Translations[key] !== undefined ? window.Translations[key] : key;

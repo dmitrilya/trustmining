@@ -30,8 +30,7 @@
         window.buildGraph(r.data.rates, period, 'graph', 'value');
         items = r.data.rates.reverse().splice(0, 91);
     })">
-        <div
-            class="bg-white/40 dark:bg-slate-900/40 border border-slate-300 dark:border-slate-700 overflow-hidden shadow shadow-logo-color rounded-xl p-2 sm:p-4 md:p-6">
+        <x-block.card class="p-2 sm:p-4 lg:p-6">
             <div class="flex justify-between lg:justify-end items-start mb-3 xs:mb-4 lg:mb-6">
                 <div class="bg-slate-100 dark:bg-slate-900 w-7 h-7 sm:w-8 sm:h-8 rounded-md shadow shadow-logo-color cursor-pointer border dark:border-slate-700 flex justify-center items-center lg:hidden"
                     @click="show = !show">
@@ -112,10 +111,15 @@
             </div>
 
             <div id="graph" class="h-100 sm:h-140"></div>
-        </div>
+        </x-block.card>
 
-        <div
-            class="bg-white/40 dark:bg-slate-900/40 border border-slate-300 dark:border-slate-700 overflow-hidden shadow shadow-logo-color rounded-xl mt-4 p-2 sm:p-4 md:p-6">
+        @include('instruments.currency-converter', [
+            'coins' => $converterCoins,
+            'firstFieldCoinIds' => [$coin->id],
+            'secondFieldCoinIds' => $converterCoins->pluck('id'),
+        ])
+
+        <x-block.card class="p-2 sm:p-4 lg:p-6 mt-2 sm:mt-4">
             <div class="grid grid-cols-6 gap-1 sm:gap-3 mb-2 sm:mb-3">
                 <div class="col-span-2 font-bold text-xs sm:text-sm lg:text-base text-slate-500">
                     {{ __('Date') }}</div>
@@ -156,20 +160,12 @@
                     </button>
                 </template>
             </div>
-        </div>
+        </x-block.card>
     </div>
 
-    <section class="mt-4 sm:mt-6 lg:mt-8">
-        <div class="flex items-center justify-between px-4 py-1.5 lg:px-5 lg:py-2 gap-4 mb-2 sm:mb-3">
-            <h2 class="font-extrabold text-xl sm:text-2xl text-slate-800 dark:text-slate-200">
-                {{ __('Miners for') }} {{ $coin->abbreviation }}
-            </h2>
-        </div>
-
-        <div>
-            <x-carousel.carousel :items="$ads" blade="ad.components.card" model="ad" :big="true" />
-        </div>
-    </section>
+    <x-block.titled-section :title="__('Miners for') . ' ' . $coin->abbreviation">
+        <x-carousel.carousel :items="$ads" blade="ad.components.card" model="ad" :big="true" />
+    </x-block.titled-section>
 
     @include('metrics.coin.rate.components.faq')
 </x-metrics-layout>

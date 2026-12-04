@@ -73,6 +73,12 @@ class MetricsController extends Controller
 
         return view('metrics.coin.rate.index', [
             'coin' => $coin,
+            'converterCoins' => Coin::select(['id', 'name', 'abbreviation'])->get()->sortBy(fn($c) => match (strtolower($c->abbreviation)) {
+                'usdt'  => 1,
+                'rub'   => 2,
+                'btc'   => 3,
+                default => 4 . '_' . $c->name,
+            })->values()->append('rate')->makeHidden(['latestRate']),
             'rate' => $latestRate,
             'ads' => $ads
         ]);
