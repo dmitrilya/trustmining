@@ -98,9 +98,7 @@
                     </div>
 
                     <div class="mt-4 mb-6">
-                        <div class="text-xxs xs:text-xs font-bold uppercase tracking-widest text-slate-600 dark:text-slate-400 mb-4 xs:mb-6 text-center">
-                            {{ __('Prizes provided by partners') }}
-                        </div>
+                        <x-font.card-caption class="text-center mb-4 sm:mb-6">{{ __('Prizes provided by partners') }}</x-font.card-caption>
 
                         <div class="grid grid-cols-3 xs:grid-cols-4 md:grid-cols-6 justify-items-center gap-3 xs:gap-4">
                             <template x-for="prize in prizes" :key="prize.id">

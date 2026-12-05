@@ -22,12 +22,12 @@
 }" @roulette-loaded.window="timeToSpin = $event.detail.timeToSpin; initTooltip();" aria-label="{{ __('TM Roulette') }}"
     @click="$dispatch('open-modal', 'roulette')" class="relative inline-flex items-center text-sm text-center focus:outline-none">
     <div class="relative">
-        <div x-show="timeToSpin === 0" class="absolute inset-[-6px] rounded-full pointer-events-none animate-pulse z-0"
+        <div x-show="timeToSpin === 0" class="absolute -inset-1.5 rounded-full pointer-events-none animate-pulse z-0"
             style="background: radial-gradient(circle, rgba(16, 185, 129, 0.45) 0%, rgba(16, 185, 129, 0.15) 25%, rgba(16, 185, 129, 0) 70%);">
         </div>
 
         <svg class="w-5 h-5 opacity-80 hover:opacity-100" aria-hidden="true" viewBox="0 0 20 20"
-            :class="timeToSpin === 0 ? '[animation:spin_10s_linear_infinite] hover:[animation-play-state:paused]' : ''">
+            :class="timeToSpin === 0 ? 'animate-[spin_10s_linear_infinite] hover:[animation-play-state:paused]' : ''">
             <defs>
                 <linearGradient id="logo-gradient" x1="0%" y1="0%" x2="100%" y2="100%">
                     <stop offset="0%" stop-color="#40ff9f" />
@@ -49,9 +49,9 @@
         x-transition:leave-start="opacity-100 translate-y-0 scale-100" x-transition:leave-end="opacity-0 translate-y-2 scale-95"
         class="absolute top-full left-1/2 -translate-x-1/2 mt-3 z-50 w-48 p-4 bg-slate-100/95 dark:bg-slate-900/95 rounded-xl shadow-md shadow-logo-color text-center"
         style="display: none;">
-        <div class="absolute bottom-full left-1/2 -translate-x-1/2 w-3 h-3 rotate-45 bg-slate-100/95 dark:bg-slate-900/95 -mb-[6px] -z-10"></div>
+        <div class="absolute bottom-full left-1/2 -translate-x-1/2 w-3 h-3 rotate-45 bg-slate-100/95 dark:bg-slate-900/95 -mb-1.5 -z-10"></div>
         
-        <div class="relative text-xxs font-black uppercase tracking-widest text-emerald-500 mb-2 flex items-center justify-center gap-2">
+        <div class="relative text-xxs font-black uppercase tracking-widest text-emerald-600 dark:text-emerald-400 mb-2 flex items-center justify-center gap-2">
             <span class="w-1.5 h-1.5 mb-1 rounded-full bg-emerald-500 animate-pulse"></span>
             {{ __('Spin available!') }}
 

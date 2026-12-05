@@ -2,9 +2,7 @@
     <div class="bg-white/40 dark:bg-slate-900/40 border border-slate-300 dark:border-slate-700 shadow-lg shadow-logo-color rounded-xl p-2 sm:p-4 lg:p-6"
         x-data="hashrateConverter('{{ app()->getLocale() }}')">
         <div class="mb-8">
-            <label class="block text-xs font-semibold uppercase tracking-wider text-slate-500 mb-3">
-                {{ __('Select the type of computing power:') }}
-            </label>
+            <x-font.card-caption>{{ __('Select the type of computing power') }}</x-font.card-caption>
             <div class="flex flex-wrap gap-2 p-2 bg-white/40 dark:bg-slate-900/40 border border-slate-300 dark:border-slate-700 rounded-xl">
                 <template x-for="type in types">
                     <button type="button" @click="changeType(type.code)"
@@ -19,9 +17,7 @@
         </div>
 
         <div>
-            <label class="block text-xs font-semibold uppercase tracking-wider text-slate-500 mb-4">
-                {{ __('Enter a value in any field for instant recalculation:') }}
-            </label>
+            <x-font.card-caption>{{ __('Enter a value in any field for instant recalculation') }}</x-font.card-caption>
 
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 lg:gap-4">
                 <template x-for="(prefix, index) in prefixes">

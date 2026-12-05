@@ -20,7 +20,7 @@
         </div>
         <div class="flex items-center ml-2 xl:ml-6">
             <button @click="openedSearch = true; openSearch = !openSearch; if (openSearch) $nextTick(() => document.getElementById('tm_search').focus());"
-                class="mr-4 hidden lg:inline-flex items-center justify-center px-4 py-2 rounded-xl text-sm tracking-wide text-slate-600 dark:text-slate-400 hover:text-indigo-600 dark:hover:text-emerald-400 border border-slate-300 dark:border-slate-700 hover:border-indigo-500 dark:hover:border-emerald-500/50 hover:shadow-md shadow-logo-color transition-all duration-150">
+                class="mr-4 hidden lg:inline-flex items-center justify-center px-4 py-2 rounded-xl text-sm tracking-wider text-slate-600 dark:text-slate-400 hover:text-indigo-600 dark:hover:text-emerald-400 border border-slate-300 dark:border-slate-700 hover:border-indigo-500 dark:hover:border-emerald-500/50 hover:shadow-md shadow-logo-color transition-all duration-150">
                 <svg class="w-3 h-3 mr-2" width="24" height="24" fill="none" viewBox="0 0 24 24">
                     <path stroke="currentColor" stroke-linecap="round" stroke-width="2" d="m21 21-3.5-3.5M17 10a7 7 0 1 1-14 0 7 7 0 0 1 14 0Z" />
                 </svg>
@@ -200,7 +200,7 @@
 
             <button
                 @click="open = false; openedSearch = true; openSearch = !openSearch; if (openSearch) $nextTick(() => document.getElementById('tm_search').focus());"
-                class="mt-2 w-full inline-flex items-center justify-center px-4 py-2 rounded-xl text-sm tracking-wide text-slate-600 dark:text-slate-400 hover:text-indigo-600 dark:hover:text-emerald-400 border border-slate-300 dark:border-slate-700 hover:border-indigo-500 dark:hover:border-emerald-500/50 hover:shadow-md shadow-logo-color transition-all duration-150">
+                class="mt-2 w-full inline-flex items-center justify-center px-4 py-2 rounded-xl text-sm tracking-wider text-slate-600 dark:text-slate-400 hover:text-indigo-600 dark:hover:text-emerald-400 border border-slate-300 dark:border-slate-700 hover:border-indigo-500 dark:hover:border-emerald-500/50 hover:shadow-md shadow-logo-color transition-all duration-150">
                 <svg class="w-3 h-3 mr-2" width="24" height="24" fill="none" viewBox="0 0 24 24">
                     <path stroke="currentColor" stroke-linecap="round" stroke-width="2" d="m21 21-3.5-3.5M17 10a7 7 0 1 1-14 0 7 7 0 0 1 14 0Z" />
                 </svg>

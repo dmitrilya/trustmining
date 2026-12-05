@@ -17,7 +17,7 @@
             <div class="p-2 sm:p-4 rounded-xl border border-slate-300 dark:border-slate-700 flex flex-col justify-between">
                 <div class="flex justify-between items-start gap-4 {{ $factor['type'] === 'threshold' ? 'mb-6' : 'mb-4' }}">
                     <div>
-                        <h3 class="font-bold text-slate-800 dark:text-slate-200 text-sm tracking-wide">
+                        <h3 class="font-bold text-slate-800 dark:text-slate-200 text-sm tracking-wider">
                             {{ __('trustfactor.factors.' . $factor['name'] . '.title') }}
                         </h3>
                         <p class="text-xs text-slate-600 dark:text-slate-400 mt-0.5">

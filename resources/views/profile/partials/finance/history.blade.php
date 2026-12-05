@@ -11,7 +11,7 @@
                         @case('CONFIRMED')
                         @case('AUTHORIZED')
                             <div
-                                class="px-2.5 py-1 bg-emerald-500/10 border border-emerald-500/30 rounded-full text-xxs text-emerald-500 font-black uppercase tracking-wider">
+                                class="px-2.5 py-1 bg-emerald-500/10 border border-emerald-500/30 rounded-full text-xxs text-emerald-600 dark:text-emerald-400 font-black uppercase tracking-wider">
                                 🟢 {{ __('Confirmed') }}
                             </div>
                         @break

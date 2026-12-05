@@ -3,7 +3,7 @@
         <div class="pt-4 pb-4 sm:pb-6">
             <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-6">
                 <div class="space-y-4 w-full">
-                    <div class="text-xs text-slate-500 uppercase tracking-widest mb-4 sm:mb-6">{{ __('Project') }}</div>
+                    <x-font.card-caption class="mb-4 sm:mb-6">{{ __('Project') }}</x-font.card-caption>
 
                     {{-- <div class="group flex items-center">
                         <svg fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"
@@ -152,7 +152,7 @@
                     </div> --}}
                 </div>
                 <div class="space-y-4 w-full">
-                    <div class="text-xs text-slate-500 uppercase tracking-widest mb-4 sm:mb-6">{{ __('Tools') }}</div>
+                    <x-font.card-caption class="mb-4 sm:mb-6">{{ __('Tools') }}</x-font.card-caption>
 
                     {{-- <div class="group flex items-center">
                         <svg fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"

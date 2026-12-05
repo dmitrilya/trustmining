@@ -3,7 +3,7 @@
         <div class="pt-4 pb-4 sm:pb-6">
             <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-6">
                 <div class="space-y-4 w-full">
-                    <div class="text-xs text-slate-500 uppercase tracking-widest mb-4 sm:mb-6">{{ __('ASIC miners') }}</div>
+                    <x-font.card-caption class="mb-4 sm:mb-6">{{ __('ASIC miners') }}</x-font.card-caption>
 
                     <div class="group flex items-center">
                         <svg class="w-4 h-4 lg:w-5 lg:h-5 text-slate-500 mr-2" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" stroke-width="1.5"
@@ -70,7 +70,7 @@
                     </div>
                 </div>
                 <div class="space-y-4 w-full">
-                    <div class="text-xs text-slate-500 uppercase tracking-widest mb-4 sm:mb-6">{{ __('Knowledge Base') }}</div>
+                    <x-font.card-caption class="mb-4 sm:mb-6">{{ __('Knowledge Base') }}</x-font.card-caption>
 
                     <div class="group flex items-center">
                         <svg fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"

@@ -52,7 +52,7 @@
                 </div>
 
                 <div class="text-center mt-2 sm:mt-4 border-2 border-dashed border-slate-300 dark:border-slate-700 p-4 sm:py-6 lg:py-8 rounded-xl">
-                    <span class="text-slate-500 text-sm tracking-wide">{{ __('Income') }}</span>
+                    <x-font.card-caption>{{ __('Income') }}</x-font.card-caption>
                     <div class="text-3xl sm:text-4xl font-black text-slate-800 dark:text-slate-200 mt-1"
                         x-text="Math.round(profits[profitNumber].p * rate * period / {{ $rub }} * 100) / 100 + ' ₽'">
                     </div>

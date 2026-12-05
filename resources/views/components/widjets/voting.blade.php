@@ -11,9 +11,7 @@
 <div {{ $attributes->merge(['class' => $class . ' bg-white/40 dark:bg-slate-900/40 border border-slate-300 dark:border-slate-700 overflow-hidden shadow shadow-logo-color rounded-xl']) }}
     x-data="votingWidget('{{ route('voting.vote', $category->slug()) }}', {{ collect(['Vote' => __('Vote'), 'Growth' => __('Growth'), 'Depreciation' => __('Depreciation'), 'Vote counted' => __('Vote counted'), 'Network error. Please try again' => __('Network error. Please try again')]) }})">
     @if ($category === App\Enums\VotingCategory::coin_rate_prediction)
-        <h2 class="text-xs text-slate-500 uppercase tracking-widest mb-4">
-            {{ $category->name() }} {{ $candidate->abbreviation }}
-        </h2>
+        <x-font.card-caption>{{ $category->name() }} {{ $candidate->abbreviation }}</x-font.card-caption>
 
         @php
             $id = $candidate->id;
@@ -73,13 +71,12 @@
             <div class="grid grid-cols-2 gap-4 text-center relative mt-4">
                 <div class="flex flex-col items-center">
                     <span class="text-2xl font-black text-emerald-600 dark:text-emerald-400" x-text="up">{{ $result->up_votes ?? 0 }}</span>
-                    <span class="text-xxs text-slate-500 uppercase tracking-wider">Прогнозов вверх</span>
-
+                    <span class="text-xxs text-slate-500 uppercase tracking-wider">{{ __('Forecasts up') }}</span>
                 </div>
 
                 <div class="flex flex-col items-center">
                     <span class="text-2xl font-black text-rose-600 dark:text-rose-400" x-text="down">{{ $result->down_votes ?? 0 }}</span>
-                    <span class="text-xxs text-slate-500 uppercase tracking-wider">Прогнозов вниз</span>
+                    <span class="text-xxs text-slate-500 uppercase tracking-wider">{{ __('Forecasts down') }}</span>
                 </div>
 
                 <div
@@ -134,9 +131,7 @@
                 </a>
             </div>
         @else
-            <h2 class="text-xs text-slate-500 uppercase tracking-widest mb-4">
-                {{ $category->name() }}
-            </h2>
+            <x-font.card-caption>{{ $category->name() }}</x-font.card-caption>
         @endif
         <div class="min-w-0 grid grid-cols-1 gap-6{{ isset($candidate) ? ' md:grid-cols-12' : '' }}">
             @if (isset($candidate))
@@ -160,7 +155,7 @@
                 <div
                     class="md:col-span-5 flex flex-col justify-between p-4 bg-white/40 dark:bg-slate-900/40 border border-slate-300 dark:border-slate-700 rounded-xl">
                     <div class="text-center md:text-left">
-                        <h3 class="text-xs text-slate-500 uppercase tracking-widest block">{{ __('Current status of the company') }}</h3>
+                        <x-font.card-caption>{{ __('Current status of the company') }}</x-font.card-caption>
                         <div class="mt-2 flex items-baseline justify-center md:justify-start gap-2">
                             <span class="text-4xl font-extrabold text-indigo-500">#{{ $rank }}</span>
                             <span class="text-sm text-slate-600 dark:text-slate-400">{{ __('place out of') }} {{ $totalParticipants }}</span>
@@ -184,7 +179,7 @@
 
             <div class="{{ isset($candidate) ? 'md:col-span-7 ' : '' }}flex flex-col justify-center">
                 @if ($type == 'block')
-                    <span class="text-xs text-slate-400 uppercase tracking-wider mb-2 block">{{ __('This month\'s leaders') }}</span>
+                    <x-font.card-caption>{{ __('This month\'s leaders') }}</x-font.card-caption>
                 @endif
 
                 <div class="space-y-2">

@@ -1,8 +1,5 @@
-<div x-data="{ show: false }"
-    class="transition p-2 sm:p-3 bg-white/40 dark:bg-slate-900/40 border border-slate-300 dark:border-slate-700 shadow shadow-logo-color rounded-xl">
-    <h2 class="text-xxs sm:text-xs text-slate-500 uppercase tracking-widest mb-4 lg:mb-6">
-        {{ __('Brands') }}
-    </h2>
+<x-block.card class="p-2 sm:p-3" x-data="{ show: false }">
+    <x-font.card-caption>{{ __('Brands') }}</x-font.card-caption>
 
     <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-2 gap-2">
         @foreach ($asicBrands->slice(0, 6) as $asicBrand)
@@ -28,4 +25,4 @@
 
     <button @click="show = !show;" class="text-sm mt-3 text-indigo-500 hover:text-indigo-600"
         x-text="!show ? '{{ __('Show all') }}' : '{{ __('Hide') }}'"></button>
-</div>
+</x-block.card>

@@ -88,9 +88,7 @@ $watch('currentTheme', value => {
 
                         @if ($hashrate)
                             <div class="text-right">
-                                <h2 class="text-xxs sm:text-xs text-slate-500 uppercase tracking-widest mb-1">
-                                    {{ __('Current hashrate') }}
-                                </h2>
+                                <x-font.card-caption>{{ __('Current hashrate') }}</x-font.card-caption>
                                 <div class="text-base xs:text-lg sm:text-xl font-black text-slate-800 dark:text-slate-200">
                                     {{ number_format($hashrate) }} <span class="text-xs font-medium text-slate-500">{{ $measurement }}/s</span>
                                 </div>
@@ -115,9 +113,7 @@ $watch('currentTheme', value => {
                         <div
                             class="md:col-span-2 flex flex-col justify-between border border-slate-300 dark:border-slate-700 rounded-xl shadow shadow-logo-color p-2 sm:p-4">
                             <div>
-                                <h2 class="text-xxs sm:text-xs text-slate-500 uppercase tracking-widest mb-1">
-                                    {{ __('Current difficulty') }}
-                                </h2>
+                                <x-font.card-caption>{{ __('Current difficulty') }}</x-font.card-caption>
                                 <span class="text-xl xs:text-2xl lg:text-3xl font-black text-slate-800 dark:text-slate-200 break-all">
                                     {{ number_format($difficultyData['lastDifficulty']->difficulty) }}
                                 </span>
@@ -133,9 +129,7 @@ $watch('currentTheme', value => {
                                 class="md:col-span-3 flex flex-col justify-between gap-2 sm:gap-4 border border-slate-300 dark:border-slate-700 shadow shadow-logo-color rounded-xl p-2 sm:p-4">
                                 <div class="flex justify-between gap-2 pb-2">
                                     <div style="max-width: 60%">
-                                        <h2 class="text-xxs sm:text-xs text-slate-500 uppercase tracking-widest mb-1">
-                                            {{ __('Difficulty prediction') }}
-                                        </h2>
+                                        <x-font.card-caption>{{ __('Difficulty prediction') }}</x-font.card-caption>
                                         <span
                                             class="text-2xl xs:text-4xl lg:text-5xl font-black {{ $difficultyData['prediction'] > 0 ? 'text-green-500' : 'text-red-600 dark:text-red-400' }}">
                                             {{ $difficultyData['prediction'] > 0 ? '+' : '' }}{{ $difficultyData['prediction'] }}%
@@ -144,10 +138,7 @@ $watch('currentTheme', value => {
 
                                     <div class="text-right flex-1 flex flex-col justify-between">
                                         <div>
-                                            <h2
-                                                class="text-xxs sm:text-xs text-slate-500 uppercase tracking-widest mb-1">
-                                                {{ __('Blocks before recalculation') }}
-                                            </h2>
+                                            <x-font.card-caption>{{ __('Blocks before recalculation') }}</x-font.card-caption>
                                             <div class="flex items-baseline justify-end gap-1">
                                                 <span class="xs:text-lg sm:text-xl font-bold text-slate-800 dark:text-slate-200">
                                                     {{ $difficultyData['lastDifficulty']->need_blocks }}

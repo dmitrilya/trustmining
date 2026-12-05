@@ -9,8 +9,7 @@
         <x-slot name="i">
             <a
                 href="{{ route('support', ['tab' => 'chat', 'message' => __('Hello! Our company is offering a roulette prize draw. We are giving away... conditions are...')]) }}">
-                <x-buttons.secondary-button
-                    class="bg-secondary-gradient dark:text-slate-800">{{ __('Start draw') }}</x-buttons.secondary-button>
+                <x-buttons.secondary-button class="bg-secondary-gradient dark:text-slate-800">{{ __('Start draw') }}</x-buttons.secondary-button>
             </a>
         </x-slot>
     @endif
@@ -21,10 +20,7 @@
                 $startDate = $prize->activated_at;
                 $endDate = $prize->deactivated_at ?? now();
 
-                $totalSiteSpinsInPeriod = \App\Models\Roulette\RouletteSpin::whereBetween('created_at', [
-                    $startDate,
-                    $endDate,
-                ])->count();
+                $totalSiteSpinsInPeriod = \App\Models\Roulette\RouletteSpin::whereBetween('created_at', [$startDate, $endDate])->count();
 
                 $allPrizeSpins = $prize->rouletteSpins;
                 $authorizedSpins = $allPrizeSpins->whereNotNull('user_id');
@@ -49,7 +45,7 @@
                         </div>
                     @else
                         <div
-                            class="px-2.5 py-1 bg-emerald-500/10 border border-emerald-500/30 rounded-full text-xxs text-emerald-500 font-black uppercase tracking-wider">
+                            class="px-2.5 py-1 bg-emerald-500/10 border border-emerald-500/30 rounded-full text-xxs text-emerald-600 dark:text-emerald-400 font-black uppercase tracking-wider">
                             🟢 {{ __('Launched') }}
                         </div>
                     @endif
@@ -66,51 +62,33 @@
                         {{ $prize->deactivated_at ? $prize->deactivated_at->format('d.m.Y H:i') : __('present time') }}
                     </div>
 
-                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-2">
-                        <div
-                            class="flex flex-col justify-between bg-slate-50 dark:bg-slate-900/40 border border-slate-300 dark:border-slate-700/80 p-3 rounded-xl text-center">
-                            <span class="block text-xxs font-bold text-slate-500 uppercase tracking-wider mb-1">1.
-                                {{ __('Spins in the period') }}</span>
-                            <span
-                                class="text-lg font-black text-slate-600 dark:text-slate-400 font-mono">{{ $totalSiteSpinsInPeriod }}</span>
-                        </div>
+                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 mt-2">
+                        <x-block.card class="text-center p-2 sm:p-3">
+                            <x-font.card-caption :sm="true">{{ __('Spins in the period') }}</x-font.card-caption>
+                            <span class="text-lg font-black text-slate-600 dark:text-slate-400 font-mono">{{ $totalSiteSpinsInPeriod }}</span>
+                        </x-block.card>
 
-                        <div
-                            class="flex flex-col justify-between bg-slate-50 dark:bg-slate-900/40 border border-slate-300 dark:border-slate-700/80 p-3 rounded-xl text-center">
-                            <span class="block text-xxs font-bold text-slate-500 uppercase tracking-wider mb-1">2.
-                                {{ __('Prize drops') }}</span>
-                            <span class="text-lg font-black text-indigo-500 font-mono">
-                                {{ $allPrizeSpins->count() }}
-                            </span>
-                        </div>
+                        <x-block.card class="text-center p-2 sm:p-3">
+                            <x-font.card-caption :sm="true">{{ __('Prize drops') }}</x-font.card-caption>
+                            <span class="text-lg font-black text-indigo-500 font-mono">{{ $allPrizeSpins->count() }}</span>
+                        </x-block.card>
 
-                        <div
-                            class="flex flex-col justify-between bg-slate-50 dark:bg-slate-900/40 border border-slate-300 dark:border-slate-700/80 p-3 rounded-xl text-center">
-                            <span class="block text-xxs font-bold text-slate-500 uppercase tracking-wider mb-1">3.
-                                {{ __('Authorized') }}</span>
-                            <span class="text-lg font-black text-indigo-500 font-mono">
-                                {{ $authorizedSpins->count() }}
-                            </span>
-                        </div>
+                        <x-block.card class="text-center p-2 sm:p-3">
+                            <x-font.card-caption :sm="true">{{ __('Authorized') }}</x-font.card-caption>
+                            <span class="text-lg font-black text-indigo-500 font-mono">{{ $authorizedSpins->count() }}</span>
+                        </x-block.card>
 
-                        <div
-                            class="flex flex-col justify-between bg-slate-50 dark:bg-slate-900/40 border border-slate-300 dark:border-slate-700/80 p-3 rounded-xl text-center">
-                            <span class="block text-xxs font-bold text-slate-500 uppercase tracking-wider mb-1">4.
-                                {{ __('With TG binding') }}</span>
-                            <span class="text-lg font-black text-emerald-500 font-mono">
-                                {{ $withTgIdSpins->count() }}
-                            </span>
-                        </div>
+                        <x-block.card class="text-center p-2 sm:p-3">
+                            <x-font.card-caption :sm="true">{{ __('With TG binding') }}</x-font.card-caption>
+                            <span class="text-lg font-black text-emerald-500 font-mono">{{ $withTgIdSpins->count() }}</span>
+                        </x-block.card>
                     </div>
 
                     <div class="flex justify-end mt-2">
-                        <button type="button"
-                            data-url="{{ route('roulette.download-results', ['roulettePrize' => $prize->id]) }}"
+                        <button type="button" data-url="{{ route('roulette.download-results', ['roulettePrize' => $prize->id]) }}"
                             class="download-tg-ids inline-flex items-center gap-2 px-3 py-2 bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700/80 border border-slate-300 dark:border-slate-700 text-slate-600 dark:text-slate-400 font-bold text-xs uppercase tracking-wider rounded-lg transition shadow cursor-pointer">
-                            <svg class="w-4 h-4 text-slate-500" fill="none" stroke="currentColor" stroke-width="2"
-                                viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round"
-                                    d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path>
+                            <svg class="w-4 h-4 text-slate-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path>
                             </svg>
                             <span>{{ __('Download') }} TG ID ({{ $withTgIdSpins->pluck('user.tg_id')->unique()->count() }})</span>
                         </button>

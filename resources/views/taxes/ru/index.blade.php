@@ -228,7 +228,8 @@
                                         Осуществление предпринимательской деятельности без государственной регистрации или без специального разрешения
                                         (включения в реестр). Наказывается наложением административного штрафа <strong
                                             class="text-slate-800 dark:text-slate-200">до 1 000 000 рублей</strong> для юридических лиц с возможностью <strong
-                                            class="text-rose-600 dark:text-rose-400">принудительной конфискации</strong> всего вычислительного оборудования (АСИКов, ферм, блоков
+                                            class="text-rose-600 dark:text-rose-400">принудительной конфискации</strong> всего вычислительного оборудования
+                                        (АСИКов, ферм, блоков
                                         питания).
                                     </p>
                                 </div>
@@ -321,8 +322,8 @@
                                 <div>
                                     <div class="flex items-center justify-between mb-2 sm:mb-4">
                                         <span
-                                            class="text-xs font-bold uppercase tracking-wider px-2.5 py-1 rounded-lg bg-emerald-500/10 border border-emerald-500/30 text-emerald-600 dark:text-emerald-400">Этап
-                                            №2</span>
+                                            class="text-xs font-bold uppercase tracking-wider px-2.5 py-1 rounded-lg bg-emerald-500/10 border border-emerald-500/30 text-emerald-600 dark:text-emerald-400">
+                                            Этап №2</span>
                                         <span class="text-xs text-slate-500">Конвертация в фиат</span>
                                     </div>
                                     <h4 class="text-base font-bold text-slate-800 dark:text-slate-200 mb-2">
@@ -533,8 +534,7 @@
                                     расходов</strong>, непосредственно связанных с этой деятельностью.
                             </p>
 
-                            <div
-                                class="bg-blue-500/10 border border-blue-500/30 p-2 sm:p-4 rounded-xl text-xs md:text-sm">
+                            <div class="bg-blue-500/10 border border-blue-500/30 p-2 sm:p-4 rounded-xl text-xs md:text-sm">
                                 <h4 class="font-bold text-blue-600 dark:text-blue-400 text-base mb-4">
                                     <span class="inline mr-1 sm:mr-2">📋</span> Какие расходы физлицо может официально вычесть из доходов
                                 </h4>
@@ -567,8 +567,7 @@
                         <div
                             class="bg-white/40 dark:bg-slate-900/40 border border-slate-300 dark:border-slate-700 rounded-xl p-2 sm:p-4 shadow-md shadow-logo-color">
                             <div class="sm:flex items-center gap-3 mb-2 sm:mb-3">
-                                <span
-                                    class="px-2 py-1 rounded-lg bg-blue-500/10 text-blue-600 dark:text-blue-400 font-bold text-xs whitespace-nowrap">Кейс
+                                <span class="px-2 py-1 rounded-lg bg-blue-500/10 text-blue-600 dark:text-blue-400 font-bold text-xs whitespace-nowrap">Кейс
                                     А</span>
                                 <h3 class="scroll-mt-135 xl:scroll-mt-36 inline text-base font-bold text-slate-800 dark:text-slate-200">
                                     Майнер в «зеленой зоне» с крупной прибылью
@@ -612,11 +611,9 @@
                         <div
                             class="bg-white/40 dark:bg-slate-900/40 border border-slate-300 dark:border-slate-700 rounded-xl p-2 sm:p-4 shadow-md shadow-logo-color">
                             <div class="sm:flex items-center gap-3 mb-2 sm:mb-3">
-                                <span
-                                    class="px-2 py-1 rounded-lg bg-blue-500/10 text-blue-600 dark:text-blue-400 font-bold text-xs whitespace-nowrap">Кейс
+                                <span class="px-2 py-1 rounded-lg bg-blue-500/10 text-blue-600 dark:text-blue-400 font-bold text-xs whitespace-nowrap">Кейс
                                     Б</span>
-                                <h3
-                                    class="scroll-mt-135 xl:scroll-mt-36 inline text-base font-bold text-slate-800 dark:text-slate-200">
+                                <h3 class="scroll-mt-135 xl:scroll-mt-36 inline text-base font-bold text-slate-800 dark:text-slate-200">
                                     Расходы на электроэнергию перекрывают доход (Убыточный майнинг)
                                 </h3>
                             </div>
@@ -655,8 +652,7 @@
                         <div
                             class="bg-white/40 dark:bg-slate-900/40 border border-slate-300 dark:border-slate-700 rounded-xl p-2 sm:p-4 shadow-md shadow-logo-color">
                             <div class="sm:flex items-center gap-3 mb-2 sm:mb-3">
-                                <span
-                                    class="px-2 py-1 rounded-lg bg-blue-500/10 text-blue-600 dark:text-blue-400 font-bold text-xs whitespace-nowrap">Кейс
+                                <span class="px-2 py-1 rounded-lg bg-blue-500/10 text-blue-600 dark:text-blue-400 font-bold text-xs whitespace-nowrap">Кейс
                                     В</span>
                                 <h3 class="scroll-mt-135 xl:scroll-mt-36 inline text-base font-bold text-slate-800 dark:text-slate-200">
                                     Продажа намайненной монеты (Работа Этапа №2)
@@ -671,13 +667,11 @@
                                 </p>
 
                                 <div class="grid grid-cols-1 lg:grid-cols-2 gap-2 sm:gap-4">
-                                    <div
-                                        class="p-2 sm:p-4 bg-emerald-500/10 border border-emerald-500/30 rounded-xl text-xs md:text-sm">
+                                    <div class="p-2 sm:p-4 bg-emerald-500/10 border border-emerald-500/30 rounded-xl text-xs md:text-sm">
                                         <span class="font-bold text-emerald-600 dark:text-emerald-400 block mb-1">Сценарий 1: Курс монеты вырос</span>
                                         <p class="mb-2">Майнер продал свой 0.1 BTC позже на бирже за <strong class="text-slate-800 dark:text-slate-200">700
                                                 000 ₽</strong>.</p>
-                                        <div
-                                            class="font-mono bg-white dark:bg-slate-950 p-2 rounded-lg border border-emerald-500/30 space-y-1">
+                                        <div class="font-mono bg-white dark:bg-slate-950 p-2 rounded-lg border border-emerald-500/30 space-y-1">
                                             <p>Доход Этапа 2 = 700 000 ₽ − 500 000 ₽</p>
                                             <p>База налога = 200 000 ₽ (Прибыль)</p>
                                             <p>НДФЛ (13%) = 200 000 ₽ × 13% = <strong class="text-emerald-600">26 000 ₽</strong></p>
@@ -749,7 +743,8 @@
                                 </h4>
                                 <p class="text-xs md:text-sm text-slate-600 dark:text-slate-400">
                                     Если ИП вел майнинг на УСН, налоговая инспекция при проверке аннулирует право на спецрежим <strong
-                                        class="text-rose-600 dark:text-rose-400">задним числом с начала квартала</strong>, в котором была совершена первая операция по добыче.
+                                        class="text-rose-600 dark:text-rose-400">задним числом с начала квартала</strong>, в котором была совершена первая
+                                    операция по добыче.
                                     Предпринимателю принудительно начислят налоги по ОСНО, пени и штраф в размере 20% от неуплаченной суммы на основании
                                     <a target="_blank" class="inline text-indigo-500 hover:text-indigo-600 underline"
                                         href="https://www.consultant.ru/document/cons_doc_LAW_19671/1bab8cfd8c4da82e8af44f7ebcbfa1716bac9586/">ст. 122 НК
@@ -815,7 +810,8 @@
                                         </h4>
                                         <p class="text-xs md:text-sm text-slate-600 dark:text-slate-400">
                                             Если оборудование размещается в дата-центре, необходим договор с оператором майнинговой инфраструктуры. В вычет идут
-                                            ежемесячные акты комплексного обслуживания и счета-фактуры. <strong class="text-rose-600 dark:text-rose-400">Критически
+                                            ежемесячные акты комплексного обслуживания и счета-фактуры. <strong
+                                                class="text-rose-600 dark:text-rose-400">Критически
                                                 важно:</strong> сам дата-центр должен состоять в официальном реестре операторов ФНС, иначе расходы снимут.
                                         </p>
                                     </div>
@@ -936,7 +932,8 @@
                                     Поскольку конечная операция освобождена от НДС, организация <strong
                                         class="underline font-medium text-slate-800 dark:text-slate-200">теряет право на налоговый вычет</strong> по входящему
                                     НДС. Весь НДС, предъявленный вам энергосбытовыми компаниями за электричество, арендодателями или поставщиками оборудования
-                                    при покупке АСИКов, <strong class="text-rose-600 dark:text-rose-400 font-bold">нельзя вернуть из бюджета</strong>. Этот налог в полном объеме
+                                    при покупке АСИКов, <strong class="text-rose-600 dark:text-rose-400 font-bold">нельзя вернуть из бюджета</strong>. Этот
+                                    налог в полном объеме
                                     включается в стоимость приобретаемых товаров, работ и услуг (<a
                                         class="inline text-indigo-500 hover:text-indigo-600 underline"
                                         href="https://www.consultant.ru/document/cons_doc_LAW_28165/7e99d9a14446e1adf556f812066034a9091e0cc4/"
@@ -1231,7 +1228,8 @@
                                 доходы и расходы. Согласно актуальной редакции <a class="inline text-indigo-500 hover:text-indigo-600 underline"
                                     target="_blank"
                                     href="https://www.consultant.ru/document/cons_doc_LAW_19671/dfdebc3924e7af2bdd0afedcf17a119a7e191b07/">подпункта 8 пункта 1
-                                    статьи 23 НК РФ</a>, минимальный срок хранения первичной документации составляет <strong class="text-rose-600 dark:text-rose-400 font-bold">5
+                                    статьи 23 НК РФ</a>, минимальный срок хранения первичной документации составляет <strong
+                                    class="text-rose-600 dark:text-rose-400 font-bold">5
                                     лет</strong>.
                             </p>
 
@@ -1377,19 +1375,22 @@
                                         <tr>
                                             <td class="p-2 sm:p-3 font-medium text-slate-800 dark:text-slate-200">Физические лица</td>
                                             <td class="p-2 sm:p-3">Декларация 3-НДФЛ</td>
-                                            <td class="p-2 sm:p-3 text-rose-600 dark:text-rose-400 font-semibold">До 30 апреля года, следующего за отчетным</td>
+                                            <td class="p-2 sm:p-3 text-rose-600 dark:text-rose-400 font-semibold">До 30 апреля года, следующего за отчетным
+                                            </td>
                                             <td class="p-2 sm:p-3">До 15 июля года, следующего за отчетным</td>
                                         </tr>
                                         <tr>
                                             <td class="p-2 sm:p-3 font-medium text-slate-800 dark:text-slate-200">ИП на ОСНО</td>
                                             <td class="p-2 sm:p-3">Декларация 3-НДФЛ + Учет вычетов в КУДиР</td>
-                                            <td class="p-2 sm:p-3 text-rose-600 dark:text-rose-400 font-semibold">До 30 апреля года, следующего за отчетным</td>
+                                            <td class="p-2 sm:p-3 text-rose-600 dark:text-rose-400 font-semibold">До 30 апреля года, следующего за отчетным
+                                            </td>
                                             <td class="p-2 sm:p-3">Авансы - до 28 числа месяца после отчетного квартала. Итог - до 15 июля.</td>
                                         </tr>
                                         <tr>
                                             <td class="p-2 sm:p-3 font-medium text-slate-800 dark:text-slate-200">Юридические лица</td>
                                             <td class="p-2 sm:p-3">Декларация по налогу на прибыль (ст. 289 НК РФ)</td>
-                                            <td class="p-2 sm:p-3 text-rose-600 dark:text-rose-400 font-semibold">Ежеквартально/ежемесячно (до 25 числа месяца после
+                                            <td class="p-2 sm:p-3 text-rose-600 dark:text-rose-400 font-semibold">Ежеквартально/ежемесячно (до 25 числа месяца
+                                                после
                                                 отчетного периода)</td>
                                             <td class="p-2 sm:p-3">Авансовые платежи вносятся ежемесячно или ежеквартально (строго до 28 числа)</td>
                                         </tr>

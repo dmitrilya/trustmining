@@ -1,9 +1,7 @@
 <template x-if="openedSearch">
     <div x-show="openSearch" x-collapse class="w-full overflow-hidden">
         <div class="pt-4 pb-4 sm:pb-6" x-data="search()">
-            <h2 class="text-xs text-slate-500 uppercase tracking-widest mb-4">
-                {{ __('SEARCH BY TRUSTMINING') }}
-            </h2>
+            <x-font.card-caption>{{ __('SEARCH BY TRUSTMINING') }}</x-font.card-caption>
 
             <div
                 class="group relative flex items-center max-w-sm p-3 mt-1 w-full rounded-xl shadow shadow-logo-color border-0 ring-1 ring-inset! ring-slate-300 dark:ring-slate-700 focus:ring-indigo-500 dark:focus:ring-emerald-500/50 focus:outline-none">

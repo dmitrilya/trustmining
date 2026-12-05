@@ -82,11 +82,6 @@
             </p>
         </div>
 
-        @include('layouts.components.search', [
-            'border' => 'px-4 py-2.5 rounded-md border-2',
-            'searchBlock' => 'max-w-lg mx-auto',
-        ])
-
         {{-- <div class="max-w-sm lg:max-w-xl mx-auto pt-12 md:pt-16">
             <p class="text-center text-2xl sm:text-3xl lg:text-5xl text-slate-800 dark:text-slate-200 font-bold">
                 {{ __('Subscription') }}</p>

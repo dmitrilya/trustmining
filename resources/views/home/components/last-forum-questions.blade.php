@@ -1,8 +1,5 @@
-<div
-    class="bg-white/40 dark:bg-slate-900/40 border border-slate-300 dark:border-slate-700 overflow-hidden shadow shadow-logo-color rounded-xl">
-    <h2 class="p-2 sm:p-3 text-xxs sm:text-xs text-slate-500 uppercase tracking-widest lg:mb-2">
-        {{ __('Latest forum questions') }}
-    </h2>
+<x-block.card class="overflow-hidden">
+    <x-font.card-caption class="p-2 sm:p-3">{{ __('Latest forum questions') }}</x-font.card-caption>
 
     <div class="divide-y divide-slate-300 dark:divide-slate-700">
         @foreach ($forumQuestions as $forumQuestion)
@@ -39,4 +36,4 @@
             </a>
         @endforeach
     </div>
-</div>
+</x-block.card>

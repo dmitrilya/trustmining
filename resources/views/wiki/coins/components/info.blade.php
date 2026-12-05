@@ -13,9 +13,7 @@
 
         @if ($hashrate)
             <div class="text-right">
-                <h2 class="text-xxs sm:text-xs text-slate-500 uppercase tracking-widest mb-1">
-                    {{ __('Current hashrate') }}
-                </h2>
+                <x-font.card-caption>{{ __('Current hashrate') }}</x-font.card-caption>
                 <div class="text-base xs:text-lg sm:text-xl lg:text-2xl font-black text-slate-800 dark:text-slate-200">
                     {{ number_format($hashrate) }} <span class="text-xs font-medium text-slate-500">{{ $measurement }}/s</span>
                 </div>

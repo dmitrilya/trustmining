@@ -1,7 +1,5 @@
 <div class="p-3 bg-white/40 dark:bg-slate-900/40 border border-slate-300 dark:border-slate-700 shadow shadow-logo-color rounded-xl ">
-    <h2 class="text-xs text-slate-500 uppercase tracking-widest mb-6">
-        {{ __('Definition of the day') }}
-    </h2>
+    <x-font.card-caption>{{ __('Definition of the day') }}</x-font.card-caption>
 
     @php
         $dayOfYear = now()->dayOfYear;

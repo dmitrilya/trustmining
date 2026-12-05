@@ -57,9 +57,7 @@
         <div
             class="md:col-span-2 bg-white/40 dark:bg-slate-900/40 p-2 sm:p-4 rounded-xl border border-slate-300 dark:border-slate-700 shadow flex flex-col justify-between">
             <div>
-                <h2 class="text-xxs sm:text-xs text-slate-500 uppercase tracking-widest mb-1.5">
-                    {{ __('Current difficulty') }}
-                </h2>
+                <x-font.card-caption>{{ __('Current difficulty') }}</x-font.card-caption>
                 <span class="text-xl xs:text-2xl lg:text-3xl font-black text-slate-800 dark:text-slate-200 break-all">
                     {{ number_format($difficulty->difficulty) }}
                 </span>
@@ -75,9 +73,7 @@
                 class="md:col-span-3 bg-white/40 dark:bg-slate-900/40 p-2 sm:p-4 rounded-xl border border-slate-300 dark:border-slate-700 shadow flex flex-col justify-between gap-2 sm:gap-4">
                 <div class="flex justify-between gap-2 border-b border-slate-300 dark:border-slate-700 pb-2">
                     <div style="max-width: 60%">
-                        <h2 class="text-xxs sm:text-xs text-slate-500 uppercase tracking-widest mb-1.5">
-                            {{ __('Difficulty prediction') }}
-                        </h2>
+                        <x-font.card-caption>{{ __('Difficulty prediction') }}</x-font.card-caption>
                         <span class="text-2xl xs:text-4xl lg:text-5xl font-black {{ $prediction > 0 ? 'text-green-500' : 'text-red-600 dark:text-red-400' }}">
                             {{ $prediction > 0 ? '+' : '' }}{{ $prediction }}%
                         </span>
@@ -85,9 +81,7 @@
 
                     <div class="text-right flex-1 flex flex-col justify-between">
                         <div>
-                            <h2 class="text-xxs sm:text-xs text-slate-500 uppercase tracking-widest mb-1.5">
-                                {{ __('Blocks before recalculation') }}
-                            </h2>
+                            <x-font.card-caption>{{ __('Blocks before recalculation') }}</x-font.card-caption>
                             <div class="flex items-baseline justify-end gap-1">
                                 <span class="xs:text-lg sm:text-xl font-bold text-slate-800 dark:text-slate-200">
                                     {{ $difficulty->need_blocks }}
@@ -129,8 +123,7 @@
 
             <div class="grid grid-cols-2 xs:grid-cols-4 gap-2 lg:gap-4">
                 <div class="bg-white/40 dark:bg-slate-900/40 p-2 lg:p-4 rounded-xl border border-slate-300 dark:border-slate-700 text-center shadow">
-                    <span class="text-xxs sm:text-xs text-slate-600 dark:text-slate-400 block tracking-wider uppercase mb-1 lg:mb-2">
-                        30 {{ __('days') }}
+                    <x-font.card-caption>30 {{ __('days') }}</x-font.card-caption>
                     </span>
                     <span class="sm:text-lg lg:text-xl xl:text-2xl font-bold tracking-tight"
                         x-text="diff30d ? (diff30d > 0 ? '+' + diff30d : diff30d) + '%' : '...'" :class="diff30d > 0 ? 'text-green-500' : 'text-red-600 dark:text-red-400'">
@@ -138,27 +131,21 @@
                 </div>
 
                 <div class="bg-white/40 dark:bg-slate-900/40 p-2 lg:p-4 rounded-xl border border-slate-300 dark:border-slate-700 text-center shadow">
-                    <span class="text-xxs sm:text-xs text-slate-600 dark:text-slate-400 block tracking-wider uppercase mb-1 lg:mb-2">
-                        90 {{ __('days') }}
-                    </span>
+                    <x-font.card-caption>90 {{ __('days') }}</x-font.card-caption>
                     <span class="sm:text-lg lg:text-xl xl:text-2xl font-bold tracking-tight"
                         x-text="diff90d ? (diff90d > 0 ? '+' + diff90d : diff90d) + '%' : '...'" :class="diff90d > 0 ? 'text-green-500' : 'text-red-600 dark:text-red-400'">
                     </span>
                 </div>
 
                 <div class="bg-white/40 dark:bg-slate-900/40 p-2 lg:p-4 rounded-xl border border-slate-300 dark:border-slate-700 text-center shadow">
-                    <span class="text-xxs sm:text-xs text-slate-600 dark:text-slate-400 block tracking-wider uppercase mb-1 lg:mb-2">
-                        180 {{ __('days') }}
-                    </span>
+                    <x-font.card-caption>180 {{ __('days') }}</x-font.card-caption>
                     <span class="sm:text-lg lg:text-xl xl:text-2xl font-bold tracking-tight"
                         x-text="diff180d ? (diff180d > 0 ? '+' + diff180d : diff180d) + '%' : '...'" :class="diff180d > 0 ? 'text-green-500' : 'text-red-600 dark:text-red-400'">
                     </span>
                 </div>
 
                 <div class="bg-white/40 dark:bg-slate-900/40 p-2 lg:p-4 rounded-xl border border-slate-300 dark:border-slate-700 text-center shadow">
-                    <span class="text-xxs sm:text-xs text-slate-600 dark:text-slate-400 block tracking-wider uppercase mb-1 lg:mb-2">
-                        1 {{ __('year') }}
-                    </span>
+                    <x-font.card-caption>1 {{ __('year') }}</x-font.card-caption>
                     <span class="sm:text-lg lg:text-xl xl:text-2xl font-bold tracking-tight"
                         x-text="diff1y ? (diff1y > 0 ? '+' + diff1y : diff1y) + '%' : '...'" :class="diff1y > 0 ? 'text-green-500' : 'text-red-600 dark:text-red-400'">
                     </span>

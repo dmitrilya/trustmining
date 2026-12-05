@@ -101,7 +101,7 @@
 
             <div class="order-1 col-span-2 grid gap-4 sm:gap-6 grid-cols-1 xs:grid-cols-2 md:grid-cols-3">
                 <div class="space-y-2 order-1">
-                    <div class="text-xs text-slate-500 uppercase tracking-widest">{{ __('To the buyer') }}</div>
+                    <x-font.card-caption>{{ __('To the buyer') }}</x-font.card-caption>
                     {{-- <a class="block w-max under text-sm text-slate-800 dark:text-slate-200"
                     href="{{ route('companies') }}">{{ __('Companies') }}</a> --}}
                     <a class="block w-max under text-sm text-slate-800 dark:text-slate-200"
@@ -131,7 +131,7 @@
                 </div>
 
                 <div class="space-y-2 order-3 md:order-2">
-                    <div class="text-xs text-slate-500 uppercase tracking-widest">{{ __('To the seller') }}</div>
+                    <x-font.card-caption>{{ __('To the seller') }}</x-font.card-caption>
                     <a class="block w-max under text-sm text-slate-800 dark:text-slate-200"
                         href="{{ route('support', ['tab' => 'chat']) }}">{{ __('Write to support') }}</a>
                     <a class="block w-max under text-sm text-slate-800 dark:text-slate-200" href="{{ route('api.doc') }}">{{ __('API') }}</a>

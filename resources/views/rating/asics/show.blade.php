@@ -58,9 +58,9 @@
         </x-breadcrumbs.breadcrumbs>
 
         <div class="bg-white/40 dark:bg-slate-900/40 border border-slate-300 dark:border-slate-700 shadow-lg shadow-logo-color rounded-xl p-2 sm:p-4 lg:p-6">
-            <h2 class="text-xxs sm:text-xs text-slate-500 uppercase tracking-widest mb-1.5 sm:mb-3 lg:mb-4">
+            <x-font.card-caption>
                 {{ $filterType ? __('meta.rating.asics.filters.best', ['prefix' => __("meta.rating.asics.types.$type.best_prefix")]) : __("meta.rating.asics.types.$type.best") }}
-            </h2>
+            </x-font.card-caption>
 
             <div class="mx-auto md:grid md:grid-cols-3 md:grid-rows-[auto,auto,1fr] md:gap-x-8">
                 <div class="md:col-span-2 md:border-r border-slate-300 dark:border-slate-700 md:pr-8">
@@ -81,12 +81,13 @@
                             <div class="mt-2 sm:mt-3 grid grid-cols-1 xs:grid-cols-2 gap-2 sm:gap-4">
                                 <div class="p-2 sm:p-4 lg:p-6 rounded-xl relative z-0 bg-slate-900 dark:bg-slate-800 shadow-lg overflow-hidden">
                                     <div class="relative z-10">
-                                        <span class="text-slate-400 text-xxs xxs:text-xs font-bold uppercase tracking-widest">{{ __('Profit per day') }}</span>
+                                        <x-font.card-caption>{{ __('Profit per day') }}</x-font.card-caption>
                                         <div class="mt-2 flex items-baseline gap-2">
                                             <span class="text-xl sm:text-3xl font-black"
                                                 :class="sortedModels[0].netProfit > 1 ? 'text-emerald-500' : 'text-red-600 dark:text-red-400'"
                                                 x-text="sortedModels[0].netProfit"></span>
-                                            <span class="font-bold" :class="sortedModels[0].netProfit > 1 ? 'text-emerald-500' : 'text-red-600 dark:text-red-400'">USDT</span>
+                                            <span class="font-bold"
+                                                :class="sortedModels[0].netProfit > 1 ? 'text-emerald-500' : 'text-red-600 dark:text-red-400'">USDT</span>
                                         </div>
                                         <p class="text-slate-400 text-xs mt-1 sm:mt-2"
                                             x-text="'≈' + Math.round(sortedModels[0].netProfit / rub * 100) / 100 + '₽'"></p>
@@ -106,7 +107,7 @@
 
                                 <div
                                     class="p-2 sm:p-4 lg:p-6 rounded-xl bg-white dark:bg-slate-300 border border-slate-300 dark:border-slate-700 shadow overflow-hidden">
-                                    <span class="text-slate-500 text-xxs xxs:text-xs font-bold uppercase tracking-widest">{{ __('Payback') }}</span>
+                                    <x-font.card-caption>{{ __('Payback') }}</x-font.card-caption>
                                     <div class="mt-2">
                                         <span class="text-xl sm:text-3xl font-black text-slate-800"
                                             x-text="sortedModels[0].payback != 99999 ? sortedModels[0].v.p ? Math.round(sortedModels[0].payback) : '{{ __('No data') }}' : '∞'"></span>
@@ -117,8 +118,10 @@
                                     <template x-if="sortedModels[0].v.p">
                                         <div class="mt-1 sm:mt-1.5 w-fit px-1 xs:px-2 py-0.5 rounded text-xxs xxs:text-xs font-bold uppercase tracking-tighter"
                                             :class="{
-                                                'bg-rose-500/10 text-rose-600 dark:text-rose-400': sortedModels[0].payback > 1460 || sortedModels[0].payback == 99999,
-                                                'bg-amber-500/10 text-amber-600 dark:text-amber-400': sortedModels[0].payback > 730 && sortedModels[0].payback <= 1460,
+                                                'bg-rose-500/10 text-rose-600 dark:text-rose-400': sortedModels[0].payback > 1460 || sortedModels[0].payback ==
+                                                    99999,
+                                                'bg-amber-500/10 text-amber-600 dark:text-amber-400': sortedModels[0].payback > 730 && sortedModels[0]
+                                                    .payback <= 1460,
                                                 'bg-emerald-500/10 text-emerald-500': sortedModels[0].payback <= 730,
                                             }">
                                             <span

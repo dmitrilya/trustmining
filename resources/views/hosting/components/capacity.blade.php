@@ -28,27 +28,21 @@
 
         <div class="grid grid-cols-3 gap-2 text-center">
             <div class="p-2 bg-white/40 dark:bg-slate-900/40 border border-slate-300 dark:border-slate-700 rounded-xl">
-                <div class="block text-xxs xs:text-xs uppercase tracking-wider text-slate-500 mb-1">
-                    {{ __('Total') }}
-                </div>
+                <x-font.card-caption :sm="true">{{ __('Total') }}</x-font.card-caption>
                 <div class="xs:text-lg sm:text-xl lg:text-2xl font-mono text-slate-800 dark:text-slate-200">
                     {{ number_format($total / 1000, 1, '.', ' ') }} <span class="text-xs font-semibold text-slate-500">{{ __('MW') }}</span>
                 </div>
             </div>
 
             <div class="p-2 bg-white/40 dark:bg-slate-900/40 border border-slate-300 dark:border-slate-700 rounded-xl">
-                <div class="block text-xxs xs:text-xs uppercase tracking-wider text-slate-500 mb-1">
-                    {{ __('Occupied') }}
-                </div>
+                <x-font.card-caption :sm="true">{{ __('Occupied') }}</x-font.card-caption>
                 <div class="xs:text-lg sm:text-xl lg:text-2xl font-mono text-rose-600 dark:text-rose-400">
                     {{ number_format($occupied / 1000, 1, '.', ' ') }} <span class="text-xs font-semibold text-slate-500">{{ __('MW') }}</span>
                 </div>
             </div>
 
             <div class="p-2 bg-white/40 dark:bg-slate-900/40 border border-slate-300 dark:border-slate-700 rounded-xl">
-                <div class="block text-xxs xs:text-xs uppercase tracking-wider text-slate-500 mb-1">
-                    {{ __('Free') }}
-                </div>
+                <x-font.card-caption :sm="true">{{ __('Free') }}</x-font.card-caption>
                 <div class="xs:text-lg sm:text-xl lg:text-2xl font-mono text-emerald-600 dark:text-emerald-400">
                     {{ number_format($free / 1000, 1, '.', ' ') }} <span class="text-xs font-semibold text-slate-500">{{ __('MW') }}</span>
                 </div>

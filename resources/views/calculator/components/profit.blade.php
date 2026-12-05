@@ -10,7 +10,7 @@
 
     <div>
         <div class="text-center">
-            <span class="text-slate-500 text-sm tracking-wide">{{ __('Net Profit') }}</span>
+            <x-font.card-caption>{{ __('Net Profit') }}</x-font.card-caption>
             <div class="text-3xl sm:text-4xl lg:text-5xl font-black text-slate-800 dark:text-slate-200 mt-1"
                 x-text="dailyProfit + (currency == 'RUB' ? ' ₽' : ' USDT')">
             </div>
@@ -39,7 +39,7 @@
         </div>
 
         <div class="mt-6">
-            <div class="flex justify-between text-xs font-extrabold uppercase">
+            <div class="flex justify-between text-xs font-extrabold uppercase tracking-wider">
                 <span class="text-emerald-500">
                     {{ __('Income') }}
                     <template x-if="firmware && firmware.f > 0">
@@ -70,7 +70,7 @@
 
         <template x-if="taxEnabled">
             <div class="mt-6 bg-white/40 dark:bg-slate-900/40 border border-slate-300 dark:border-slate-700 rounded-xl p-2 sm:p-4 shadow-md shadow-logo-color">
-                <div class="text-slate-500 text-sm tracking-wide mb-2 text-center">{{ __('Tax calculation') }} {{ __('per day') }}</div>
+                <x-font.card-caption>{{ __('Tax calculation') }} {{ __('per day') }}</x-font.card-caption>
                 <div class="font-mono text-slate-800 dark:text-slate-200 text-xs sm:text-sm tracking-tight" x-html="taxHelp">
                 </div>
                 <div class="mt-2 text-xxs text-slate-500">*{{ __('Tax calculation can be disabled in additional settings') }}</div>

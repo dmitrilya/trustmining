@@ -8,8 +8,7 @@
     <div
         class="p-2 sm:p-4 lg:p-6 rounded-xl relative z-0 bg-slate-900 dark:bg-slate-800 shadow-lg overflow-hidden">
         <div class="relative z-10">
-            <span
-                class="text-slate-400 text-xxs xxs:text-xs font-bold uppercase tracking-widest">{{ __('Profit per day') }}</span>
+            <x-font.card-caption>{{ __('Profit per day') }}</x-font.card-caption>
             <div class="mt-2 flex items-baseline gap-2">
                 <span class="text-xl sm:text-3xl font-black"
                     :class="profit - expense * tariff > 1 ? 'text-emerald-500' : 'text-red-600 dark:text-red-400'">
@@ -37,7 +36,7 @@
 
     <div
         class="p-2 sm:p-4 lg:p-6 rounded-xl bg-white dark:bg-slate-300 border border-slate-300 dark:border-slate-700 shadow overflow-hidden">
-        <span class="text-slate-500 text-xxs xxs:text-xs font-bold uppercase tracking-widest">{{ __('Payback') }}</span>
+        <x-font.card-caption>{{ __('Payback') }}</x-font.card-caption>
         <div class="mt-2">
             <span class="text-xl sm:text-3xl font-black text-slate-800"
                 x-text="payback != '∞' ? payback != 0 ? Math.round(payback) : '{{ __('No data') }}' : '∞'"></span>

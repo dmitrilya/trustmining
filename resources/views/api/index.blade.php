@@ -39,15 +39,15 @@
                 </div>
 
                 <div class="bg-slate-50 dark:bg-slate-800/50 border border-slate-300 dark:border-slate-700 rounded-lg p-4 text-xs space-y-3">
-                    <div class="text-slate-500 font-semibold uppercase tracking-wider text-xxs">{{ __('Required HTTP Headers') }}</div>
+                    <x-font.card-caption>{{ __('Required HTTP Headers') }}</x-font.card-caption>
                     <div class="space-y-1">
-                        <div class="text-emerald-500 font-bold">Authorization:</div>
+                        <div class="text-emerald-600 dark:text-emerald-400 font-bold">Authorization:</div>
                         <div class="bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 p-2 rounded-md text-slate-600 dark:text-slate-400">
                             Bearer 1|plainTextTokenValue...
                         </div>
                     </div>
                     <div class="space-y-1">
-                        <div class="text-emerald-500 font-bold">Accept:</div>
+                        <div class="text-emerald-600 dark:text-emerald-400 font-bold">Accept:</div>
                         <div class="bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 p-2 rounded-md text-slate-600 dark:text-slate-400">
                             application/json
                         </div>
@@ -63,7 +63,7 @@
 
             <div class="border-t border-slate-300 dark:border-slate-700 pt-8 space-y-6">
                 <div class="flex flex-wrap items-center gap-3">
-                    <span class="bg-amber-500/10 text-slate-200 text-xs font-bold px-2.5 py-1.5 rounded-md uppercase tracking-wide">GET</span>
+                    <span class="bg-amber-500 text-slate-200 text-xs font-bold px-2.5 py-1.5 rounded-md uppercase">GET</span>
                     <code class="text-sm font-bold text-slate-800 dark:text-slate-200">/api/v1/ads/get</code>
                     <span class="text-slate-600 dark:text-slate-400 text-sm">— {{ __('Getting a list of ASIC miner ads') }}</span>
                 </div>
@@ -165,30 +165,30 @@
   <span class="text-indigo-400">"ads"</span>: [
     {
       <span class="text-indigo-400">"id"</span>: 1045,
-      <span class="text-indigo-400">"name"</span>: <span class="text-emerald-500">"Bitmain Antminer S19 Pro 110Th"</span>,
-      <span class="text-indigo-400">"office"</span>: <span class="text-emerald-500">"{{ __('Moscow') }}"</span>,
+      <span class="text-indigo-400">"name"</span>: <span class="text-emerald-600 dark:text-emerald-400">"Bitmain Antminer S19 Pro 110Th"</span>,
+      <span class="text-indigo-400">"office"</span>: <span class="text-emerald-600 dark:text-emerald-400">"{{ __('Moscow') }}"</span>,
       <span class="text-indigo-400">"props"</span>: {
-        <span class="text-indigo-400">"condition"</span>: <span class="text-emerald-500">"used"</span>,
-        <span class="text-indigo-400">"availability"</span>: <span class="text-emerald-500">"in_stock"</span>,
+        <span class="text-indigo-400">"condition"</span>: <span class="text-emerald-600 dark:text-emerald-400">"used"</span>,
+        <span class="text-indigo-400">"availability"</span>: <span class="text-emerald-600 dark:text-emerald-400">"in_stock"</span>,
         <span class="text-indigo-400">"warranty"</span>: 3,
         <span class="text-indigo-400">"waiting"</span>: <span class="text-indigo-500">null</span>
       },
       <span class="text-indigo-400">"price"</span>: 145000,
-      <span class="text-indigo-400">"coin"</span>: <span class="text-emerald-500">"rub"</span>,
+      <span class="text-indigo-400">"coin"</span>: <span class="text-emerald-600 dark:text-emerald-400">"rub"</span>,
       <span class="text-indigo-400">"with_vat"</span>: <span class="text-indigo-500">false</span>,
       <span class="text-indigo-400">"hidden"</span>: <span class="text-indigo-500">false</span>
     },
     {
       <span class="text-indigo-400">"id"</span>: 1046,
-      <span class="text-indigo-400">"name"</span>: <span class="text-emerald-500">"MicroBT Whatsminer M50 120Th"</span>,
+      <span class="text-indigo-400">"name"</span>: <span class="text-emerald-600 dark:text-emerald-400">"MicroBT Whatsminer M50 120Th"</span>,
       <span class="text-indigo-400">"props"</span>: {
-        <span class="text-indigo-400">"condition"</span>: <span class="text-emerald-500">"new"</span>,
-        <span class="text-indigo-400">"availability"</span>: <span class="text-emerald-500">"preorder"</span>,
+        <span class="text-indigo-400">"condition"</span>: <span class="text-emerald-600 dark:text-emerald-400">"new"</span>,
+        <span class="text-indigo-400">"availability"</span>: <span class="text-emerald-600 dark:text-emerald-400">"preorder"</span>,
         <span class="text-indigo-400">"warranty"</span>: <span class="text-indigo-500">null</span>,
         <span class="text-indigo-400">"waiting"</span>: 14
       },
       <span class="text-indigo-400">"price"</span>: 1850,
-      <span class="text-indigo-400">"coin"</span>: <span class="text-emerald-500">"usdt"</span>,
+      <span class="text-indigo-400">"coin"</span>: <span class="text-emerald-600 dark:text-emerald-400">"usdt"</span>,
       <span class="text-indigo-400">"with_vat"</span>: <span class="text-indigo-500">true</span>,
       <span class="text-indigo-400">"hidden"</span>: <span class="text-indigo-500">false</span>
     }
@@ -200,7 +200,7 @@
 
             <div class="border-t border-slate-300 dark:border-slate-700 pt-8 space-y-6">
                 <div class="flex flex-wrap items-center gap-3">
-                    <span class="bg-amber-500/10 text-slate-200 text-xs font-bold px-2.5 py-1.5 rounded-md uppercase tracking-wide">POST</span>
+                    <span class="bg-amber-500 text-slate-200 text-xs font-bold px-2.5 py-1.5 rounded-md uppercase tracking">POST</span>
                     <code class="text-sm font-bold text-slate-800 dark:text-slate-200">/api/v1/ads/update</code>
                     <span class="text-slate-600 dark:text-slate-400 text-sm">— {{ __('Bulk editing of ad parameters') }}</span>
                 </div>
