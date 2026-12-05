@@ -20,6 +20,7 @@ export default defineConfig(({ mode }) => {
                     'resources/js/widjets/difficulty.js',
                     'resources/js/widjets/coin-stat.js',
                     'resources/js/widjets/calculator-widjet.js',
+                    'resources/js/widjets/difficulty-widjet.js',
                     'resources/js/widjets/coin-stat-widjet.js',
                 ],
                 refresh: true,
