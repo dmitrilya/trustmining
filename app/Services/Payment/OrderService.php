@@ -109,7 +109,7 @@ class OrderService
                 return redirect()->away($invoiceUrl);
             }
 
-            $result = $this->tinkoff->init($order->id, (int) $order->amount * 100, $order->user->email, $description);
+            $result = $this->tinkoff->init($order->id, (int) $order->amount, $order->user->email, $description);
 
             $response = $result['res'] ?? null;
             if (!$response) throw new RuntimeException('Пустой ответ от платёжного сервиса.');
