@@ -8,14 +8,12 @@ use App\Http\Controllers\Controller;
 
 use App\Http\Requests\StoreCompanyRequest;
 use App\Http\Requests\UpdateCompanyRequest;
-use Illuminate\Http\Request;
 
 use App\Http\Traits\FileTrait;
 use App\Http\Traits\DaData;
 use App\Http\Traits\Tinkoff;
 use App\Jobs\CheckInvoice;
 use App\Models\User\Company;
-use App\Models\User\Order;
 use App\Services\CheckoService;
 use App\Services\Payment\OrderService;
 
