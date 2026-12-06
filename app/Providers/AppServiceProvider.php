@@ -77,7 +77,7 @@ class AppServiceProvider extends ServiceProvider
             return Password::min(4);
         });
 
-        $models = [
+        foreach ([
             \App\Models\User\User::class,
             \App\Models\User\Company::class,
             \App\Models\Ad\Ad::class,
@@ -89,9 +89,7 @@ class AppServiceProvider extends ServiceProvider
             \App\Models\Insight\Content\Article::class,
             \App\Models\Insight\Content\Post::class,
             \App\Models\Insight\Content\Video::class,
-        ];
-
-        foreach ($models as $model) {
+        ] as $model) {
             $model::observe(SearchableObserver::class);
         }
 
@@ -103,6 +101,7 @@ class AppServiceProvider extends ServiceProvider
             'video'         => \App\Models\Insight\Content\Video::class,
             'comment'       => \App\Models\Insight\Comment::class,
 
+            'tariff'        => \App\Models\User\Tariff::class,
             'user'          => \App\Models\User\User::class,
             'phone'         => \App\Models\User\Phone::class,
             'company'       => \App\Models\User\Company::class,
@@ -110,6 +109,7 @@ class AppServiceProvider extends ServiceProvider
             'passport'      => \App\Models\User\Passport::class,
             'hosting'       => \App\Models\Hosting\Hosting::class,
             'ad'            => \App\Models\Ad\Ad::class,
+            'banner'        => \App\Models\Banner\Banner::class,
             'track'         => \App\Models\Morph\Track::class,
             'message'       => \App\Models\Chat\Message::class,
             'algorithm'     => \App\Models\Database\Algorithm::class,

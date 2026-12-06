@@ -2,8 +2,6 @@
 
 namespace App\Http\Traits;
 
-use App\Models\Payment;
-
 use Carbon\Carbon;
 
 trait Tinkoff

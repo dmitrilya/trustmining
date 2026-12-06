@@ -75,7 +75,8 @@ return [
             'key' => env('TINKOFF_TERMINAL_KEY'),
             'password' => env('TINKOFF_TERMINAL_PASSWORD')
         ],
-        'key' => env('TINKOFF_API_KEY')
+        'key' => env('TINKOFF_API_KEY'),
+        'invoice_webhook_token' => env('TINKOFF_INVOICE_WEBHOOK_TOKEN'),
     ],
 
     'amocrm' => [

@@ -35,7 +35,8 @@
                     class="h-9 flex items-end {{ $tariff->name == 'Subscription' || $tariff->name == 'Enterprise' ? 'text-slate-400' : 'text-slate-600' }} md:text-lg">
                     <span
                         class="{{ $tariff->name == 'Subscription' || $tariff->name == 'Enterprise' ? 'text-slate-200' : 'text-slate-800 ' }}font-bold text-2xl sm:text-3xl lg:text-4xl">{{ $tariff->price * 30 }}</span>
-                    /{{ __('month') }}</div>
+                    /{{ __('month') }}
+                </div>
                 <div class="space-y-2 sm:space-y-4">
                     @if ($tariff->name == 'Subscription')
                         <div class="flex items-center">
@@ -124,10 +125,8 @@
             <div class="text-center text-slate-800 font-semibold text-lg md:text-xl lg:text-2xl mb-6 lg:mb-10">
                 {{ __('Pay the tariff') }}</div>
 
-            <form method="post" action="{{ route('order.store') }}" class="space-y-4 sm:space-y-6">
+            <form method="post" action="{{ route('tariff.pay', ['tariff' => $tariff->id]) }}" class="space-y-4 sm:space-y-6">
                 @csrf
-
-                <x-inputs.text-input name="amount" type="hidden" min="100" :value="$tariff->price * 30" autocomplete="off" required />
 
                 <div class="grid grid-cols-3 gap-1 xs:gap-2 sm:gap-4 md:gap-6">
                     <div>

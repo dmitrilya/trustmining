@@ -20,8 +20,22 @@ return new class extends Migration
             $table->unsignedInteger('count')->default(0);
             $table->ipAddress('viewer');
             $table->timestamps();
+        });
+        
+        Schema::create('likes', function (Blueprint $table) {
+            $table->id();
+            $table->morphs('likeable');
+            $table->foreignId('user_id')->constrained()->cascadeOnUpdate();
+            $table->timestamps();
+        });
 
-            $table->index(['viewable_type', 'viewable_id'], 'views_morph_index');
+        Schema::create('clicks', function (Blueprint $table) {
+            $table->id();
+            $table->morphs('clickable');
+            $table->unsignedInteger('count')->default(0);
+            $table->ipAddress('viewer');
+            $table->json('meta');
+            $table->timestamps();
         });
     }
 
@@ -33,5 +47,7 @@ return new class extends Migration
     public function down()
     {
         Schema::dropIfExists('views');
+        Schema::dropIfExists('likes');
+        Schema::dropIfExists('clicks');
     }
 };

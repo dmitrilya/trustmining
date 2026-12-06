@@ -16,11 +16,14 @@ return new class extends Migration
         Schema::create('orders', function (Blueprint $table) {
             $table->id()->startingValue(10000000);
             $table->foreignId('user_id')->constrained()->cascadeOnUpdate();
-            $table->unsignedInteger('amount');
+            $table->nullableMorphs('orderable');
             $table->string('method');
+            $table->unsignedInteger('amount');
             $table->string('invoice_id')->nullable();
             $table->string('invoice_url')->nullable();
+            $table->unsignedSmallInteger('months')->nullable();
             $table->string('status')->default('init');
+            $table->timestamp('paid_at')->nullable();
             $table->string('token')->nullable();
             $table->timestamps();
         });

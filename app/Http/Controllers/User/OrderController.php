@@ -2,53 +2,43 @@
 
 namespace App\Http\Controllers\User;
 
+use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use App\Http\Controllers\Controller;
-
 use App\Http\Requests\StoreOrderRequest;
-use Illuminate\Http\Request;
-
-use App\Http\Traits\OrderTrait;
 
 use App\Models\User\Order;
+use App\Services\Payment\OrderService;
 
 class OrderController extends Controller
 {
-    use OrderTrait;
-
     public function create()
     {
         return view('order.create', ['user' => Auth::user()]);
     }
 
-    public function store(StoreOrderRequest $request)
+    public function store(StoreOrderRequest $request, OrderService $orders)
     {
-        return $this->storeOrder($request);
+        return $orders->createBalanceOrder($request->user(), (int) $request->amount, $request->method);
     }
 
-    public function webhook(Request $request)
+    public function webhook(Request $request, OrderService $orders)
     {
-        $this->updateOrder($request);
+        $orders->handleAcquiringWebhook($request->all());
 
-        echo 'OK';
+        return response('OK');
     }
 
-    function invoiceWebhook(Request $request)
+    public function invoiceWebhook(Request $request, OrderService $orders)
     {
-        if ($request->token != '5026378f48457ae81c43e1c70a51a003754972b8710ebac9ccd42975c1fe75d2') return;
+        $secret = config('services.tinkoff.invoice_webhook_token');
 
-        $order = Order::where('invoice_id', $request->invoiceId)->with(['user:id,balance', 'user.company:id,user_id,card,moderation'])->first();
+        if (!$secret || !hash_equals($secret, (string) $request->token)) return response('Forbidden', 403);
 
-        $operations = $this->getOperations(['from' => $order->created_at->format('Y-m-d\Th:i:s\Z'), 'inns' => [$order->user->company->card['inn']]]);
+        if (!$request->filled('invoiceId')) return response('Bad Request', 400);
 
-        if (!count($operations)) $order->update(['status' => 'INVALID_PAYER']);
-        else {
-            $order->update(['status' => 'CONFIRMED']);
+        $orders->handleInvoiceWebhook((string) $request->invoiceId);
 
-            if ($order->method == 'invoice_verification') $order->user->company->update(['moderation' => false]);
-            else $order->user->update(['balance' => $order->user->balance + $order->amount]);
-        }
-
-        echo 'OK';
+        return response('OK');
     }
 }

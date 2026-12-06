@@ -13,6 +13,11 @@ return new class extends Migration
      */
     public function up()
     {
+        Schema::create('crm_systems', function (Blueprint $table) {
+            $table->id();
+            $table->string('name');
+        });
+
         Schema::create('crm_connections', function (Blueprint $table) {
             $table->id();
             $table->foreignId('user_id')->constrained()->cascadeOnUpdate();
@@ -30,6 +35,7 @@ return new class extends Migration
      */
     public function down()
     {
+        Schema::dropIfExists('crm_systems');
         Schema::dropIfExists('crm_connections');
     }
 };

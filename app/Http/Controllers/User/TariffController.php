@@ -7,6 +7,7 @@ use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
 
 use App\Models\User\Tariff;
+use App\Services\Payment\OrderService;
 
 class TariffController extends Controller
 {
@@ -23,11 +24,20 @@ class TariffController extends Controller
     /**
      * Display a listing of the resource.
      *
-     * \App\Models\User\Tariff  $tariff
+     * @param  \App\Models\User\Tariff  $tariff
      * @return \Illuminate\Http\Response
      */
     public function show(Tariff $tariff)
     {
         return view('tariff.show', ['tariff' => $tariff]);
+    }
+
+    public function pay(Request $request, Tariff $tariff, OrderService $orders)
+    {
+        $user = $request->user();
+
+        if ($user->tariff) return;
+
+        return $orders->createTariffOrder($user, $tariff, $request->method);
     }
 }

@@ -16,8 +16,11 @@ class Order extends Model
      */
     protected $fillable = [
         'user_id',
+        'orderable_type',
+        'orderable_id',
         'amount',
         'method',
+        'months',
         'status'
     ];
 
@@ -30,8 +33,20 @@ class Order extends Model
         'token',
     ];
 
+    protected function casts(): array
+    {
+        return [
+            'paid_at' => 'datetime',
+        ];
+    }
+
     public function user()
     {
         return $this->belongsTo(\App\Models\User\User::class);
+    }
+
+    public function orderable()
+    {
+        return $this->morphTo();
     }
 }

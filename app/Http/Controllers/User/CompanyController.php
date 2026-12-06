@@ -17,6 +17,7 @@ use App\Jobs\CheckInvoice;
 use App\Models\User\Company;
 use App\Models\User\Order;
 use App\Services\CheckoService;
+use App\Services\Payment\OrderService;
 
 class CompanyController extends Controller
 {
@@ -50,7 +51,7 @@ class CompanyController extends Controller
      * @param  \App\Http\Requests\StoreCompanyRequest  $request
      * @return \Illuminate\Http\Response
      */
-    public function store(StoreCompanyRequest $request)
+    public function store(StoreCompanyRequest $request, OrderService $orders)
     {
         $user = $request->user();
 
@@ -73,17 +74,7 @@ class CompanyController extends Controller
         //$company->documents = $this->saveFilesWithName($request->file('documents'), 'companies', 'doc', $company->id);
         //$company->save();
 
-        $order = Order::create([
-            'user_id' => $user->id,
-            'amount' => 10,
-            'method' => 'invoice_verification'
-        ]);
-
-        $res = $this->invoice($order);
-
-        $order->invoice_id = $res->invoiceId;
-        $order->invoice_url = $res->pdfUrl;
-        $order->save();
+        $orders->createVerificationOrder($user, $company);
 
         //CheckInvoice::dispatch($order)->delay(now()->addMinutes(15));
 

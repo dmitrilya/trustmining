@@ -312,11 +312,19 @@ $webRoutes = function () {
             });
         });
 
-        Route::get('/tariff/{tariff}', [TariffController::class, 'show'])->name('tariff');
+        Route::group(['prefix' => 'tariff/{tariff}'], function () {
+            Route::get('/', [TariffController::class, 'show'])->name('tariff');
+            Route::post('/pay', [TariffController::class, 'pay'])->name('tariff.pay');
+        });
 
         Route::group(['prefix' => 'order'], function () {
             Route::get('/create', [OrderController::class, 'create'])->name('order.create');
             Route::post('/store', [OrderController::class, 'store'])->name('order.store');
+        });
+
+        Route::group(['prefix' => 'banner'], function () {
+            Route::get('/', [TariffController::class, 'show'])->name('tariff');
+            Route::post('/pay', [TariffController::class, 'pay'])->name('tariff.pay');
         });
 
         Route::group(['prefix' => 'profile'], function () {
