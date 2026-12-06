@@ -49,7 +49,9 @@ class OrderService
 
     public function createOrder(User $user, Tariff|Company|Banner|null $orderable, int $amount, string $method, ?int $months = null): Order
     {
-        if ($amount <= 0) throw new RuntimeException('Некорректная сумма заказа.');
+        if ($amount <= 0) throw ValidationException::withMessages([
+            'amount' => 'Некорректная сумма платежа.',
+        ]);
 
         $this->validateMethod($method);
 
