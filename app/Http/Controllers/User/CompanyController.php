@@ -11,7 +11,6 @@ use App\Http\Requests\UpdateCompanyRequest;
 
 use App\Http\Traits\FileTrait;
 use App\Http\Traits\DaData;
-use App\Http\Traits\Tinkoff;
 use App\Jobs\CheckInvoice;
 use App\Models\User\Company;
 use App\Services\CheckoService;
@@ -19,7 +18,7 @@ use App\Services\Payment\OrderService;
 
 class CompanyController extends Controller
 {
-    use FileTrait, DaData, Tinkoff;
+    use FileTrait, DaData;
 
     /**
      * Display a listing of the resource.

@@ -36,7 +36,7 @@ class TariffController extends Controller
     {
         $user = $request->user();
 
-        if ($user->tariff) return;
+        if ($user->tariff) return back()->withErrors(['forbidden' => __('You already have an active tariff')]);
 
         return $orders->createTariffOrder($user, $tariff, $request->method);
     }

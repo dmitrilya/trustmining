@@ -713,6 +713,7 @@
     "You can top up your balance with any amount, but to activate the tariff, the amount must exceed your monthly expenses. If your balance is not enough for daily debits, the tariff will be reset to Base": "Пополнить баланс можно на любую произвольную сумму, но для активации тарифа сумма должна превышать месячные затраты. Если баланса не хватит на ежедневное списание, тариф сбросится до Base",
     "First you need to pass moderation by passport": "Сначала нужно пройти модерацию по паспорту",
     "Unavailable, currently under moderation": "Недоступно, пока находится на модерации",
+    "You already have an active tariff": "У вас уже есть активный тариф",
     "Unavailable chat.": "Недоступный чат.",
     "No access rights": "Нет прав доступа",
     "Logo": "Логотип",
