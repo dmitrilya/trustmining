@@ -8,15 +8,18 @@ use Illuminate\Http\Request;
 use Pusher\PushNotifications\PushNotifications;
 
 use App\Http\Controllers\Controller;
+use App\Http\Controllers\PageController;
+use App\Http\Controllers\SearchController;
+use App\Http\Controllers\VotingController;
 use App\Http\Controllers\AnalyticsController;
 use App\Http\Controllers\StatisticsController;
 use App\Http\Controllers\MetricsController;
 use App\Http\Controllers\CalculatorController;
+use App\Http\Controllers\ExternalRatingController;
 use App\Http\Controllers\Database\GPUModelController;
 use App\Http\Controllers\Database\AsicModelController;
 use App\Http\Controllers\Ad\AdController;
 use App\Http\Controllers\Ad\HostingController;
-use App\Http\Controllers\ExternalRatingController;
 use App\Http\Controllers\User\ProfileController;
 use App\Http\Controllers\User\ShopController;
 use App\Http\Controllers\User\PassportController;
@@ -43,17 +46,15 @@ use App\Http\Controllers\CRM\AmoCRMController;
 use App\Http\Controllers\Chat\ChatController;
 use App\Http\Controllers\Wiki\DictionaryController;
 use App\Http\Controllers\Wiki\AlgorithmController;
+use App\Http\Controllers\Wiki\CoinController;
 use App\Http\Controllers\Morph\ViewController;
-use App\Http\Controllers\PageController;
 use App\Http\Controllers\Rating\RatingController;
 use App\Http\Controllers\Rating\AsicRatingController;
 use App\Http\Controllers\Rating\CompanyRatingController;
 use App\Http\Controllers\Rating\HostingRatingController;
 use App\Http\Controllers\Roulette\RoulettePrizeController;
 use App\Http\Controllers\Roulette\RouletteSpinController;
-use App\Http\Controllers\SearchController;
-use App\Http\Controllers\VotingController;
-use App\Http\Controllers\Wiki\CoinController;
+use App\Http\Controllers\Banner\BannerController;
 use App\Models\User\User;
 use Illuminate\Support\Facades\Cache;
 
@@ -323,8 +324,9 @@ $webRoutes = function () {
         });
 
         Route::group(['prefix' => 'banner'], function () {
-            Route::get('/', [TariffController::class, 'show'])->name('tariff');
-            Route::post('/pay', [TariffController::class, 'pay'])->name('tariff.pay');
+            Route::get('/', [BannerController::class, 'show'])->name('banner');
+            Route::post('/store', [BannerController::class, 'store'])->name('banner.store');
+            Route::post('/{banner}/extend', [BannerController::class, 'extend'])->name('banner.extend');
         });
 
         Route::group(['prefix' => 'profile'], function () {
@@ -527,10 +529,7 @@ $webRoutes = function () {
 };
 
 foreach (['en'] as $locale) {
-    Route::group([
-        'prefix' => $locale,
-        'as'     => $locale . '.',
-    ], $webRoutes);
+    Route::group(['prefix' => $locale, 'as'     => $locale . '.'], $webRoutes);
 }
 
 Route::group([], $webRoutes);
