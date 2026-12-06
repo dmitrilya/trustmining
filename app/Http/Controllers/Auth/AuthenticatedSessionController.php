@@ -51,7 +51,7 @@ class AuthenticatedSessionController extends Controller
             return redirect()->route('login')->withErrors(['forbidden' => __('') . ': ' . $request->input('error_description', $request->error)]);
         }
 
-        if (!$request->has('code')) return redirect()->route('login')->withErrors(['forbidden' => __('Verification code not received.')]);
+        if (!$request->has('code')) return redirect()->route('login')->withErrors(['forbidden' => __('Verification code not received')]);
 
         try {
             $clientId = config('services.yandex_auth.id');
@@ -67,7 +67,7 @@ class AuthenticatedSessionController extends Controller
 
             if ($tokenResponse->failed()) {
                 Log::channel('socials-auth')->info("[YANDEX] {Getting OAuth}\n{$tokenResponse->body()}");
-                return redirect()->route('login')->withErrors(['forbidden' => __('Failed to obtain access token.')]);
+                return redirect()->route('login')->withErrors(['forbidden' => __('Failed to obtain access token')]);
             }
 
             $accessToken = $tokenResponse->json('access_token');
@@ -80,14 +80,14 @@ class AuthenticatedSessionController extends Controller
 
             if ($userResponse->failed()) {
                 Log::channel('socials-auth')->info("[YANDEX] {Getting user info}\n{$userResponse->body()}");
-                return redirect()->route('login')->withErrors(['forbidden' => __('Failed to retrieve user data.')]);
+                return redirect()->route('login')->withErrors(['forbidden' => __('Failed to retrieve user data')]);
             }
 
             $yandexUser = $userResponse->json();
             $rawPhone = $yandexUser['default_phone']['number'] ?? null;
 
             if (!$rawPhone) return redirect()->route('login')
-                ->withErrors(['forbidden' => __('Your Yandex account doesn\'t have a phone number linked. Please link it in Yandex or contact our support team.')]);
+                ->withErrors(['forbidden' => __('Your Yandex account doesn\'t have a phone number linked. Please link it in Yandex or contact our support team')]);
 
             $cleanedPhone = preg_replace('/[^0-9]/', '', $rawPhone);
             $email = $yandexUser['default_email'] ?? null;
@@ -127,7 +127,7 @@ class AuthenticatedSessionController extends Controller
             return $request->redirect ? redirect($request->redirect) : redirect()->intended('/');
         } catch (\Exception $e) {
             Log::channel('socials-auth')->info("[YANDEX] {Error catching}\n{$e->getMessage()}");
-            return redirect()->route('login')->withErrors(['yandex' => __('An unexpected error occurred while authorizing.')]);
+            return redirect()->route('login')->withErrors(['yandex' => __('An unexpected error occurred while authorizing')]);
         }
     }
 

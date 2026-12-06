@@ -22,10 +22,6 @@ class OrderService
 
     public function createBalanceOrder(User $user, int $amount, string $method)
     {
-        if ($amount <= 0) throw ValidationException::withMessages([
-            'amount' => 'Некорректная сумма платежа.',
-        ]);
-
         $order = $this->createOrder($user, null, $amount, $method);
 
         return $this->initializePayment($order);
@@ -50,13 +46,13 @@ class OrderService
     public function createOrder(User $user, Tariff|Company|Banner|null $orderable, int $amount, string $method, ?int $months = null): Order
     {
         if ($amount <= 0) throw ValidationException::withMessages([
-            'amount' => 'Некорректная сумма платежа.',
+            'forbidden' => __('Incorrect payment amount'),
         ]);
 
         $this->validateMethod($method);
 
         if ($method === 'invoice' && !$user->company) throw ValidationException::withMessages([
-            'method' => 'Для оплаты по счёту необходимо иметь компанию.',
+            'forbidden' => __('To pay by invoice you must have a company'),
         ]);
 
         if ($orderable instanceof Company && (int) $orderable->user_id !== (int) $user->id) abort(403);
@@ -82,7 +78,7 @@ class OrderService
     private function validateMethod(string $method): void
     {
         if (!in_array($method, ['card', 'qr', 'invoice'], true)) throw ValidationException::withMessages([
-            'method' => 'Неподдерживаемый способ оплаты.',
+            'forbidden' => __('Unsupported payment method'),
         ]);
     }
 
