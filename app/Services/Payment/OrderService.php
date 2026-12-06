@@ -33,7 +33,7 @@ class OrderService
 
     public function createTariffOrder(User $user, Tariff $tariff, string $method)
     {
-        $order = $this->createOrder($user, $tariff, (int) $tariff->price, $method);
+        $order = $this->createOrder($user, $tariff, (int) $tariff->price * 30, $method);
 
         return $this->initializePayment($order);
     }
@@ -109,7 +109,7 @@ class OrderService
                 return redirect()->away($invoiceUrl);
             }
 
-            $result = $this->tinkoff->init($order->id, (int) $order->amount, $order->user->email, $description);
+            $result = $this->tinkoff->init($order->id, (int) $order->amount * 100, $order->user->email, $description);
 
             $response = $result['res'] ?? null;
             if (!$response) throw new RuntimeException('Пустой ответ от платёжного сервиса.');
