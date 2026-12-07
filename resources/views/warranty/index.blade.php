@@ -5,7 +5,7 @@
         </h1>
     </x-slot>
 
-    <div class="max-w-7xl mx-auto px-2 sm:px-6 md:px-8 py-8">
+    <x-block.base-container>
         <div class="max-w-4xl mx-auto sm:pt-2 lg:pt-6">
             <p class="text-sm sm:text-base text-slate-600 dark:text-slate-400 mb-2 sm:mb-3 lg:mb-4 text-center">
                 {{ __('Get the real-time warranty status of your mining hardware in just one click. For Whatsminer and Bitmain devices, instant verification is available directly on this page thanks to our direct integration with manufacturer databases. Simply enter your ASIC serial number in the field below.') }}
@@ -112,7 +112,7 @@
         </section>
 
         @include('warranty.components.faq')
-    </div>
+    </x-block.base-container>
 
     {{-- 
     https://www.canaan.io/?do_action=action.supports_sn_warranty POST

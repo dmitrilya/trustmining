@@ -61,23 +61,19 @@
                 theme = 'light';
             }" @endif>
     <div class="min-h-screen">
-        <nav class="bg-white/40 dark:bg-slate-900/40 border-b border-slate-300 dark:border-slate-700">
-            <div class="max-w-7xl mx-auto px-2 xs:px-4 sm:px-6 lg:px-8 py-1">
-                <div class="flex justify-between h-10 lg:h-14">
-                    <div class="w-full flex">
-                        <div class="shrink-0 flex items-center">
-                            <x-application-logo class="text-xl" />
-                            <h1 class="ml-2 text-[19px] text-slate-800 dark:text-slate-200 leading-tight">
-                                CALCULATOR
-                            </h1>
-                        </div>
-                    </div>
+        <nav class="bg-white/40 dark:bg-slate-900/40 backdrop-blur-xl border-b border-slate-300 dark:border-slate-700 w-full shadow shadow-logo-color">
+            <div class="max-w-8xl mx-auto px-3 sm:px-5 lg:px-7">
+                <div class="shrink-0 flex items-center">
+                    <x-application-logo class="text-xl" />
+                    <h1 class="ml-2 text-[19px] text-slate-800 dark:text-slate-200 leading-tight">
+                        CALCULATOR
+                    </h1>
                 </div>
             </div>
         </nav>
 
         <main>
-            <div class="max-w-8xl mx-auto px-2 py-4 sm:p-6 lg:p-8">
+            <x-block.base-container>
                 <div class="grid grid-cols-1 xl:grid-cols-4 gap-4 sm:gap-6 items-start">
                     <div class="xl:col-span-3">
                         <div itemscope itemtype="https://schema.org/ViewAction"
@@ -86,7 +82,7 @@
                         </div>
                     </div>
                 </div>
-            </div>
+            </x-block.base-container>
         </main>
     </div>
 </body>

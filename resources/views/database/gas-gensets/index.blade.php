@@ -1,5 +1,5 @@
 <x-app-layout :title="__('meta.database.genset.title')" :description="__('meta.database.genset.description')">
-    <div class="max-w-7xl mx-auto px-2 py-4 sm:p-6 lg:p-8">
+    <x-block.base-container>
         <x-breadcrumbs.breadcrumbs>
             <x-breadcrumbs.breadcrumb position="1" :name="__('Gas generators')" />
         </x-breadcrumbs.breadcrumbs>
@@ -64,7 +64,7 @@
             </div>
 
             <div class="py-2 mb-2 grid grid-cols-4 gap-1 xs:gap-2 border-b border-slate-300 dark:border-slate-700">
-                <div class="flex items-center cursor-pointer text-slate-600 text-xxs sm:text-xs sm:text-sm hover:text-slate-800 dark:hover:text-slate-200"
+                <div class="flex items-center cursor-pointer text-slate-600 text-xxs sm:text-xs hover:text-slate-800 dark:hover:text-slate-200"
                     @click="sort('brand')">
                     {{ __('Brand') }}
                     <svg width="15" height="15" viewBox="0 0 15 15" fill="none"class="ml-1 h-4 w-4">
@@ -73,7 +73,7 @@
                             fill="currentColor" fill-rule="evenodd" clip-rule="evenodd"></path>
                     </svg>
                 </div>
-                <div class="flex items-center cursor-pointer text-slate-600 text-xxs sm:text-xs sm:text-sm hover:text-slate-800 dark:hover:text-slate-200"
+                <div class="flex items-center cursor-pointer text-slate-600 text-xxs sm:text-xs hover:text-slate-800 dark:hover:text-slate-200"
                     @click="sort('name')">
                     {{ __('Model') }}
                     <svg width="15" height="15" viewBox="0 0 15 15" fill="none"class="ml-1 h-4 w-4">
@@ -82,7 +82,7 @@
                             fill="currentColor" fill-rule="evenodd" clip-rule="evenodd"></path>
                     </svg>
                 </div>
-                <div class="flex items-center cursor-pointer text-slate-600 text-xxs sm:text-xs sm:text-sm hover:text-slate-800 dark:hover:text-slate-200"
+                <div class="flex items-center cursor-pointer text-slate-600 text-xxs sm:text-xs hover:text-slate-800 dark:hover:text-slate-200"
                     @click="sort('max_power')">
                     {{ __('Power') }}
                     <svg width="15" height="15" viewBox="0 0 15 15" fill="none"class="ml-1 h-4 w-4">
@@ -91,7 +91,7 @@
                             fill="currentColor" fill-rule="evenodd" clip-rule="evenodd"></path>
                     </svg>
                 </div>
-                <div class="flex items-center cursor-pointer text-slate-600 text-xxs sm:text-xs sm:text-sm hover:text-slate-800 dark:hover:text-slate-200"
+                <div class="flex items-center cursor-pointer text-slate-600 text-xxs sm:text-xs hover:text-slate-800 dark:hover:text-slate-200"
                     @click="sort('fuel_consumption')">
                     {{ __('Gas consumption') }}
                     <svg width="15" height="15" viewBox="0 0 15 15" fill="none"class="ml-1 h-4 w-4">
@@ -107,7 +107,7 @@
                     class="py-1 sm:py-2 group rounded-md grid grid-cols-4 gap-1 xs:gap-2 items-center">
                     <div class="text-slate-600 dark:text-slate-400 text-xxs sm:text-xs group-hover:text-slate-800 dark:group-hover:text-slate-200"
                         x-text="model.brand_name"></div>
-                    <h5 class="font-semibold text-slate-600 dark:text-slate-400 text-xxs sm:text-xs sm:text-sm group-hover:text-slate-800 dark:group-hover:text-slate-200"
+                    <h5 class="font-semibold text-slate-600 dark:text-slate-400 text-xxs sm:text-xs group-hover:text-slate-800 dark:group-hover:text-slate-200"
                         x-text="model.name">
                     </h5>
                     <div class="text-slate-600 dark:text-slate-400 text-xxs sm:text-xs group-hover:text-slate-800 dark:group-hover:text-slate-200"
@@ -121,5 +121,5 @@
         @foreach ($brand->gpuModels as $gpuModel)
             <a href="{{ route('database.gas-gensets.model', ['gpuBrand' => $brand->slug, 'gpuModel' => $gpuModel->slug]) }}"></a>
         @endforeach
-    </div>
+    </x-block.base-container>
 </x-app-layout>

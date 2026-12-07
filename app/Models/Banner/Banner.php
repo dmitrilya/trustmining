@@ -28,4 +28,14 @@ class Banner extends Model
     {
         return $this->hasMany(\App\Models\Banner\BannerImage::class);
     }
+
+    public function views()
+    {
+        return $this->morphMany(\App\Models\Morph\View::class, 'viewable');
+    }
+
+    public function clicks()
+    {
+        return $this->morphMany(\App\Models\Morph\Click::class, 'clickable');
+    }
 }

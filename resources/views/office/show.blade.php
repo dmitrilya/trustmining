@@ -13,7 +13,7 @@
         $auth = Auth::user();
     @endphp
 
-    <div class="max-w-7xl mx-auto px-2 sm:px-6 md:px-8 py-8">
+    <x-block.base-container>
         @if (isset($moderation))
             @include('moderation.components.buttons')
 
@@ -36,5 +36,5 @@
             'peculiarities' => ['changed' => false, 'data' => $office->peculiarities],
             'video' => ['changed' => false, 'data' => $office->video],
         ])
-    </div>
+    </x-block.base-container>
 </x-app-layout>

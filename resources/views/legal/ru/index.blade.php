@@ -1,5 +1,5 @@
 <x-app-layout :title="__('meta.legal.title')" :description="__('meta.legal.description')">
-    <div class="max-w-7xl mx-auto px-2 py-4 sm:p-6 lg:p-8">
+    <x-block.base-container>
         <x-breadcrumbs.breadcrumbs>
             <x-breadcrumbs.breadcrumb position="1" name="{{ __('Legal services') }}" />
         </x-breadcrumbs.breadcrumbs>
@@ -197,5 +197,5 @@
                 </div>
             </div>
         </div>
-    </div>
+    </x-block.base-container>
 </x-app-layout>

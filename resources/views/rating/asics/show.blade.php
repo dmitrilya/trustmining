@@ -3,7 +3,7 @@
         <h1 class="font-bold text-xl text-slate-800 dark:text-slate-200 leading-tight">{{ $header }}</h1>
     </x-slot>
 
-    <div class="max-w-8xl mx-auto px-2 py-4 sm:p-4 lg:p-6 space-y-2 sm:space-y-4" x-data="{
+    <x-block.base-container class="space-y-2 sm:space-y-4" x-data="{
         tariff: 5,
         currency: 'RUB',
         rub: {{ $rub }},
@@ -298,5 +298,5 @@
         </section>
 
         {{-- @include('profitable.components.faq') --}}
-    </div>
+    </x-block.base-container>
 </x-app-layout>

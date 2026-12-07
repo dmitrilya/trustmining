@@ -50,9 +50,9 @@ class BannerService
 
                 $amount = (int) $group->price * $months;
 
-                if ($amount <= 0) throw new RuntimeException(
-                    'Некорректная стоимость размещения.'
-                );
+                if ($amount <= 0) throw ValidationException::withMessages([
+                    'forbidden' => 'Некорректная стоимость размещения.',
+                ]);
 
                 $banner = Banner::query()->create([
                     'user_id' => $user->id,
@@ -104,14 +104,20 @@ class BannerService
 
         $order = DB::transaction(function () use ($user, $banner, $months, $method) {
             $lockedBanner = Banner::query()->lockForUpdate()->findOrFail($banner->id);
+            $hasPendingOrder = $lockedBanner->orders()->whereIn('status', ['INIT', 'NEW', 'PENDING'])
+                ->where('created_at', '>=', now()->subMinutes(15))->exists();
+
+            if ($hasPendingOrder) throw ValidationException::withMessages([
+                'forbidden' => 'У этого баннера уже есть неоплаченный заказ.',
+            ]);
 
             $group = BannerGroup::query()->lockForUpdate()->findOrFail($lockedBanner->banner_group_id);
 
             $amount = (int) $group->price * $months;
 
-            if ($amount <= 0) throw new RuntimeException(
-                'Некорректная стоимость размещения.'
-            );
+            if ($amount <= 0) throw ValidationException::withMessages([
+                'forbidden' => 'Некорректная стоимость размещения.',
+            ]);
 
             if ($lockedBanner->ends_at && Carbon::parse($lockedBanner->ends_at)->startOfDay()->lte(today())) {
                 $startsAt = today()->startOfDay();
@@ -132,51 +138,39 @@ class BannerService
 
     public function getAvailability(BannerGroup $group, Carbon $startsAt, Carbon $endsAt, ?int $excludeBannerId = null): array
     {
-        $query = $group->banners()->with(['orders' => fn($q) => $q->where(
-            fn($q) => $q->where('status', 'CONFIRMED')
-                ->orWhere(fn($q) => $q->whereIn('status', ['INIT', 'NEW', 'PENDING'])->where('created_at', '>=', now()->subMinutes(15)))
-        )]);
-
-        if ($excludeBannerId) $query->whereKeyNot($excludeBannerId);
-
-        $banners = $query->get();
+        $banners = $group->banners()->with([
+            'orders' => fn($q) => $q->whereIn('status', ['INIT', 'NEW', 'PENDING'])
+                ->where('created_at', '>=', now()->subMinutes(15))->latest()
+        ])->when($excludeBannerId, fn($q) => $q->where('id', '!=', $excludeBannerId))->get();
 
         $events = [];
 
         foreach ($banners as $banner) {
-            foreach ($banner->orders as $order) {
-                if ($order->status === 'CONFIRMED') {
-                    if (!$banner->ends_at) continue;
+            if ($banner->ends_at) {
+                $periodStart = Carbon::parse($banner->starts_at)->startOfDay();
+                $periodEnd = Carbon::parse($banner->ends_at)->startOfDay();
+            } else {
+                $order = $banner->orders->first();
+                if (!$order || !$order->months) continue;
 
-                    $periodStart = Carbon::parse($banner->starts_at)->startOfDay();
-                    $periodEnd = Carbon::parse($banner->ends_at)->startOfDay();
-                } else {
-                    if (!$order->months) continue;
+                $periodStart = Carbon::parse($banner->starts_at)->startOfDay();
+                $periodEnd = $periodStart->copy()->addMonthsNoOverflow((int) $order->months);
+            }
 
-                    $periodStart = Carbon::parse($banner->starts_at)->startOfDay();
+            if ($periodStart->lt($endsAt) && $periodEnd->gt($startsAt)) {
+                $events[] = [
+                    'date' => max($periodStart->timestamp, $startsAt->timestamp),
+                    'change' => 1,
+                ];
 
-                    $periodEnd = $periodStart->copy()->addMonthsNoOverflow((int) $order->months);
-                }
-
-                if ($periodStart->lt($endsAt) && $periodEnd->gt($startsAt)) {
-                    $events[] = [
-                        'date' => max($periodStart->timestamp, $startsAt->timestamp),
-                        'change' => 1,
-                    ];
-
-                    $events[] = [
-                        'date' => min($periodEnd->timestamp, $endsAt->timestamp),
-                        'change' => -1,
-                    ];
-                }
+                $events[] = [
+                    'date' => min($periodEnd->timestamp, $endsAt->timestamp),
+                    'change' => -1,
+                ];
             }
         }
 
-        usort($events, function ($a, $b) {
-            if ($a['date'] === $b['date']) return $a['change'] <=> $b['change'];
-
-            return $a['date'] <=> $b['date'];
-        });
+        usort($events, fn($a, $b) => $a['date'] === $b['date'] ? $a['change'] <=> $b['change'] : $a['date'] <=> $b['date']);
 
         $occupied = 0;
         $peak = 0;

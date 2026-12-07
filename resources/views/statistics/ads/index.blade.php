@@ -7,11 +7,11 @@
         </h1>
     </x-slot>
 
-    <div class="max-w-9xl mx-auto px-2 py-4 sm:p-6 lg:p-8" x-data="adsStatisticsData">
+    <x-block.base-container x-data="adsStatisticsData">
         @include('statistics.components.period')
 
         @include('statistics.ads.components.summary')
 
         @include('statistics.ads.components.list')
-    </div>
+    </x-block.base-container>
 </x-app-layout>

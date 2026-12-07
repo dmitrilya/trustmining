@@ -27,7 +27,7 @@ trait ViewTrait
         }
 
         $now = now()->format('Y-m-d');
-        $data = ['viewer' => $ip, 'created_at' => $now];
+        $data = ['ip' => $ip, 'created_at' => $now];
         if ($adId) $data['ad_id'] = $adId;
 
         $view = $model->views()->where($data)->first();

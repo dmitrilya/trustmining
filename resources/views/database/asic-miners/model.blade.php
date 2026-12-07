@@ -6,7 +6,7 @@
     ]) }}">
     <link href="https://cdn.jsdelivr.net/npm/quill@2.0.3/dist/quill.snow.css" rel="stylesheet">
 
-    <div class="max-w-7xl mx-auto px-2 py-4 sm:p-6 lg:p-8">
+    <x-block.base-container>
         <x-breadcrumbs.breadcrumbs>
             <x-breadcrumbs.breadcrumb position="1" :href="route('database.asic-miners')" :name="__('ASIC-miners')" />
             <x-breadcrumbs.breadcrumb position="2" :href="route('database.asic-miners.brand', ['asicBrand' => $brand->slug])" :name="$brand->name" />
@@ -39,5 +39,5 @@
         @include('database.asic-miners.compare')
         @include('database.asic-miners.ads')
         @include('database.asic-miners.faq')
-    </div>
+    </x-block.base-container>
 </x-app-layout>

@@ -1,7 +1,7 @@
 <x-app-layout :title="__('meta.support.title')" :description="__('meta.support.description')">
-    <div class="max-w-7xl mx-auto px-2 py-4 sm:p-6 lg:p-8" style="height: calc(100dvh - 104.4px)" x-data="{ tab: '{{ request()->tab ?? 'chat' }}' }">
+    <x-block.base-container style="height: calc(100dvh - 104.4px)" x-data="{ tab: '{{ request()->tab ?? 'chat' }}' }">
         <div
-            class="w-full h-full bg-white/40 dark:bg-slate-900/40 border border-slate-300 dark:border-slate-700 border border-slate-300 dark:border-slate-700 rounded-xl shadow-lg shadow-logo-color">
+            class="w-full h-full bg-white/40 dark:bg-slate-900/40 border border-slate-300 dark:border-slate-700 rounded-xl shadow-lg shadow-logo-color">
             <ul class="flex text-sm text-center text-slate-600 dark:text-slate-200 rounded-t-2xl divide-x divide-slate-300 dark:divide-slate-700 border-b border-slate-300 dark:border-slate-700"
                 role="tablist">
                 {{-- <li class="w-full">
@@ -29,7 +29,7 @@
                 @include('support.components.video')
 
                 <div x-show="tab == 'chat'"
-                    class="h-full flex flex-col bg-white/40 dark:bg-slate-900/40 border border-slate-300 dark:border-slate-700 rounded-b-2xl p-1 sm:p-4"
+                    class="h-full flex flex-col bg-white/40 dark:bg-slate-900/40 border border-slate-300 dark:border-slate-700 rounded-b-xl p-1 sm:p-4"
                     role="tabpanel" aria-labelledby="question-tab">
                     @if (!$auth)
                         <div class="flex items-center justify-center w-full h-full">
@@ -56,5 +56,5 @@
                 </div>
             </div>
         </div>
-    </div>
+    </x-block.base-container>
 </x-app-layout>

@@ -71,7 +71,7 @@
         @if ($prediction !== null && in_array('prediction', $blocks))
             <div
                 class="md:col-span-3 bg-white/40 dark:bg-slate-900/40 p-2 sm:p-4 rounded-xl border border-slate-300 dark:border-slate-700 shadow flex flex-col justify-between gap-2 sm:gap-4">
-                <div class="flex justify-between gap-2 border-b border-slate-300 dark:border-slate-700 pb-2">
+                <div class="flex justify-between gap-2">
                     <div style="max-width: 60%">
                         <x-font.card-caption>{{ __('Difficulty prediction') }}</x-font.card-caption>
                         <span class="text-2xl xs:text-4xl lg:text-5xl font-black {{ $prediction > 0 ? 'text-green-500' : 'text-red-600 dark:text-red-400' }}">

@@ -5,7 +5,7 @@
         </h1>
     </x-slot>
 
-    <div class="max-w-7xl mx-auto px-2 py-4 sm:p-6 lg:p-8">
+    <x-block.base-container>
         <div class="bg-white/40 dark:bg-slate-900/40 border border-slate-300 dark:border-slate-700 overflow-hidden shadow shadow-logo-color rounded-xl p-2 sm:p-4">
             @if (!$chats->count())
                 <p class="text-base text-slate-500">
@@ -63,5 +63,5 @@
                 </ul>
             @endif
         </div>
-    </div>
+    </x-block.base-container>
 </x-app-layout>

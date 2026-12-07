@@ -16,7 +16,7 @@
         $auth = Auth::user();
     @endphp
 
-    <div class="max-w-8xl mx-auto px-2 py-4 sm:p-4 lg:p-6">
+    <x-block.base-container>
         @if ($hosting->user->company)
             @include('shop.components.about')
         @endif
@@ -112,5 +112,5 @@
                 @include('company.components.tf')
             </div>
         @endif
-    </div>
+    </x-block.base-container>
 </x-app-layout>

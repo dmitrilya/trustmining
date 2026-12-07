@@ -55,6 +55,15 @@ return new class extends Migration
 
             $table->unique(['banner_id', 'device']);
         });
+
+        Schema::create('clicks', function (Blueprint $table) {
+            $table->id();
+            $table->morphs('clickable');
+            $table->unsignedInteger('count')->default(0);
+            $table->ipAddress('ip');
+            $table->json('meta');
+            $table->timestamps();
+        });
     }
 
     /**
@@ -64,9 +73,9 @@ return new class extends Migration
      */
     public function down()
     {
-        Schema::dropIfExists('banner_groups');
-        Schema::dropIfExists('banner_group_formats');
-        Schema::dropIfExists('banners');
         Schema::dropIfExists('banner_images');
+        Schema::dropIfExists('banners');
+        Schema::dropIfExists('banner_group_formats');
+        Schema::dropIfExists('banner_groups');
     }
 };

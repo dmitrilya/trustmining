@@ -12,7 +12,7 @@
         </div>
     </x-slot>
 
-    <div class="max-w-7xl mx-auto px-2 py-4 sm:p-6 lg:p-8">
+    <x-block.base-container>
         <x-breadcrumbs.breadcrumbs>
             <x-breadcrumbs.breadcrumb position="1" :name="__('Forum')" />
         </x-breadcrumbs.breadcrumbs>
@@ -105,5 +105,5 @@
                 </div>
             @endforeach
         </div>
-    </div>
+    </x-block.base-container>
 </x-app-layout>

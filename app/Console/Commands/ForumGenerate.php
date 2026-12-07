@@ -358,7 +358,7 @@ class ForumGenerate extends Command
                 'viewable_type' => 'forum-question',
                 'viewable_id' => $questionData['id'],
                 'count' => 1,
-                'viewer' => '000.000.000.000'
+                'ip' => '000.000.000.000'
             ]);
         }
 
@@ -429,7 +429,7 @@ class ForumGenerate extends Command
                 'viewable_type' => 'forum-question',
                 'viewable_id' => $questionData['id'],
                 'count' => 1,
-                'viewer' => '000.000.000.000'
+                'ip' => '000.000.000.000'
             ]);
         }
 

@@ -5,7 +5,7 @@
         </h1>
     </x-slot>
 
-    <div class="max-w-7xl mx-auto px-2 py-4 sm:p-6 lg:p-8">
+    <x-block.base-container>
         @if (!Auth::user())
             <div class="flex items-center justify-center w-full h-full">
                 <x-buttons.primary-button @click="$dispatch('open-modal', 'login')">{{ __('Sign in') }}</x-buttons.primary-button>
@@ -154,5 +154,5 @@
                 </form>
             </div>
         @endif
-    </div>
+    </x-block.base-container>
 </x-app-layout>

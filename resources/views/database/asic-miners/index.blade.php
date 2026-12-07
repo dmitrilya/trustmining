@@ -1,5 +1,5 @@
 <x-app-layout :title="__('meta.database.asic.title')" :description="__('meta.database.asic.title')">
-    <div class="max-w-7xl mx-auto px-2 py-4 sm:p-6 lg:p-8">
+    <x-block.base-container>
         <x-breadcrumbs.breadcrumbs>
             <x-breadcrumbs.breadcrumb position="1" :name="__('ASIC-miners')" />
         </x-breadcrumbs.breadcrumbs>
@@ -175,5 +175,5 @@
                     href="{{ route('database.asic-miners.model', ['asicBrand' => $brand->slug, 'asicModel' => $asicModel->slug]) }}"></a>
             @endforeach
         @endforeach
-    </div>
+    </x-block.base-container>
 </x-app-layout>

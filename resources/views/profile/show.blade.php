@@ -5,7 +5,7 @@
         </h1>
     </x-slot>
 
-    <div class="max-w-7xl mx-auto px-2 py-4 sm:p-6 lg:p-8 relative" x-data="{ category: '{{ request()->tab ?? 'ads' }}' }">
+    <x-block.base-container class="relative" x-data="{ category: '{{ request()->tab ?? 'ads' }}' }">
         <div class="flex flex-wrap gap-2 sm:gap-3 mb-4 sm:mb-6">
             @foreach (['ads' => 'Advertisements', 'insight' => 'TM Insight', 'forum' => 'Forum', 'integrations' => 'Integrations', 'notifications' => 'Notifications', 'finance' => 'Finance', 'account' => 'Account'] as $category => $category_header)
                 <div @click="category = '{{ $category }}'" class="flex items-center cursor-pointer px-2 py-1 xs:px-2 md:px-3 md:py-2 group border rounded-md"
@@ -109,5 +109,5 @@
                 <x-profile.partial>@include('profile.partials.account.roulette-results')</x-profile.partial>
             </div>
         </x-profile.category>
-    </div>
+    </x-block.base-container>
 </x-app-layout>

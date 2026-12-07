@@ -71,8 +71,8 @@ export var adsStatistics = () => ({
             ad.visits_count = ad.views.filter(view => new Date(view.created_at) > window.dateDiffs[this.period]).length;
             ad.visits_count_before = ad.views.filter(view => new Date(view.created_at) <= window.dateDiffs[this.period] && new Date(view.created_at) > window.dateDiffs[this.period + 'before']).length;
 
-            ad.phone_views_count = Object.keys(groupBy(ad.phone_views.filter(view => new Date(view.created_at) > window.dateDiffs[this.period]), 'viewer')).length;
-            ad.phone_views_count_before = Object.keys(groupBy(ad.phone_views.filter(view => new Date(view.created_at) <= window.dateDiffs[this.period] && new Date(view.created_at) > window.dateDiffs[this.period + 'before']), 'viewer')).length;
+            ad.phone_views_count = Object.keys(groupBy(ad.phone_views.filter(view => new Date(view.created_at) > window.dateDiffs[this.period]), 'ip')).length;
+            ad.phone_views_count_before = Object.keys(groupBy(ad.phone_views.filter(view => new Date(view.created_at) <= window.dateDiffs[this.period] && new Date(view.created_at) > window.dateDiffs[this.period + 'before']), 'ip')).length;
 
             ad.tracks_count = ad.tracks.filter(track => new Date(track.created_at) > window.dateDiffs[this.period]).length;
             ad.tracks_count_before = ad.tracks.filter(track => new Date(track.created_at) <= window.dateDiffs[this.period] && new Date(track.created_at) > window.dateDiffs[this.period + 'before']).length;

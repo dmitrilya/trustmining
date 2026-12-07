@@ -3,7 +3,7 @@
         <h1 class="font-bold text-xl text-slate-800 dark:text-slate-200 leading-tight">{{ __('meta.about.header') }}</h1>
     </x-slot>
 
-    <div class="max-w-7xl mx-auto px-2 py-4 sm:p-6 lg:p-8 space-y-8 lg:space-y-12">
+    <x-block.base-container class="space-y-8 lg:space-y-12">
         <div class="max-w-xs lg:max-w-xl mx-auto mt-4 md:mt-8">
             <p class="text-center text-2xl sm:text-3xl lg:text-5xl text-slate-800 dark:text-slate-200 font-bold">
                 <span>{{ __('Reducing the risks') }}</span><br />
@@ -155,5 +155,5 @@
                 {{ __('You can find this indicator in every advertisement for the sale of equipment or hosting, as well as in the company card') }}
             </p>
         </div>
-    </div>
+    </x-block.base-container>
 </x-app-layout>

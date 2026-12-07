@@ -127,7 +127,7 @@ $watch('currentTheme', value => {
                         @if ($difficultyData['prediction'] !== null)
                             <div
                                 class="md:col-span-3 flex flex-col justify-between gap-2 sm:gap-4 border border-slate-300 dark:border-slate-700 shadow shadow-logo-color rounded-xl p-2 sm:p-4">
-                                <div class="flex justify-between gap-2 pb-2">
+                                <div class="flex justify-between gap-2">
                                     <div style="max-width: 60%">
                                         <x-font.card-caption>{{ __('Difficulty prediction') }}</x-font.card-caption>
                                         <span

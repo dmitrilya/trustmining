@@ -1,5 +1,5 @@
 <x-app-layout :title="__('meta.roulette.prizes.title')" noindex="true">
-    <div class="max-w-9xl mx-auto px-2 py-4 sm:p-6 md:p-8" x-data="{ selectedPrize: null }">
+    <x-block.base-container x-data="{ selectedPrize: null }">
         <div
             class="bg-white/40 dark:bg-slate-900/40 border border-slate-300 dark:border-slate-700 overflow-hidden shadow shadow-logo-color rounded-xl p-2 sm:p-4 md:p-6 mb-6">
             <div class="flex justify-between mb-4">
@@ -72,5 +72,5 @@
         @include('roulette.create')
         @include('roulette.edit')
         @include('roulette.toggle-active')
-    </div>
+    </x-block.base-container>
 </x-app-layout>

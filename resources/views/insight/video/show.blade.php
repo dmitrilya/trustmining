@@ -15,9 +15,7 @@
     </x-slot>
 
     @if (isset($moderation))
-        <div class="max-w-7xl mx-auto px-2 sm:px-6 md:px-8 pt-8">
-            @include('moderation.components.buttons')
-        </div>
+        @include('moderation.components.buttons')
     @endif
 
     <div itemprop="mainEntity" itemscope itemtype="https://schema.org/VideoObject" x-data="{ edit: false }"

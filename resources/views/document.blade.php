@@ -4,7 +4,7 @@
         <h1 class="font-bold text-xl text-slate-800 dark:text-slate-200 leading-tight">{{ request()->routeIs('terms') ? __('meta.terms.header') : __('meta.privacy.header') }}</h1>
     </x-slot>
 
-    <div class="max-w-7xl mx-auto px-2 py-4 sm:p-6 lg:p-8">
+    <x-block.base-container>
         <div id="doc-wrapper" class="mx-auto px-0 space-y-4" style="max-width:596px"></div>
 
         <script src="//mozilla.github.io/pdf.js/build/pdf.mjs" type="module"></script>
@@ -61,5 +61,5 @@
                 }
             }
         </script>
-    </div>
+    </x-block.base-container>
 </x-app-layout>

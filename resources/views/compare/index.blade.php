@@ -6,7 +6,7 @@
         </h1>
     </x-slot>
 
-    <div class="max-w-7xl mx-auto px-2 py-4 sm:p-6 lg:p-8">
+    <x-block.base-container>
         <div class="bg-white/40 dark:bg-slate-900/40 border border-slate-300 dark:border-slate-700 shadow-lg shadow-logo-color rounded-xl p-2 pt-3 sm:p-4 md:p-6">
             <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 sm:gap-6" x-data="{ model_a: '{{ $modelA->slug }}', model_b: '{{ $modelB->slug }}' }">
                 @include('compare.components.select-model', [
@@ -50,5 +50,5 @@
         <div class="grid gap-2 grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5">
             @include('ad.components.list', ['owner' => false])
         </div>
-    </div>
+    </x-block.base-container>
 </x-app-layout>

@@ -5,14 +5,14 @@
         </h1>
     </x-slot>
 
-    <div class="max-w-9xl mx-auto px-2 py-4 sm:p-4 lg:p-6">
+    <x-block.base-container>
         <div class="lg:flex items-start gap-4">
             <div class="flex-1 min-w-0 lg:max-w-[calc(100%-336px)]">
                 {{ $slot }}
             </div>
 
-            <div x-data="{ isXL: window.matchMedia('(min-width: 1024px)').matches }" x-init="if (!isXL) window.initLazyComponent($data, '1024px')" class="hidden lg:flex flex-col gap-4 w-xs max-w-xs">
-                <template x-if="isXL">
+            <div x-data="{ isLg: window.matchMedia('(min-width: 1024px)').matches }" x-init="if (!isLg) window.initLazyComponent($data, '1024px')" class="hidden lg:flex flex-col gap-4 w-xs max-w-xs">
+                <template x-if="isLg">
                     <div class="flex flex-col gap-4 w-full">
                         @php
                             $coin = $attributes->get('coin');
@@ -40,5 +40,5 @@
                 </template>
             </div>
         </div>
-    </div>
+    </x-block.base-container>
 </x-app-layout>

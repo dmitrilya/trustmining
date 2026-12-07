@@ -18,7 +18,7 @@ return new class extends Migration
             $table->morphs('viewable');
             $table->foreignId('ad_id')->nullable()->constrained()->cascadeOnUpdate()->onDelete('set null');
             $table->unsignedInteger('count')->default(0);
-            $table->ipAddress('viewer');
+            $table->ipAddress('ip');
             $table->timestamps();
         });
         
@@ -33,7 +33,7 @@ return new class extends Migration
             $table->id();
             $table->morphs('clickable');
             $table->unsignedInteger('count')->default(0);
-            $table->ipAddress('viewer');
+            $table->ipAddress('ip');
             $table->json('meta');
             $table->timestamps();
         });

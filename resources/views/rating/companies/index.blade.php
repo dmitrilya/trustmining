@@ -5,7 +5,7 @@
         </h1>
     </x-slot>
 
-    <div class="max-w-7xl mx-auto px-2 py-4 sm:p-4 lg:p-6 space-y-2 sm:space-y-4">
+    <x-block.base-container class="space-y-2 sm:space-y-4">
         <x-breadcrumbs.breadcrumbs>
             <x-breadcrumbs.breadcrumb position="1" :href="route('ratings')" :name="__('meta.rating.breadcrumb')" />
             <x-breadcrumbs.breadcrumb position="2" :name="__('meta.rating.companies.breadcrumb')" />
@@ -41,5 +41,5 @@
                 </a>
             </div>
         @endforeach
-    </div>
+    </x-block.base-container>
 </x-app-layout>

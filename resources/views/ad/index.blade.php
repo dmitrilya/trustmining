@@ -78,7 +78,7 @@
         </div>
     </x-slot>
 
-    <div class="max-w-7xl mx-auto px-2 py-4 sm:p-6 lg:p-8">
+    <x-block.base-container>
         @include('ad.components.blurb')
         @include('ad.components.filter')
 
@@ -99,5 +99,5 @@
         <div class="grid gap-2 grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5" id="infinite-loader" x-data="{}" x-init="new InfiniteLoader({ endpoint: '{{ route('ads', request()->route()->originalParameters()) }}', data: {{ request()->collect() }}, page: {{ $ads->currentPage() }}, lastPage: {{ $ads->lastPage() }}, count: 15 });">
             @include('ad.components.list', ['owner' => false])
         </div>
-    </div>
+    </x-block.base-container>
 </x-app-layout>

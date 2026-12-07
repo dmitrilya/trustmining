@@ -1,7 +1,7 @@
 <x-app-layout :title="__('meta.database.genset.model.title', ['brand' => $brand->name, 'name' => $model->name, 'power' => $model->max_power])" :description="__('meta.database.genset.model.description', ['brand' => $brand->name, 'name' => $model->name, 'power' => $model->max_power])">
     <link href="https://cdn.jsdelivr.net/npm/quill@2.0.3/dist/quill.snow.css" rel="stylesheet">
 
-    <div class="max-w-7xl mx-auto px-2 py-4 sm:p-6 lg:p-8">
+    <x-block.base-container>
         <x-breadcrumbs.breadcrumbs>
             <x-breadcrumbs.breadcrumb position="1" :href="route('database.gas-gensets')" :name="__('Gas generators')" />
             <x-breadcrumbs.breadcrumb position="2" :href="route('database.gas-gensets.brand', ['gpuBrand' => $brand->slug])" :name="$brand->name" />
@@ -196,5 +196,5 @@
                 @include('ad.components.list', ['owner' => false])
             </div>
         </section>
-    </div>
+    </x-block.base-container>
 </x-app-layout>

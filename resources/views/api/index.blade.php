@@ -1,5 +1,5 @@
 <x-app-layout :title="__('meta.api.title')" :description="__('meta.api.description')">
-    <div class="max-w-7xl mx-auto px-2 py-4 sm:p-6 lg:p-8">
+    <x-block.base-container>
         <x-breadcrumbs.breadcrumbs>
             <x-breadcrumbs.breadcrumb position="1" name="API Documentation" />
         </x-breadcrumbs.breadcrumbs>
@@ -29,8 +29,8 @@
                             <div class="ml-3">
                                 <p class="text-sm text-amber-800 dark:text-amber-200 font-bold">{{ __('Important Requirement') }}</p>
                                 <p class="text-xs text-amber-600 dark:text-amber-400 mt-1">
-                                    {{ __('Each API request must contain a header') }} <code
-                                        class="bg-amber-500/10 px-1 py-0.5 rounded">Accept: application/json</code>.
+                                    {{ __('Each API request must contain a header') }} <code class="bg-amber-500/10 px-1 py-0.5 rounded">Accept:
+                                        application/json</code>.
                                     {{ __('Without it, the server will return an incorrect response in HTML format instead of JSON') }}.
                                 </p>
                             </div>
@@ -125,7 +125,8 @@
                                         <td class="pr-2 py-2 pl-4 text-indigo-500 whitespace-nowrap">└ waiting</td>
                                         <td class="pr-2 py-2 text-slate-600 dark:text-slate-400">int|null</td>
                                         <td class="py-2 text-slate-600 dark:text-slate-400">{{ __('Delivery lead time in days') }}. <span
-                                                class="italic text-amber-600 dark:text-amber-400">({{ __('mandatory only if') }} availability == preorder)</span></td>
+                                                class="italic text-amber-600 dark:text-amber-400">({{ __('mandatory only if') }} availability ==
+                                                preorder)</span></td>
                                     </tr>
                                     <tr>
                                         <td class="pr-2 py-2 text-indigo-500 font-bold">price</td>
@@ -314,5 +315,5 @@
                 </div>
             </div>
         </div>
-    </div>
+    </x-block.base-container>
 </x-app-layout>

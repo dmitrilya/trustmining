@@ -69,7 +69,7 @@
     });">
     <div class="bg-white/40 dark:bg-slate-900/40 backdrop-blur-xl border-b border-slate-300 dark:border-slate-700 w-full shadow shadow-logo-color"
         @mouseleave="closeAllExcept('openSearch')">
-        <div class="w-full max-w-7xl mx-auto px-3 sm:px-5 lg:px-7">
+        <div class="w-full max-w-8xl mx-auto px-3 sm:px-5 lg:px-7">
             @include('layouts.navigation')
 
             @if (isset($header))

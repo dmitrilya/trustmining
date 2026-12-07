@@ -9,7 +9,7 @@
         <meta property="og:type" content="website">
     </x-slot>
 
-    <div class="max-w-7xl mx-auto px-2 py-4 sm:p-6 lg:p-8" x-data="{ ad_category_name: null }">
+    <x-block.base-container x-data="{ ad_category_name: null }">
         @if ($user->company && !$user->company->moderation)
             @include('shop.components.about')
         @endif
@@ -58,5 +58,5 @@
         <div class="mt-8 sm:mt-12 lg:mt-14">
             {{ $ads->links() }}
         </div>
-    </div>
+    </x-block.base-container>
 </x-app-layout>

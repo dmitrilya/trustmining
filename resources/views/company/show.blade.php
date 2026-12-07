@@ -1,13 +1,12 @@
 <x-app-layout :title="__('meta.company.show.title', ['name' => $company->name])" :description="__('meta.company.show.description', ['name' => $company->name])">
     <script src="https://api-maps.yandex.ru/v3/?apikey=edbdf37c-6677-43bf-8434-455e393b7362&lang=ru_RU"></script>
-
     @php
         $auth = Auth::user();
         $user = $company->user;
         $card = $company->card;
     @endphp
 
-    <div class="max-w-7xl mx-auto px-2 sm:px-6 md:px-8 py-8">
+    <x-block.base-container>
         @include('shop.components.about')
 
         @if (isset($moderation))
@@ -37,5 +36,5 @@
             'documents' => ['changed' => false, 'data' => $company->documents],
             'video' => ['changed' => false, 'data' => $company->video],
         ])
-    </div>
+    </x-block.base-container>
 </x-app-layout>

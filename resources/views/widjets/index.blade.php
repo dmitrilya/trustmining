@@ -1,5 +1,5 @@
 <x-app-layout :title="__('meta.widjets.title')" :description="__('meta.widjets.description')">
-    <div class="max-w-7xl mx-auto px-2 py-4 sm:p-6 lg:p-8" x-data="{ widjet: '{{ request()->widjet ?? 'calculator' }}' }">
+    <x-block.base-container x-data="{ widjet: '{{ request()->widjet ?? 'calculator' }}' }">
         <div class="flex flex-wrap gap-2 sm:gap-3 mb-8 lg:mb-12">
             @foreach (['calculator' => 'Mining calculator', 'difficulty' => 'Network difficulty', 'coin-stat' => 'Coin information'] as $widjet => $widjet_header)
                 <div @click="widjet = '{{ $widjet }}'" class="flex items-center cursor-pointer px-2 py-1 xs:px-2 md:px-3 md:py-2 group border rounded-md"
@@ -34,5 +34,5 @@
                 @include('widjets.coin-stat')
             </div>
         </template>
-    </div>
+    </x-block.base-container>
 </x-app-layout>

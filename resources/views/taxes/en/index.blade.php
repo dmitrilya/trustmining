@@ -100,7 +100,7 @@
         });
     </script>
 
-    <div class="max-w-9xl mx-auto px-2 py-4 sm:p-6 lg:p-8">
+    <x-block.base-container>
         <div class="grid grid-cols-1 xl:grid-cols-7 gap-4">
             <div x-init="toc($el, '{{ __('TOC') }}', false, 'space-y-1')"
                 class="bg-white/40 dark:bg-slate-900/40 border border-slate-300 dark:border-slate-700 shadow shadow-logo-color rounded-xl p-2 sm:p-4 lg:p-6 space-y-12 text-sm xl:col-span-5">
@@ -1446,4 +1446,5 @@
                 <div class="max-h-[80vh] overflow-y-auto" id="toc-lg-container"></div>
             </div>
         </div>
+    </x-block.base-container>
 </x-app-layout>

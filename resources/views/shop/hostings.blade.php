@@ -9,7 +9,7 @@
         <meta property="og:type" content="website">
     </x-slot>
 
-    <div class="max-w-7xl mx-auto px-2 py-4 sm:p-6 lg:p-8">
+    <x-block.base-container>
         @if ($user->company && !$user->company->moderation)
             @include('shop.components.about')
         @endif
@@ -21,5 +21,5 @@
 
             @include('hosting.components.list')
         </div>
-    </div>
+    </x-block.base-container>
 </x-app-layout>

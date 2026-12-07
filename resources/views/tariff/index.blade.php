@@ -24,8 +24,8 @@
     </div>
 
     <div class="bg-slate-100 relative z-20">
-        <div class="max-w-7xl mx-auto px-2 sm:px-6 lg:px-8 pt-8 pb-16 relative">
+        <x-block.base-container>
             @include('tariff.components.tariffs')
-        </div>
+        </x-block.base-container>
     </div>
 </x-app-layout>

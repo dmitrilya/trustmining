@@ -13,7 +13,7 @@
         </h1>
     </x-slot>
 
-    <div class="max-w-8xl mx-auto px-2 py-4 sm:p-4 lg:p-6">
+    <x-block.base-container>
         <div class="xl:flex items-start gap-4">
             <div class="flex-1 min-w-0 xl:max-w-[calc(100%-400px)]">
                 <div itemscope itemtype="https://schema.org/ViewAction"
@@ -66,5 +66,5 @@
         </div>
 
         @include('calculator.components.faq')
-    </div>
+    </x-block.base-container>
 </x-app-layout>

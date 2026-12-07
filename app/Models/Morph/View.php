@@ -17,7 +17,7 @@ class View extends Model
     protected $fillable = [
         'viewable_id',
         'viewable_type',
-        'viewer',
+        'ip',
         'ad_id',
         'count',
         'created_at'

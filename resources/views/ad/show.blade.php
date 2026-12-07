@@ -18,7 +18,7 @@
         <link href="https://cdn.jsdelivr.net/npm/quill@2.0.3/dist/quill.snow.css" rel="stylesheet">
     @endif
 
-    <div class="max-w-8xl mx-auto px-2 py-4 sm:p-6 md:p-8">
+    <x-block.base-container>
         @include('ad.components.breadcrumbs')
 
         <div class="xl:flex items-start gap-4">
@@ -107,5 +107,5 @@
                 </template>
             </div>
         </div>
-    </div>
+    </x-block.base-container>
 </x-app-layout>

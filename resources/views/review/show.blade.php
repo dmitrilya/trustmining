@@ -7,7 +7,7 @@
         </div>
     </x-slot>
 
-    <div class="max-w-7xl mx-auto px-2 py-4 sm:p-6 lg:p-8">
+    <x-block.base-container>
         @include('moderation.components.buttons')
 
         <div class="w-full bg-white shadow shadow-logo-color rounded-xl lg:rounded-l-none flex flex-col p-1 sm:p-4">
@@ -48,5 +48,5 @@
                 </div>
             </div>
         </div>
-    </div>
+    </x-block.base-container>
 </x-app-layout>
