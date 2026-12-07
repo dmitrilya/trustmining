@@ -21,7 +21,8 @@ class Order extends Model
         'amount',
         'method',
         'months',
-        'status'
+        'status',
+        'paid_at'
     ];
 
     /**

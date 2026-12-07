@@ -31,6 +31,8 @@ class User extends Authenticatable implements MustVerifyEmail
         'balance',
         'password',
         'email_verified_at',
+        'tariff_id',
+        'tariff_from'
     ];
 
     public static array $searchWeights = [
