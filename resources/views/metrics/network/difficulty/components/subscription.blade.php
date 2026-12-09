@@ -1,4 +1,4 @@
-<x-modal name="difficulty-subscription" maxWidth="xs" rounded="rounded-xl">
+<x-modal name="difficulty-subscription" maxWidth="xs" rounded="rounded-2xl">
     <div class="p-4 lg:p-6">
         <div class="flex justify-between items-start mb-6">
             <h2 class="text-lg text-slate-800 dark:text-slate-200">
@@ -6,7 +6,7 @@
             </h2>
 
             <button type="button" aria-label="{{ __('Close') }}"
-                class="ml-4 flex w-6 h-6 items-center justify-center rounded-md bg-white dark:bg-slate-950 text-slate-500"
+                class="ml-4 flex w-6 h-6 items-center justify-center rounded-2xl bg-white dark:bg-slate-950 text-slate-500"
                 @click="show = false">
                 <span class="sr-only">Close</span>
                 <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"

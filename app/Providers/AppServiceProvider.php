@@ -120,7 +120,6 @@ class AppServiceProvider extends ServiceProvider
             'asic-model'    => \App\Models\Database\AsicModel::class,
             'gpu-brand'     => \App\Models\Database\GPUBrand::class,
             'gpu-model'     => \App\Models\Database\GPUModel::class,
-            'blog-article'  => \App\Models\Blog\BlogArticle::class,
             'review'        => \App\Models\Morph\Review::class,
             'moderation'    => \App\Models\Morph\Moderation::class,
 

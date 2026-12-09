@@ -16,8 +16,7 @@
     <x-block.base-container>
         <div class="xl:flex items-start gap-4">
             <div class="flex-1 min-w-0 xl:max-w-[calc(100%-400px)]">
-                <div itemscope itemtype="https://schema.org/ViewAction"
-                    class="bg-white/40 dark:bg-slate-900/40 border border-slate-300 dark:border-slate-700 shadow-lg shadow-logo-color rounded-xl p-2 pt-3 sm:p-4">
+                <x-block.big-card itemscope itemtype="https://schema.org/ViewAction">
                     @include('calculator.components.calculator')
 
                     @include('calculator.components.description')
@@ -25,7 +24,7 @@
                     <div class="mt-4 sm:mt-6 md:px-2 lg:px-4 md:pb-2 lg:pb-4">
                         @include('calculator.components.liked')
                     </div>
-                </div>
+                </x-block.big-card>
 
                 <section class="mt-4 sm:mt-6 lg:mt-8">
                     <div class="flex items-center justify-between px-4 py-1.5 lg:px-5 lg:py-2 gap-4 mb-2 sm:mb-3">
@@ -45,10 +44,9 @@
             <div x-data="{ isXL: window.matchMedia('(min-width: 1280px)').matches }" x-init="if (!isXL) window.initLazyComponent($data, '1280px')" class="hidden xl:flex flex-col gap-4 w-sm max-w-sm">
                 <template x-if="isXL">
                     <div class="flex flex-col gap-4 w-full">
-                        <div style="min-height: 435px"
-                            class="bg-white/40 dark:bg-slate-900/40 border border-slate-300 dark:border-slate-700 overflow-hidden shadow shadow-logo-color rounded-xl p-2 sm:p-3">
+                        <x-block.card style="min-height: 435px">
                             <script src="https://trustmining.ru/build/assets/difficulty-widjet.js" data-theme="dark" data-blocks="prediction,history"></script>
-                        </div>
+                        </x-block.card>
 
                         <x-ai-kodex targetWidth="1280" />
 

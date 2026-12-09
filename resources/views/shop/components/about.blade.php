@@ -3,10 +3,10 @@
 <div itemprop="mainEntity" itemscope itemtype="https://schema.org/Organization">
     @if ($user->company->banner)
         <img itemprop="image" src="{{ Storage::url($user->company->banner) }}" alt="{{ $user->name }} banner"
-            class="w-full aspect-960/360 rounded-xl mb-4 lg:mb-6">
+            class="w-full aspect-960/360 rounded-2xl mb-4 lg:mb-6">
     @endif
 
-    <div class="border border-slate-300 dark:border-slate-700 shadow-lg shadow-logo-color rounded-xl p-4 lg:p-6 mb-4 lg:mb-6">
+    <div class="border border-slate-300 dark:border-slate-700 shadow-lg shadow-logo-color rounded-2xl p-4 lg:p-6 mb-4 lg:mb-6">
         @if ($user->caption)
             @php
                 $params = explode('|', $user->caption);
@@ -14,7 +14,7 @@
 
             @if (count($params) == 2 && in_array($params[0], ['amber', 'emerald', 'rose', 'indigo']))
                 <div
-                    class="w-full text-center mb-4 bg-{{ $params[0] }}-500/10 border-2 border-{{ $params[0] }}-500/30 rounded-lg px-3 py-2 sm:py-4">
+                    class="w-full text-center mb-4 bg-{{ $params[0] }}-500/10 border-2 border-{{ $params[0] }}-500/30 rounded-2xl px-3 py-2 sm:py-4">
                     <div class="text-{{ $params[0] }}-600 dark:text-{{ $params[0] }}-400 font-black text-lg sm:text-xl lg:text-2xl">
                         {{ __($params[1]) }}
                     </div>

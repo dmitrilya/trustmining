@@ -63,30 +63,30 @@
                     </div>
 
                     <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 mt-2">
-                        <x-block.card class="text-center p-2 sm:p-3">
-                            <x-font.card-caption :sm="true">{{ __('Spins in the period') }}</x-font.card-caption>
+                        <x-block.card class="text-center">
+                            <x-font.card-name :sm="true">{{ __('Spins in the period') }}</x-font.card-name>
                             <span class="text-lg font-black text-slate-600 dark:text-slate-400 font-mono">{{ $totalSiteSpinsInPeriod }}</span>
                         </x-block.card>
 
-                        <x-block.card class="text-center p-2 sm:p-3">
-                            <x-font.card-caption :sm="true">{{ __('Prize drops') }}</x-font.card-caption>
+                        <x-block.card class="text-center">
+                            <x-font.card-name :sm="true">{{ __('Prize drops') }}</x-font.card-name>
                             <span class="text-lg font-black text-indigo-500 font-mono">{{ $allPrizeSpins->count() }}</span>
                         </x-block.card>
 
-                        <x-block.card class="text-center p-2 sm:p-3">
-                            <x-font.card-caption :sm="true">{{ __('Authorized') }}</x-font.card-caption>
+                        <x-block.card class="text-center">
+                            <x-font.card-name :sm="true">{{ __('Authorized') }}</x-font.card-name>
                             <span class="text-lg font-black text-indigo-500 font-mono">{{ $authorizedSpins->count() }}</span>
                         </x-block.card>
 
-                        <x-block.card class="text-center p-2 sm:p-3">
-                            <x-font.card-caption :sm="true">{{ __('With TG binding') }}</x-font.card-caption>
+                        <x-block.card class="text-center">
+                            <x-font.card-name :sm="true">{{ __('With TG binding') }}</x-font.card-name>
                             <span class="text-lg font-black text-emerald-500 font-mono">{{ $withTgIdSpins->count() }}</span>
                         </x-block.card>
                     </div>
 
                     <div class="flex justify-end mt-2">
                         <button type="button" data-url="{{ route('roulette.download-results', ['roulettePrize' => $prize->id]) }}"
-                            class="download-tg-ids inline-flex items-center gap-2 px-3 py-2 bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700/80 border border-slate-300 dark:border-slate-700 text-slate-600 dark:text-slate-400 font-bold text-xs uppercase tracking-wider rounded-lg transition shadow cursor-pointer">
+                            class="download-tg-ids inline-flex items-center gap-2 px-3 py-2 bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700/80 border border-slate-300 dark:border-slate-700 text-slate-600 dark:text-slate-400 font-bold text-xs uppercase tracking-wider rounded-2xl transition shadow cursor-pointer">
                             <svg class="w-4 h-4 text-slate-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path>
                             </svg>

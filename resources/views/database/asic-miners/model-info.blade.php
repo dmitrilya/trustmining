@@ -1,12 +1,6 @@
-<div itemscope itemtype="https://schema.org/Product"
-    class="bg-white/40 dark:bg-slate-900/40 border border-slate-300 dark:border-slate-700 overflow-hidden shadow shadow-logo-color rounded-xl p-2 sm:p-4 md:p-6 lg:p-14"
-    x-data={} x-init="addView('asic-model', {{ $model->id }})">
-    {{-- <div class="mb-6 md:mb-12">
-                @include('database.components.model-images')
-            </div> --}}
-
-    <div class="mx-auto md:grid md:grid-cols-3 md:grid-rows-[auto,auto,1fr] md:gap-x-8">
-        <div class="md:col-span-2 md:border-r border-slate-300 dark:border-slate-700 md:pr-8">
+<x-block.big-card itemscope itemtype="https://schema.org/Product" x-data={} x-init="addView('asic-model', {{ $model->id }})">
+    <div class="mx-auto md:grid md:grid-cols-3 md:grid-rows-[auto,auto,1fr] md:gap-x-4 lg:gap-x-6">
+        <div class="md:col-span-2 md:border-r border-slate-300 dark:border-slate-700 md:pr-4 lg:pr-6">
             <meta itemprop="brand" content="{{ $brand->name }}" />
             <div class="flex justify-between">
                 <h1 itemprop="name" class="text-xl font-bold tracking-tight text-slate-800 dark:text-slate-200 sm:text-2xl md:text-3xl">
@@ -28,7 +22,7 @@
         <div class="mt-6 md:mt-0">
             <h2 class="sr-only">{{ __('Information') }}</h2>
 
-            <div class="w-full rounded-lg overflow-hidden mb-4 sm:mb-6">
+            <div class="w-full rounded-2xl overflow-hidden mb-4 sm:mb-6">
                 <img itemprop="image" class="w-full object-cover" src="{{ Storage::url('asic-miners/' . $model->slug . '_380.webp') }}"
                     alt="{{ $brand->name }} {{ $model->name }}">
             </div>
@@ -94,4 +88,4 @@
     </div>
 
     @include('database.asic-miners.tabs')
-</div>
+</x-block.big-card>

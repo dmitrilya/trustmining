@@ -8,8 +8,8 @@
         </h1>
     </x-slot>
 
-    <div class="max-w-3xl mx-auto px-2 py-4 sm:p-6 lg:p-8">
-        <div class="p-2 sm:p-4 lg:p-6 bg-white/40 dark:bg-slate-900/40 border border-slate-300 dark:border-slate-700 shadow shadow-logo-color rounded-xl">
+    <x-block.container class="max-w-3xl">
+        <x-block.big-card>
             <p class="text-xxs sm:text-xs text-slate-600 mt-6">* - {{ __('required fields') }}</p>
 
             <form method="post" action="{{ route('hosting.store') }}" class="mt-2 space-y-6" enctype=multipart/form-data x-data="{ description: `{{ old('description') }}` }"
@@ -72,7 +72,7 @@
                     </div>
 
                     <ul role="listbox" style="display: none" x-show="open && sugs" x-ref="suggestionList"
-                        class="absolute z-10 mt-1 w-full overflow-auto bg-white/40 dark:bg-slate-900/40 border border-slate-300 dark:border-slate-700 backdrop-blur-xl rounded-lg shadow-lg shadow-logo-color focus:outline-none">
+                        class="absolute z-10 mt-1 w-full overflow-auto bg-white/40 dark:bg-slate-900/40 border border-slate-300 dark:border-slate-700 backdrop-blur-xl rounded-2xl shadow-lg shadow-logo-color focus:outline-none">
                     </ul>
                 </div>
 
@@ -139,6 +139,6 @@
 
                 <x-buttons.primary-button class="block ml-auto">{{ __('Save') }}</x-buttons.primary-button>
             </form>
-        </div>
-    </div>
+        </x-block.big-card>
+    </x-block.container>
 </x-app-layout>

@@ -60,7 +60,7 @@
 @endphp
 
 <div x-show="tab == 'faq'" class="h-full flex flex-col p-4 md:p-6 bg-white/40 dark:bg-slate-900/40 border border-slate-300 dark:border-slate-700 rounded-b-2xl" role="tabpanel"
-    aria-labelledby="faq-tab" x-data="{ search: '' }">
+    aria-labelledby="faq-tab" x-data="{ search: '' }" style="display: none">
     <x-inputs.text-input class="mb-4" @input="search = $el.value" placeholder="{{ __('Search question') }}" />
 
     <div x-data="{ item: 0 }" class="pr-4 h-full divide-y-2 divide-slate-300 dark:divide-slate-700 overflow-y-auto"

@@ -36,9 +36,9 @@
         x-transition:enter-start="transform opacity-0 scale-95" x-transition:enter-end="transform opacity-100 scale-100"
         x-transition:leave="transition ease-in duration-100" x-transition:leave-start="transform opacity-100 scale-100"
         x-transition:leave-end="transform opacity-0 scale-95"
-        class="absolute z-50 mt-2 {{ $width }} rounded-md shadow-lg shadow-logo-color backdrop-blur-xl {{ $alignmentClasses }}"
+        class="absolute z-50 mt-2 {{ $width }} rounded-2xl shadow-lg shadow-logo-color backdrop-blur-xl {{ $alignmentClasses }}"
         style="display: none;" @click="open = false">
-        <div class="rounded-md ring-1 ring-slate-300 dark:ring-slate-700 overflow-hidden {{ $contentClasses }}">
+        <div class="rounded-2xl ring-1 ring-slate-300 dark:ring-slate-700 overflow-hidden {{ $contentClasses }}">
             {{ $content }}
         </div>
     </div>

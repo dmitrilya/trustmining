@@ -5,12 +5,11 @@
             <x-breadcrumbs.breadcrumb position="2" :name="$brand->name" />
         </x-breadcrumbs.breadcrumbs>
 
-        <div class="bg-white/40 dark:bg-slate-900/40 border border-slate-300 dark:border-slate-700 overflow-hidden shadow shadow-logo-color rounded-xl p-2 sm:p-4 md:p-6"
-            x-data="modelsData" x-init="addView('asic-brand', {{ $brand->id }})">
+        <x-block.big-card x-data="modelsData" x-init="addView('asic-brand', {{ $brand->id }})">
             <div class="grid grid-cols-2 xs:grid-cols-3 sm:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 gap-1 sm:gap-2 md:mr-8">
                 @foreach ($algos as $algo)
                     <div @click="algo && algo == '{{ $algo->id }}' ? filter(null, search) : filter('{{ $algo->id }}', search)"
-                        class="flex items-center cursor-pointer px-2 py-1 xs:px-2 md:px-3 md:py-2 group border rounded-md"
+                        class="flex items-center cursor-pointer px-2 py-1 xs:px-2 md:px-3 md:py-2 group border rounded-2xl"
                         :class="{
                             'bg-indigo-200 dark:bg-indigo-600 border-indigo-500 dark:border-indigo-700': algo ==
                                 '{{ $algo->id }}',
@@ -112,7 +111,7 @@
 
             <template x-for="model in models.slice(0, pageCount * page)" :key="model.b + '_' + model.n">
                 <a :href="'/asic-miners/' + model.b + '/' + model.s"
-                    class="model py-1 sm:py-2 group rounded-md grid grid-cols-5 sm:grid-cols-6 md:grid-cols-7 lg:grid-cols-8 xl:grid-cols-9 gap-1 xs:gap-2 items-center">
+                    class="model py-1 sm:py-2 group rounded-2xl grid grid-cols-5 sm:grid-cols-6 md:grid-cols-7 lg:grid-cols-8 xl:grid-cols-9 gap-1 xs:gap-2 items-center">
                     <h5 class="font-semibold text-slate-600 dark:text-slate-400 text-xxs sm:text-xs group-hover:text-slate-800 dark:group-hover:text-slate-200 col-span-2"
                         x-text="model.n">
                     </h5>
@@ -139,7 +138,7 @@
                     </div>
                 </a>
             </template>
-        </div>
+        </x-block.big-card>
 
         @foreach ($brand->asicModels as $asicModel)
             <a aria-label="{{ $brand->name }} {{ $asicModel->name }}"

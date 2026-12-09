@@ -74,14 +74,9 @@
 
         <main>
             <x-block.base-container>
-                <div class="grid grid-cols-1 xl:grid-cols-4 gap-4 sm:gap-6 items-start">
-                    <div class="xl:col-span-3">
-                        <div itemscope itemtype="https://schema.org/ViewAction"
-                            class="bg-white/40 dark:bg-slate-900/40 border border-slate-300 dark:border-slate-700 shadow-lg shadow-logo-color rounded-xl p-2 pt-3 sm:p-4">
-                            @include('calculator.components.calculator')
-                        </div>
-                    </div>
-                </div>
+                <x-block.big-card itemscope itemtype="https://schema.org/ViewAction">
+                    @include('calculator.components.calculator')
+                </x-block.big-card>
             </x-block.base-container>
         </main>
     </div>

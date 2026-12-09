@@ -1,5 +1,4 @@
-<div
-    class="bg-white/40 dark:bg-slate-900/40 border border-slate-300 dark:border-slate-700 shadow shadow-logo-color rounded-xl p-2 sm:p-4 lg:p-6 space-y-4 lg:space-y-6">
+<x-block.big-card class="space-y-4 lg:space-y-6">
     @php
         $reviewsCount = $model->moderatedReviews->count();
         $momentRating = $reviewsCount ? $model->moderatedReviews->avg('rating') : 0;
@@ -9,7 +8,8 @@
             ? $model->data->asicVersions
                 ->where(
                     'hashrate',
-                    (float) $ads->where('asic_model_slug', $model->slug)->where('price', '!=', 0)->sortByDesc('asic_version_hashrate')->first()->asic_version_hashrate,
+                    (float) $ads->where('asic_model_slug', $model->slug)->where('price', '!=', 0)->sortByDesc('asic_version_hashrate')->first()
+                        ->asic_version_hashrate,
                 )
                 ->first()
             : null;
@@ -17,7 +17,7 @@
             $minPrice = $ads
                 ->where('asic_version_hashrate', $versionWithAds->hashrate)
                 ->where('price', '!=', 0)
-                ->sortBy(fn ($ad) => $ad->price * $ad->coin_rate)
+                ->sortBy(fn($ad) => $ad->price * $ad->coin_rate)
                 ->first();
         }
     @endphp
@@ -73,4 +73,4 @@
             <x-characteristics.characteristic name="Power" :value="$version->efficiency * $version->hashrate . ' W'" />
         </x-characteristics.characteristics>
     @endif
-</div>
+</x-block.big-card>

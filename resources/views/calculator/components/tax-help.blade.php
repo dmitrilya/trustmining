@@ -1,6 +1,5 @@
 <div class="relative inline-block" x-data="{ open: false }" @click="open = !open" @click.away="open = false">
-    <div
-        class="flex items-center text-xs sm:text-sm text-slate-500 hover:text-slate-800 dark:hover:text-slate-200 cursor-pointer transition duration-100">
+    <div class="flex items-center text-xs sm:text-sm text-slate-500 hover:text-slate-800 dark:hover:text-slate-200 cursor-pointer transition duration-100">
         <svg class="w-4 h-4 sm:w-5 sm:h-5 shrink-0" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
             <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
                 d="M9.529 9.988a2.502 2.502 0 1 1 5 .191A2.441 2.441 0 0 1 12 12.582V14m-.01 3.008H12M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" />
@@ -10,16 +9,13 @@
         </span>
     </div>
 
-    <div x-show="open" x-transition:enter="transition ease-out duration-300" x-transition:enter-start="opacity-0 scale-95"
+    <x-block.card x-show="open" x-transition:enter="transition ease-out duration-300" x-transition:enter-start="opacity-0 scale-95"
         x-transition:enter-end="opacity-100 scale-100" x-transition:leave="transition ease-in duration-100" x-transition:leave-start="opacity-100 scale-100"
-        x-transition:leave-end="opacity-0 scale-95" style="display: none"
-        class="absolute w-64 sm:w-96 bottom-5 left-0 p-2 sm:p-4 bg-white/40 dark:bg-slate-900/40 backdrop-blur-xl border border-slate-300 dark:border-slate-700 shadow-lg shadow-logo-color rounded-xl z-20">
-        <h3 class="text-sm font-bold text-slate-800 dark:text-slate-200 border-b border-slate-300 dark:border-slate-700 pb-2 mb-3">
-            {{ __('Mining taxation guide') }}
-        </h3>
-        <div class="space-y-2">
+        x-transition:leave-end="opacity-0 scale-95" style="display: none" title="Mining taxation guide" titleTag="h4"
+        class="absolute w-64 sm:w-96 bottom-5 left-0 backdrop-blur-xl z-20 space-y-2">
+        <div class="space-y-2 border-t border-slate-300 dark:border-slate-700 pt-2">
             <div class="space-y-1">
-                <div class="px-2 flex items-center text-xs font-bold bg-indigo-500/10 text-indigo-500 py-1 rounded-md">
+                <div class="px-2 flex items-center text-xs font-bold bg-indigo-500/10 text-indigo-500 py-1 rounded-2xl">
                     <span class="mr-1.5">👤</span> {{ __('Individuals (excluding IE)') }}
                 </div>
                 <ul class="text-xxs sm:text-xs text-slate-600 dark:text-slate-400 space-y-1 pt-1 list-disc list-inside">
@@ -31,7 +27,7 @@
             </div>
 
             <div class="space-y-1">
-                <div class="px-2 flex items-center text-xs font-bold bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 py-1 rounded-md">
+                <div class="px-2 flex items-center text-xs font-bold bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 py-1 rounded-2xl">
                     <span class="mr-1.5">💼</span>
                     {{ __('IE (OSNO)') }}
                 </div>
@@ -44,7 +40,7 @@
             </div>
 
             <div class="space-y-1">
-                <div class="px-2 flex items-center text-xs font-bold bg-blue-500/10 text-blue-600 dark:text-blue-400 py-1 rounded-md">
+                <div class="px-2 flex items-center text-xs font-bold bg-blue-500/10 text-blue-600 dark:text-blue-400 py-1 rounded-2xl">
                     <span class="mr-1.5">🏢</span>
                     {{ __('Legal entities (OSNO)') }}
                 </div>
@@ -65,5 +61,5 @@
                 </a>
             </div>
         </div>
-    </div>
+    </x-block.card>
 </div>

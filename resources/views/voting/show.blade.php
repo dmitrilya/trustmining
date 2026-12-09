@@ -4,7 +4,7 @@
             {{ $category->name() }}
         </h1>
 
-        <div class="text-xs xs:text-sm px-4 py-2 rounded-xl bg-indigo-500/10 border border-indigo-600 text-indigo-500 uppercase tracking-widest">
+        <div class="text-xs xs:text-sm px-4 py-2 rounded-2xl bg-indigo-500/10 border border-indigo-600 text-indigo-500 uppercase tracking-widest">
             {{ now()->translatedFormat('F') }}</div>
     </div>
 
@@ -12,8 +12,7 @@
 
     <div class="mt-4 sm:mt-6 grid grid-cols-1 xs:grid-cols-2 md:grid-cols-3 lg:grid-cols-2 xl:grid-cols-3 gap-2 sm:gap-4" x-data="votingWidget('{{ route('voting.vote', $category->slug()) }}', {{ collect(['Vote' => __('Vote'), 'Growth' => __('Growth'), 'Depreciation' => __('Depreciation'), 'Vote counted' => __('Vote counted'), 'Network error. Please try again' => __('Network error. Please try again')]) }})">
         @foreach ($candidates as $candidate)
-            <div
-                class="bg-white/40 dark:bg-slate-900/40 border border-slate-300 dark:border-slate-700 shadow shadow-logo-color rounded-xl flex flex-col justify-between p-2 sm:p-3">
+            <x-block-card class="flex flex-col justify-between">
                 <div class="flex xs:flex-col items-center">
                     <a class="min-w-16 w-16 h-16 sm:min-w-20 sm:w-20 sm:h-20 rounded-full overflow-hidden hover:ring ring-indigo-600 mr-2 xs:mr-0 xs:mb-3"
                         href="{{ $candidate['href'] }}">
@@ -34,7 +33,7 @@
                         <span x-text="getButtonText('{{ $category->morphClass() }}', {{ $candidate['id'] }})">{{ __('Vote') }}</span>
                     </x-buttons.primary-button>
                 </div>
-            </div>
+            </x-block-card>
         @endforeach
     </div>
 </x-home-layout>

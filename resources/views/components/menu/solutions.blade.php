@@ -3,7 +3,7 @@
         <div class="pt-4 pb-4 sm:pb-6">
             <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-6">
                 <div class="space-y-4 w-full">
-                    <x-font.card-caption class="mb-4 sm:mb-6">{{ __('Project') }}</x-font.card-caption>
+                    <x-font.card-name class="mb-4 sm:mb-6">{{ __('Project') }}</x-font.card-name>
 
                     {{-- <div class="group flex items-center">
                         <svg fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"
@@ -37,18 +37,6 @@
                         <a class="under text-sm lg:text-base text-slate-800 dark:text-slate-200 font-semibold"
                             href="{{ route('about') }}">{{ __('About project') }}</a>
                     </div>
-
-                    {{-- <div class="group flex items-center">
-                        <svg fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"
-                            aria-hidden="true" xmlns="http://www.w3.org/2000/svg"
-                            class="w-4 h-4 lg:w-5 lg:h-5 text-slate-500 mr-2">
-                            <path stroke-linecap="round" stroke-linejoin="round"
-                                d="M12 7.5h1.5m-1.5 3h1.5m-7.5 3h7.5m-7.5 3h7.5m3-9h3.375c.621 0 1.125.504 1.125 1.125V18a2.25 2.25 0 01-2.25 2.25M16.5 7.5V18a2.25 2.25 0 002.25 2.25M16.5 7.5V4.875c0-.621-.504-1.125-1.125-1.125H4.125C3.504 3.75 3 4.254 3 4.875V18a2.25 2.25 0 002.25 2.25h13.5M6 7.5h3v3H6v-3z">
-                            </path>
-                        </svg>
-                        <a class="under text-sm lg:text-base text-slate-800 dark:text-slate-200 font-semibold"
-                            href="{{ route('blog') }}">{{ __('Blog') }}</a>
-                    </div> --}}
 
                     <div class="group flex items-center">
                         <svg class="w-4 h-4 lg:w-5 lg:h-5 text-slate-500 mr-2" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24"
@@ -152,7 +140,7 @@
                     </div> --}}
                 </div>
                 <div class="space-y-4 w-full">
-                    <x-font.card-caption class="mb-4 sm:mb-6">{{ __('Tools') }}</x-font.card-caption>
+                    <x-font.card-name class="mb-4 sm:mb-6">{{ __('Tools') }}</x-font.card-name>
 
                     {{-- <div class="group flex items-center">
                         <svg fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"

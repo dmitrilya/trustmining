@@ -2,21 +2,21 @@
     <nav role="navigation" aria-label="{{ __('Pagination Navigation') }}" class="flex items-center justify-between px-4 py-2 xs:py-3 sm:px-6 sm:py-4">
         <div class="flex justify-between flex-1 sm:hidden">
             @if ($paginator->onFirstPage())
-                <span class="relative inline-flex items-center px-4 py-2 text-sm text-slate-500 bg-white dark:bg-slate-950 border border-slate-300 dark:border-slate-700 cursor-default leading-5 rounded-md">
+                <span class="relative inline-flex items-center px-4 py-2 text-sm text-slate-500 bg-white dark:bg-slate-950 border border-slate-300 dark:border-slate-700 cursor-default leading-5 rounded-2xl">
                     {!! __('pagination.previous') !!}
                 </span>
             @else
-                <a href="{{ $paginator->previousPageUrl() }}" class="relative inline-flex items-center px-4 py-2 text-sm text-slate-600 dark:text-slate-400 bg-white dark:bg-slate-950 border border-slate-300 dark:border-slate-700 leading-5 rounded-md hover:text-slate-500 focus:outline-none focus:ring-2 ring-slate-300 dark:ring-slate-700 focus:border-indigo-300 active:bg-slate-100 active:bg-slate-900 active:text-slate-800 dark:active:text-slate-200 transition ease-in-out duration-100">
+                <a href="{{ $paginator->previousPageUrl() }}" class="relative inline-flex items-center px-4 py-2 text-sm text-slate-600 dark:text-slate-400 bg-white dark:bg-slate-950 border border-slate-300 dark:border-slate-700 leading-5 rounded-2xl hover:text-slate-500 focus:outline-none focus:ring-2 ring-slate-300 dark:ring-slate-700 focus:border-indigo-300 active:bg-slate-100 active:bg-slate-900 active:text-slate-800 dark:active:text-slate-200 transition ease-in-out duration-100">
                     {!! __('pagination.previous') !!}
                 </a>
             @endif
 
             @if ($paginator->hasMorePages())
-                <a href="{{ $paginator->nextPageUrl() }}" class="relative inline-flex items-center px-4 py-2 ml-3 text-sm text-slate-600 dark:text-slate-400 bg-white dark:bg-slate-950 border border-slate-300 dark:border-slate-700 leading-5 rounded-md hover:text-slate-500 focus:outline-none focus:ring-2 ring-slate-300 dark:ring-slate-700 focus:border-indigo-300 active:bg-slate-100 active:bg-slate-900 active:text-slate-800 dark:active:text-slate-200 transition ease-in-out duration-100">
+                <a href="{{ $paginator->nextPageUrl() }}" class="relative inline-flex items-center px-4 py-2 ml-3 text-sm text-slate-600 dark:text-slate-400 bg-white dark:bg-slate-950 border border-slate-300 dark:border-slate-700 leading-5 rounded-2xl hover:text-slate-500 focus:outline-none focus:ring-2 ring-slate-300 dark:ring-slate-700 focus:border-indigo-300 active:bg-slate-100 active:bg-slate-900 active:text-slate-800 dark:active:text-slate-200 transition ease-in-out duration-100">
                     {!! __('pagination.next') !!}
                 </a>
             @else
-                <span class="relative inline-flex items-center px-4 py-2 ml-3 text-sm text-slate-500 bg-white dark:bg-slate-950 border border-slate-300 dark:border-slate-700 cursor-default leading-5 rounded-md">
+                <span class="relative inline-flex items-center px-4 py-2 ml-3 text-sm text-slate-500 bg-white dark:bg-slate-950 border border-slate-300 dark:border-slate-700 cursor-default leading-5 rounded-2xl">
                     {!! __('pagination.next') !!}
                 </span>
             @endif
@@ -33,18 +33,18 @@
             </div>
 
             <div>
-                <span class="relative z-0 inline-flex shadow rounded-md">
+                <span class="relative z-0 inline-flex shadow rounded-2xl">
                     {{-- Previous Page Link --}}
                     @if ($paginator->onFirstPage())
                         <span aria-disabled="true" aria-label="{{ __('pagination.previous') }}">
-                            <span class="relative inline-flex items-center px-2 py-2 text-sm text-slate-500 bg-white dark:bg-slate-950 border border-slate-300 dark:border-slate-700 cursor-default rounded-l-md leading-5" aria-hidden="true">
+                            <span class="relative inline-flex items-center px-2 py-2 text-sm text-slate-500 bg-white dark:bg-slate-950 border border-slate-300 dark:border-slate-700 cursor-default rounded-l-2xl leading-5" aria-hidden="true">
                                 <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
                                     <path fill-rule="evenodd" d="M12.707 5.293a1 1 0 010 1.414L9.414 10l3.293 3.293a1 1 0 01-1.414 1.414l-4-4a1 1 0 010-1.414l4-4a1 1 0 011.414 0z" clip-rule="evenodd" />
                                 </svg>
                             </span>
                         </span>
                     @else
-                        <a href="{{ $paginator->previousPageUrl() }}" rel="prev" class="relative inline-flex items-center px-2 py-2 text-sm text-slate-500 bg-white dark:bg-slate-950 border border-slate-300 dark:border-slate-700 rounded-l-md leading-5 hover:text-slate-400 dark:hover:text-slate-600 focus:z-10 focus:outline-none focus:ring-2 ring-slate-300 dark:ring-slate-700 focus:border-indigo-300 active:bg-slate-100 active:bg-slate-900 active:text-slate-500 transition ease-in-out duration-100" aria-label="{{ __('pagination.previous') }}">
+                        <a href="{{ $paginator->previousPageUrl() }}" rel="prev" class="relative inline-flex items-center px-2 py-2 text-sm text-slate-500 bg-white dark:bg-slate-950 border border-slate-300 dark:border-slate-700 rounded-l-2xl leading-5 hover:text-slate-400 dark:hover:text-slate-600 focus:z-10 focus:outline-none focus:ring-2 ring-slate-300 dark:ring-slate-700 focus:border-indigo-300 active:bg-slate-100 active:bg-slate-900 active:text-slate-500 transition ease-in-out duration-100" aria-label="{{ __('pagination.previous') }}">
                             <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
                                 <path fill-rule="evenodd" d="M12.707 5.293a1 1 0 010 1.414L9.414 10l3.293 3.293a1 1 0 01-1.414 1.414l-4-4a1 1 0 010-1.414l4-4a1 1 0 011.414 0z" clip-rule="evenodd" />
                             </svg>
@@ -78,14 +78,14 @@
 
                     {{-- Next Page Link --}}
                     @if ($paginator->hasMorePages())
-                        <a href="{{ $paginator->nextPageUrl() }}" rel="next" class="relative inline-flex items-center px-2 py-2 -ml-px text-sm text-slate-500 bg-white dark:bg-slate-950 border border-slate-300 dark:border-slate-700 rounded-r-md leading-5 hover:text-slate-400 dark:hover:text-slate-600 focus:z-10 focus:outline-none focus:ring-2 ring-slate-300 dark:ring-slate-700 focus:border-indigo-300 active:bg-slate-100 active:bg-slate-900 active:text-slate-500 transition ease-in-out duration-100" aria-label="{{ __('pagination.next') }}">
+                        <a href="{{ $paginator->nextPageUrl() }}" rel="next" class="relative inline-flex items-center px-2 py-2 -ml-px text-sm text-slate-500 bg-white dark:bg-slate-950 border border-slate-300 dark:border-slate-700 rounded-r-2xl leading-5 hover:text-slate-400 dark:hover:text-slate-600 focus:z-10 focus:outline-none focus:ring-2 ring-slate-300 dark:ring-slate-700 focus:border-indigo-300 active:bg-slate-100 active:bg-slate-900 active:text-slate-500 transition ease-in-out duration-100" aria-label="{{ __('pagination.next') }}">
                             <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
                                 <path fill-rule="evenodd" d="M7.293 14.707a1 1 0 010-1.414L10.586 10 7.293 6.707a1 1 0 011.414-1.414l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414 0z" clip-rule="evenodd" />
                             </svg>
                         </a>
                     @else
                         <span aria-disabled="true" aria-label="{{ __('pagination.next') }}">
-                            <span class="relative inline-flex items-center px-2 py-2 -ml-px text-sm text-slate-500 bg-white dark:bg-slate-950 border border-slate-300 dark:border-slate-700 cursor-default rounded-r-md leading-5" aria-hidden="true">
+                            <span class="relative inline-flex items-center px-2 py-2 -ml-px text-sm text-slate-500 bg-white dark:bg-slate-950 border border-slate-300 dark:border-slate-700 cursor-default rounded-r-2xl leading-5" aria-hidden="true">
                                 <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
                                     <path fill-rule="evenodd" d="M7.293 14.707a1 1 0 010-1.414L10.586 10 7.293 6.707a1 1 0 011.414-1.414l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414 0z" clip-rule="evenodd" />
                                 </svg>

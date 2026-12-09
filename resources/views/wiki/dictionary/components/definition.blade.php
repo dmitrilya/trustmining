@@ -1,6 +1,4 @@
-<div class="p-3 bg-white/40 dark:bg-slate-900/40 border border-slate-300 dark:border-slate-700 shadow shadow-logo-color rounded-xl ">
-    <x-font.card-caption>{{ __('Definition of the day') }}</x-font.card-caption>
-
+<x-block.card name="Definition of the day">
     @php
         $dayOfYear = now()->dayOfYear;
         $seed = $dayOfYear + now()->year * 1000;
@@ -22,4 +20,4 @@
 
     <a class="block w-fit ml-auto text-xs sm:text-sm text-indigo-500 hover:text-indigo-600"
         href="{{ route('dictionary.term', ['dictionaryCategory' => $term->dictionaryCategory->name, 'dictionaryTerm' => $term->name]) }}">{{ __('Details') }}</a>
-</div>
+</x-block.card>

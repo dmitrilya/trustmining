@@ -5,7 +5,7 @@
         </x-breadcrumbs.breadcrumbs>
 
         <div
-            class="bg-white/40 dark:bg-slate-900/40 border border-slate-300 dark:border-slate-700 overflow-hidden shadow shadow-logo-color rounded-xl p-4 md:p-6 space-y-16">
+            class="bg-white/40 dark:bg-slate-900/40 border border-slate-300 dark:border-slate-700 overflow-hidden shadow shadow-logo-color rounded-2xl p-4 md:p-6 space-y-16">
             <div class="max-w-3xl space-y-6 sm:space-y-8 lg:space-y-10">
                 <span
                     class="inline-flex items-center gap-1.5 px-3 py-1 bg-indigo-500/10 border border-indigo-500/30 rounded-full text-xs text-indigo-400 font-bold uppercase tracking-wider">
@@ -20,7 +20,7 @@
                 </p>
                 <div class="pt-4 flex flex-wrap gap-4">
                     <a href="#consultation"
-                        class="px-5 py-3 bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-xs uppercase tracking-widest rounded-xl transition shadow-lg shadow-indigo-600/20 active:scale-95">
+                        class="px-5 py-3 bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-xs uppercase tracking-widest rounded-2xl transition shadow-lg shadow-indigo-600/20 active:scale-95">
                         Get a consultation
                     </a>
                     <div class="flex items-center gap-2 text-xs text-slate-400">
@@ -40,9 +40,9 @@
                 <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
 
                     <div
-                        class="bg-slate-50 dark:bg-slate-800/40 border border-slate-300 dark:border-slate-700 p-5 rounded-xl flex flex-col justify-between hover:border-indigo-500/50 transition group">
+                        class="bg-slate-50 dark:bg-slate-800/40 border border-slate-300 dark:border-slate-700 p-5 rounded-2xl flex flex-col justify-between hover:border-indigo-500/50 transition group">
                         <div class="space-y-3">
-                            <div class="w-10 h-10 bg-indigo-500/10 border border-indigo-500/30 rounded-xl flex items-center justify-center text-xl shadow">
+                            <div class="w-10 h-10 bg-indigo-500/10 border border-indigo-500/30 rounded-2xl flex items-center justify-center text-xl shadow">
                                 📋</div>
                             <h3 class="text-base font-bold text-slate-800 dark:text-slate-200 group-hover:text-indigo-600 transition">
                                 Registration and licensing</h3>
@@ -54,9 +54,9 @@
                     </div>
 
                     <div
-                        class="bg-slate-50 dark:bg-slate-800/40 border border-slate-300 dark:border-slate-700 p-5 rounded-xl flex flex-col justify-between hover:border-emerald-500/50 transition group">
+                        class="bg-slate-50 dark:bg-slate-800/40 border border-slate-300 dark:border-slate-700 p-5 rounded-2xl flex flex-col justify-between hover:border-emerald-500/50 transition group">
                         <div class="space-y-3">
-                            <div class="w-10 h-10 bg-emerald-500/10 border border-emerald-500/30 rounded-xl flex items-center justify-center text-xl shadow">
+                            <div class="w-10 h-10 bg-emerald-500/10 border border-emerald-500/30 rounded-2xl flex items-center justify-center text-xl shadow">
                                 💸</div>
                             <h3 class="text-base font-bold text-slate-800 dark:text-slate-200 group-hover:text-emerald-400 transition">
                                 Recovery from crypto scammers</h3>
@@ -68,9 +68,9 @@
                     </div>
 
                     <div
-                        class="bg-slate-50 dark:bg-slate-800/40 border border-slate-300 dark:border-slate-700 p-5 rounded-xl flex flex-col justify-between hover:border-indigo-500/50 transition group">
+                        class="bg-slate-50 dark:bg-slate-800/40 border border-slate-300 dark:border-slate-700 p-5 rounded-2xl flex flex-col justify-between hover:border-indigo-500/50 transition group">
                         <div class="space-y-3">
-                            <div class="w-10 h-10 bg-indigo-500/10 border border-indigo-500/30 rounded-xl flex items-center justify-center text-xl shadow">
+                            <div class="w-10 h-10 bg-indigo-500/10 border border-indigo-500/30 rounded-2xl flex items-center justify-center text-xl shadow">
                                 ⚡</div>
                             <h3 class="text-base font-bold text-slate-800 dark:text-slate-200 group-hover:text-indigo-600 transition">
                                 Energy supply for mining</h3>
@@ -82,9 +82,9 @@
                     </div>
 
                     <div
-                        class="bg-slate-50 dark:bg-slate-800/40 border border-slate-300 dark:border-slate-700 p-5 rounded-xl flex flex-col justify-between hover:border-emerald-500/50 transition group">
+                        class="bg-slate-50 dark:bg-slate-800/40 border border-slate-300 dark:border-slate-700 p-5 rounded-2xl flex flex-col justify-between hover:border-emerald-500/50 transition group">
                         <div class="space-y-3">
-                            <div class="w-10 h-10 bg-emerald-500/10 border border-emerald-500/30 rounded-xl flex items-center justify-center text-xl shadow">
+                            <div class="w-10 h-10 bg-emerald-500/10 border border-emerald-500/30 rounded-2xl flex items-center justify-center text-xl shadow">
                                 📦</div>
                             <h3 class="text-base font-bold text-slate-800 dark:text-slate-200 group-hover:text-emerald-400 transition">
                                 Equipment supply support</h3>
@@ -96,9 +96,9 @@
                     </div>
 
                     <div
-                        class="bg-slate-50 dark:bg-slate-800/40 border border-slate-300 dark:border-slate-700 p-5 rounded-xl flex flex-col justify-between hover:border-indigo-500/50 transition group">
+                        class="bg-slate-50 dark:bg-slate-800/40 border border-slate-300 dark:border-slate-700 p-5 rounded-2xl flex flex-col justify-between hover:border-indigo-500/50 transition group">
                         <div class="space-y-3">
-                            <div class="w-10 h-10 bg-indigo-500/10 border border-indigo-500/30 rounded-xl flex items-center justify-center text-xl shadow">
+                            <div class="w-10 h-10 bg-indigo-500/10 border border-indigo-500/30 rounded-2xl flex items-center justify-center text-xl shadow">
                                 🏗️</div>
                             <h3 class="text-base font-bold text-slate-800 dark:text-slate-200 group-hover:text-indigo-600 transition">
                                 Legal support for mining</h3>
@@ -110,9 +110,9 @@
                     </div>
 
                     <div
-                        class="bg-slate-50 dark:bg-slate-800/40 border border-slate-300 dark:border-slate-700 p-5 rounded-xl flex flex-col justify-between hover:border-rose-500/50 transition group">
+                        class="bg-slate-50 dark:bg-slate-800/40 border border-slate-300 dark:border-slate-700 p-5 rounded-2xl flex flex-col justify-between hover:border-rose-500/50 transition group">
                         <div class="space-y-3">
-                            <div class="w-10 h-10 bg-rose-500/10 border border-rose-500/30 rounded-xl flex items-center justify-center text-xl shadow">
+                            <div class="w-10 h-10 bg-rose-500/10 border border-rose-500/30 rounded-2xl flex items-center justify-center text-xl shadow">
                                 🚨</div>
                             <h3 class="text-base font-bold text-slate-800 dark:text-slate-200 group-hover:text-rose-400 transition">
                                 Disputes under Federal Law No. 115-FZ and No. 161-FZ</h3>
@@ -125,7 +125,7 @@
                 </div>
             </div>
 
-            <div class="bg-amber-500/10 border-l-4 border-amber-500/50 p-4 rounded-r-md">
+            <div class="bg-amber-500/10 border-l-4 border-amber-500/50 p-4 rounded-r-2xl">
                 <div class="flex items-start gap-3">
                     <div class="text-lg">⚠️</div>
                     <div class="space-y-1">
@@ -148,13 +148,13 @@
                         Describe your situation in the form. Our specialized lawyers will review the case materials and contact
                         you within 15 minutes for an initial analysis of the prospects of the dispute.
                     </p>
-                    <div class="p-3 bg-slate-50 dark:bg-slate-800/20 border border-slate-300 dark:border-slate-700 rounded-xl space-y-2 text-xs text-slate-500">
+                    <div class="p-3 bg-slate-50 dark:bg-slate-800/20 border border-slate-300 dark:border-slate-700 rounded-2xl space-y-2 text-xs text-slate-500">
                         <div>Your data is protected by an NDA</div>
                         <div>Confidential and anonymous</div>
                     </div>
                 </div>
 
-                <div class="lg:col-span-2 bg-slate-50 dark:bg-slate-800/30 border border-slate-300 dark:border-slate-700 p-4 md:p-6 rounded-xl">
+                <div class="lg:col-span-2 bg-slate-50 dark:bg-slate-800/30 border border-slate-300 dark:border-slate-700 p-4 md:p-6 rounded-2xl">
                     <form method="POST" action="" x-data="{ name: '', contact: '', message: '', isSending: false }"
                         @submit.prevent="isSending = true; axios.post(\$el.action, { name, contact, message }).then(r => {
                               isSending = false;
@@ -172,12 +172,12 @@
                             <div class="space-y-1">
                                 <label class="text-xs font-bold text-slate-400 uppercase tracking-wider">Your name or company</label>
                                 <input type="text" x-model="name" required placeholder="Ivan I."
-                                    class="w-full bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 rounded-xl text-sm px-4 py-2.5 focus:ring-1 focus:ring-indigo-500 focus:border-indigo-500 outline-none">
+                                    class="w-full bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 rounded-2xl text-sm px-4 py-2.5 focus:ring-1 focus:ring-indigo-500 focus:border-indigo-500 outline-none">
                             </div>
                             <div class="space-y-1">
                                 <label class="text-xs font-bold text-slate-400 uppercase tracking-wider">Telegram or Phone</label>
                                 <input type="text" x-model="contact" required placeholder="@username / +7..."
-                                    class="w-full bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 rounded-xl text-sm px-4 py-2.5 focus:ring-1 focus:ring-indigo-500 focus:border-indigo-500 outline-none">
+                                    class="w-full bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 rounded-2xl text-sm px-4 py-2.5 focus:ring-1 focus:ring-indigo-500 focus:border-indigo-500 outline-none">
                             </div>
                         </div>
 
@@ -185,12 +185,12 @@
                             <label class="text-xs font-bold text-slate-400 uppercase tracking-wider">Brief description of the situation</label>
                             <textarea x-model="message" required rows="3"
                                 placeholder="Describe the essence of the problem (e.g.: the bank blocked my account under 115-FZ after a P2P transaction)..."
-                                class="w-full bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 rounded-xl text-sm px-4 py-2.5 focus:ring-1 focus:ring-indigo-500 focus:border-indigo-500 outline-none resize-none"></textarea>
+                                class="w-full bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 rounded-2xl text-sm px-4 py-2.5 focus:ring-1 focus:ring-indigo-500 focus:border-indigo-500 outline-none resize-none"></textarea>
                         </div>
 
                         <div class="flex justify-end">
                             <button type="submit" :disabled="isSending"
-                                class="w-full sm:w-auto px-6 py-3 bg-primary-gradient rounded-xl font-bold text-xs text-white uppercase tracking-widest hover:opacity-90 transition disabled:opacity-50">
+                                class="w-full sm:w-auto px-6 py-3 bg-primary-gradient rounded-2xl font-bold text-xs text-white uppercase tracking-widest hover:opacity-90 transition disabled:opacity-50">
                                 <span x-show="!isSending">Send request</span>
                                 <span x-show="isSending" class="animate-pulse">Processing...</span>
                             </button>

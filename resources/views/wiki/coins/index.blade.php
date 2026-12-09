@@ -19,8 +19,8 @@
 
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2 xxxl:grid-cols-3 gap-2">
             @foreach ($coins as $coin)
-                <div x-show="search === '' || '{{ $coin->name . ' ' . $coin->abbreviation }}'.toLowerCase().indexOf(search.toLowerCase()) !== -1"
-                    class="flex flex-col justify-between bg-white/40 dark:bg-slate-900/40 border border-slate-300 dark:border-slate-700 shadow shadow-logo-color rounded-xl p-2 sm:p-4">
+                <x-block.card x-show="search === '' || '{{ $coin->name . ' ' . $coin->abbreviation }}'.toLowerCase().indexOf(search.toLowerCase()) !== -1"
+                    class="flex flex-col justify-between">
                     <div>
                         <div class="flex items-center gap-2">
                             <img alt="{{ $coin->name }} icon" class="w-8 sm:w-10"
@@ -51,7 +51,7 @@
                     <a class="block w-fit ml-auto text-xs sm:text-sm text-indigo-500 hover:text-indigo-600 mt-2 sm:mt-3"
                         aria-label="{{ __('Learn more about') }} {{ $coin->name }}"
                         href="{{ route('coin.show', ['coin' => $coin->slug]) }}">{{ __('Details') }}</a>
-                </div>
+                </x-block.card>
             @endforeach
         </div>
     </div>

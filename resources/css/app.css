@@ -57,6 +57,10 @@
 @source inline("min-h-[129px]");
 @source inline("before:{content-[''],absolute,left-0,top-2,{h,w}-0.5,bg-current,rounded-full}");
 @source inline("bg-{green-100,red-500,amber-500}");
+@source inline("bg-{emerald,blue,amber,violet,cyan,pink,indigo,orange,teal}-500/10");
+@source inline("border-{emerald,blue,amber,violet,cyan,pink,indigo,orange,teal}-500/30");
+@source inline("text-{emerald,blue,amber,violet,cyan,pink,indigo,orange,teal}-600");
+@source inline("dark:text-{emerald,blue,amber,violet,cyan,pink,indigo,orange,teal}-400");
 @source inline("border-{red-500/60,amber-500/50,indigo-500/50}");
 @source inline("from-{red,amber,indigo}-800/40");
 @source inline("to-{red-900/20,amber-900/10,indigo-900/10}");

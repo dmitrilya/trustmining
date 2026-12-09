@@ -15,7 +15,7 @@
             <div>
                 <x-inputs.input-label for="search" :value="__('Coins')" />
                 <div
-                    class="mt-1 flex items-center overflow-hidden bg-white dark:bg-slate-950 rounded-md shadow shadow-logo-color ring-1 ring-inset ring-slate-300 dark:ring-slate-700 focus-within:ring-indigo-500 dark:focus-within:ring-indigo-500 pr-2">
+                    class="mt-1 flex items-center overflow-hidden bg-white dark:bg-slate-950 rounded-2xl shadow shadow-logo-color ring-1 ring-inset ring-slate-300 dark:ring-slate-700 focus-within:ring-indigo-500 dark:focus-within:ring-indigo-500 pr-2">
                     <input type="text" id="search" x-model="search" placeholder="Bitcoin"
                         class="py-1.5 px-3 bg-transparent border-0 focus:ring-0 focus:outline-none text-slate-600 dark:text-slate-400 w-full" />
                 </div>
@@ -26,7 +26,7 @@
                     <template x-for="coin in coins" :key="coin.id">
                         <div @click="coins.splice(coins.indexOf(coin), 1);allCoins.push(coin)"
                             x-text="coin.abbreviation"
-                            class="cursor-pointer px-1 py-0.5 xs:px-2 xs:py-1 rounded-md bg-indigo-600 hover:bg-indigo-500 dark:hover:bg-slate-800 text-white text-xxs xs:text-xs">
+                            class="cursor-pointer px-1 py-0.5 xs:px-2 xs:py-1 rounded-2xl bg-indigo-600 hover:bg-indigo-500 dark:hover:bg-slate-800 text-white text-xxs xs:text-xs">
                         </div>
                     </template>
                 </div>
@@ -36,11 +36,11 @@
                 <template x-for="coin in filteredCoins.slice(0, 5)" :key="coin.id">
                     <div @click="coins.push(coin);allCoins.splice(allCoins.indexOf(coin), 1);search = ''"
                         x-text="coin.abbreviation"
-                        class="cursor-pointer px-1 py-0.5 xs:px-2 xs:py-1 rounded-md bg-slate-50 dark:bg-slate-950 hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-800 dark:text-slate-200 text-xxs xs:text-xs">
+                        class="cursor-pointer px-1 py-0.5 xs:px-2 xs:py-1 rounded-2xl bg-slate-50 dark:bg-slate-950 hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-800 dark:text-slate-200 text-xxs xs:text-xs">
                     </div>
                 </template>
                 <div x-show="filteredCoins.length > 5"
-                    class="px-1 py-0.5 sm:px-2 sm:py-1 rounded-md bg-slate-50 dark:bg-slate-950 hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-800 dark:text-slate-200 text-xxs sm:text-xs">
+                    class="px-1 py-0.5 sm:px-2 sm:py-1 rounded-2xl bg-slate-50 dark:bg-slate-950 hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-800 dark:text-slate-200 text-xxs sm:text-xs">
                     <span x-text="filteredCoins.length - 5"></span>
                     {{ __('coins more') }}
                 </div>

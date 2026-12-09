@@ -10,10 +10,10 @@
     <x-block.base-container>
         @include('moderation.components.buttons')
 
-        <div class="w-full bg-white shadow shadow-logo-color rounded-xl lg:rounded-l-none flex flex-col p-1 sm:p-4">
-            <div class="bg-slate-100 p-1 rounded-t-md min-h-72">
+        <div class="w-full bg-white shadow shadow-logo-color rounded-2xl lg:rounded-l-none flex flex-col p-1 sm:p-4">
+            <div class="bg-slate-100 p-1 rounded-t-2xl min-h-72">
                 <div class="bg-slate-100 p-1 sm:p-5 h-full space-y-8 duration-100">
-                    <div class="flex flex-col w-full leading-1.5 p-4 md-p-6 border-slate-300 bg-white rounded-lg">
+                    <div class="flex flex-col w-full leading-1.5 p-4 md-p-6 border-slate-300 bg-white rounded-2xl">
                         <div class="flex justify-between mb-3">
                             <div class="text-base font-semibold text-slate-800">
                                 {{ $review->user->name }}

@@ -8,14 +8,14 @@
              }); }, 200)}">
     <template x-if="opened">
         <div class="contents">
-            <x-modal name="roulette" maxWidth="2xl" rounded="rounded-xl" :show="true">
+            <x-modal name="roulette" maxWidth="2xl" rounded="rounded-2xl" :show="true">
                 <div class="p-2 xs:p-4 sm:p-6" x-init="$watch('isSpinning', value => { if (!value && wonPrize) $dispatch('close'); })">
                     <div class="flex justify-between items-center mb-2">
                         <h2 class="text-2xl font-black text-slate-800 dark:text-slate-200 tracking-tight">
                             {{ __('Try your luck') }}</h2>
 
                         <button type="button" aria-label="{{ __('Close') }}"
-                            class="ml-4 flex w-6 h-6 items-center justify-center rounded-md bg-white dark:bg-slate-950 text-slate-500"
+                            class="ml-4 flex w-6 h-6 items-center justify-center rounded-2xl bg-white dark:bg-slate-950 text-slate-500"
                             @click="$dispatch('close'); closeRoulette()">
                             <span class="sr-only">Close</span>
                             <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true">
@@ -37,7 +37,7 @@
                             class="absolute -bottom-1 left-1/2 -translate-x-1/2 z-30 w-0 h-0 border-l-8 border-l-transparent border-r-8 border-r-transparent border-b-14 border-b-indigo-500 drop-shadow-[0_0_8px_rgba(99,102,241,0.9)]">
                         </div>
 
-                        <div class="w-full h-40 ring-2 ring-inset ring-indigo-500 relative overflow-hidden rounded-xl flex items-center">
+                        <div class="w-full h-40 ring-2 ring-inset ring-indigo-500 relative overflow-hidden rounded-2xl flex items-center">
                             <div class="absolute top-0 left-0 w-12 h-full bg-linear-to-r from-slate-200 dark:from-slate-950 to-transparent z-20">
                             </div>
                             <div class="absolute top-0 right-0 w-12 h-full bg-linear-to-l from-slate-200 dark:from-slate-950 to-transparent z-20">
@@ -66,7 +66,7 @@
                                     </svg>
 
                                     <template x-for="(prize, i) in extendedPrizes" :key="i">
-                                        <div class="w-28 h-32 shrink-0 flex flex-col items-center justify-between px-2 py-4 rounded-xl border relative transition duration-300 overflow-hidden"
+                                        <div class="w-28 h-32 shrink-0 flex flex-col items-center justify-between px-2 py-4 rounded-2xl border relative transition duration-300 overflow-hidden"
                                             :class="prize.style.card + ' ' + prize.style.border">
 
                                             <div class="absolute inset-0 opacity-80 pointer-events-none z-0 select-none"
@@ -98,7 +98,7 @@
                     </div>
 
                     <div class="mt-4 mb-6">
-                        <x-font.card-caption class="text-center mb-4 sm:mb-6">{{ __('Prizes provided by partners') }}</x-font.card-caption>
+                        <x-font.card-name class="text-center mb-4 sm:mb-6">{{ __('Prizes provided by partners') }}</x-font.card-name>
 
                         <div class="grid grid-cols-3 xs:grid-cols-4 md:grid-cols-6 justify-items-center gap-3 xs:gap-4">
                             <template x-for="prize in prizes" :key="prize.id">
@@ -108,7 +108,7 @@
                                         :src="`/storage/${prize.user.company.logo}`" :alt="`${prize.name} icon`">
                                     <div class="text-center mt-1 xs:mt-2 text-xs sm:text-sm text-slate-800 dark:text-slate-200" x-text="prize.user.name"></div>
                                     <div
-                                        class="pointer-events-none absolute bottom-full left-1/2 -translate-x-1/2 mb-2 hidden group-hover:block bg-white dark:bg-slate-950 text-slate-800 dark:text-slate-200 text-xs font-bold py-1 px-2 xs:py-1.5 xs:px-3 rounded-md shadow-md whitespace-nowrap z-50">
+                                        class="pointer-events-none absolute bottom-full left-1/2 -translate-x-1/2 mb-2 hidden group-hover:block bg-white dark:bg-slate-950 text-slate-800 dark:text-slate-200 text-xs font-bold py-1 px-2 xs:py-1.5 xs:px-3 rounded-2xl shadow-md whitespace-nowrap z-50">
                                         <span x-text="prize.name"></span>
                                     </div>
                                 </a>
@@ -117,7 +117,7 @@
                     </div>
 
                     <button
-                        class="w-full items-center px-4 py-2.5 bg-primary-gradient rounded-lg font-bold text-xs text-white uppercase tracking-widest hover:opacity-90 focus:outline-none focus:opacity-90 transition disabled:cursor-not-allowed shadow-lg"
+                        class="w-full items-center px-4 py-2.5 bg-primary-gradient rounded-2xl font-bold text-xs text-white uppercase tracking-widest hover:opacity-90 focus:outline-none focus:opacity-90 transition disabled:cursor-not-allowed shadow-lg"
                         @click="spinTape" :disabled="isSpinning || timeToSpin > 0 || !isReady">
 
                         <span x-show="!isReady" class="inline-flex items-center gap-2">
@@ -142,7 +142,7 @@
                 </div>
             </x-modal>
 
-            <x-modal name="roulette_prize" maxWidth="xs" rounded="rounded-xl">
+            <x-modal name="roulette_prize" maxWidth="xs" rounded="rounded-2xl">
                 <div class="p-6 flex flex-col items-center text-center">
                     <div class="text-4xl mb-3">🎉</div>
                     <h3 class="text-2xl font-extrabold text-slate-800 dark:text-slate-200 mb-6">

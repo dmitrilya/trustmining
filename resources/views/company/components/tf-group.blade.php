@@ -52,12 +52,11 @@
                                 </div>
                             @else
                                 <div
-                                    class="text-xxs sm:text-xs font-mono w-6 flex justify-center py-0.5 rounded
-                                        {{ $component['score'] > 0
-                                            ? 'bg-emerald-500/10 text-emerald-600 dark:text-emerald-400'
-                                            : ($component['score'] < 0
-                                                ? 'bg-rose-500/10 text-rose-600 dark:text-rose-400'
-                                                : 'bg-slate-500/10 text-slate-500') }}">
+                                    class="text-xxs sm:text-xs font-mono w-6 flex justify-center py-0.5 rounded {{ $component['score'] > 0
+                                        ? 'bg-emerald-500/10 text-emerald-600 dark:text-emerald-400'
+                                        : ($component['score'] < 0
+                                            ? 'bg-rose-500/10 text-rose-600 dark:text-rose-400'
+                                            : 'bg-slate-500/10 text-slate-500') }}">
                                     {{ $component['score'] > 0 ? '+' : '' }}{{ $component['score'] }}
                                 </div>
                             @endif

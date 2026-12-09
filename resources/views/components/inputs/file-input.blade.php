@@ -71,7 +71,7 @@
     }
 }" @clear-files.window="handleClearFiles($event)">
     <label
-        class="flex flex-col items-center justify-center w-full h-28 sm:h-32 border-2 border-dashed rounded-xl cursor-pointer transition group"
+        class="flex flex-col items-center justify-center w-full h-28 sm:h-32 border-2 border-dashed rounded-2xl cursor-pointer transition group"
         :class="isDragOver ? 'border-indigo-500' :
             'border-slate-500 dark:border-slate-700 hover:border-indigo-500 dark:hover:border-indigo-500'"
         @dragover.prevent="isDragOver = true" @dragleave.prevent="isDragOver = false"

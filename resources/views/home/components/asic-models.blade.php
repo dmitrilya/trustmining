@@ -1,6 +1,4 @@
-<x-block.card class="p-2 sm:p-3" x-data="{ show: false }">
-    <x-font.card-caption>{{ __('Popular models') }}</x-font.card-caption>
-
+<x-block.card name="Popular models" x-data="{ show: false }">
     <div class="space-y-2 lg:space-y-3">
         @foreach ($asicModels->slice(0, 5) as $asicModel)
             <a href="{{ route('ads', ['adCategory' => 'miners', 'model' => $asicModel->slug]) }}" class="flex items-center group">

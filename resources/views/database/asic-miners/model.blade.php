@@ -22,7 +22,7 @@
         </x-breadcrumbs.breadcrumbs>
 
         @if (session('from_deleted_ad'))
-            <div class="bg-amber-500/10 border-l-4 border-amber-500/30 p-4 rounded-r-md mb-2 sm:mb-4">
+            <div class="bg-amber-500/10 border-l-4 border-amber-500/30 p-4 rounded-r-2xl mb-2 sm:mb-4">
                 <div class="flex">
                     <div class="shrink-0">⚠️</div>
                     <div class="ml-3">

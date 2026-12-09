@@ -1,10 +1,10 @@
 <template x-if="openedSearch">
     <div x-show="openSearch" x-collapse class="w-full overflow-hidden">
         <div class="pt-4 pb-4 sm:pb-6" x-data="search()">
-            <x-font.card-caption>{{ __('SEARCH BY TRUSTMINING') }}</x-font.card-caption>
+            <x-font.card-name>{{ __('SEARCH BY TRUSTMINING') }}</x-font.card-name>
 
             <div
-                class="group relative flex items-center max-w-sm p-3 mt-1 w-full rounded-xl shadow shadow-logo-color border-0 ring-1 ring-inset! ring-slate-300 dark:ring-slate-700 focus:ring-indigo-500 dark:focus:ring-emerald-500/50 focus:outline-none">
+                class="group relative flex items-center max-w-sm p-3 mt-1 w-full rounded-2xl shadow shadow-logo-color border-0 ring-1 ring-inset! ring-slate-300 dark:ring-slate-700 focus:ring-indigo-500 dark:focus:ring-emerald-500/50 focus:outline-none">
                 <input x-ref="searchInput" type="text" autocomplete="off" x-model="query" id="tm_search"
                     placeholder="{{ __('Find a miner, company or article...') }}" @input.debounce.500ms="search()" @keydown.escape="clear()"
                     class="peer block w-full border-0 bg-transparent p-0 text-slate-800 dark:text-slate-200 focus:outline-none focus:ring-0" />
@@ -15,7 +15,7 @@
                 </svg>
 
                 <button x-show="query.length" x-cloak type="button" aria-label="{{ __('Clear search') }}"
-                    class="ml-4 flex h-4 w-4 shrink-0 items-center justify-center rounded-md text-slate-500"
+                    class="ml-4 flex h-4 w-4 shrink-0 items-center justify-center rounded-2xl text-slate-500"
                     @click="clear(); $nextTick(() => $refs.searchInput.focus())">
                     <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
@@ -30,11 +30,11 @@
                             :class="activeCategory === category ?
                                 'bg-indigo-200 dark:bg-indigo-600 border-indigo-500 dark:border-indigo-700 text-indigo-500' :
                                 'border-slate-300 dark:border-slate-700 hover:border-indigo-500 dark:hover:border-indigo-700 text-slate-800 group-hover:text-indigo-600'"
-                            class="flex items-center cursor-pointer px-2 py-1 xs:px-2 md:px-3 md:py-2 group border rounded-xl dark:text-slate-200" role="tab"
+                            class="flex items-center cursor-pointer px-2 py-1 xs:px-2 md:px-3 md:py-2 group border rounded-2xl dark:text-slate-200" role="tab"
                             :aria-selected="activeCategory === category">
                             <span x-text="suggestions[category].label"></span>
 
-                            <span class="ml-1.5 rounded-md bg-slate-200 dark:bg-slate-800 px-1.5 py-0.5 text-xs text-slate-600 dark:text-slate-400"
+                            <span class="ml-1.5 rounded-2xl bg-slate-200 dark:bg-slate-800 px-1.5 py-0.5 text-xs text-slate-600 dark:text-slate-400"
                                 x-text="suggestions[category].items.length"></span>
                         </button>
                     </template>
@@ -42,9 +42,9 @@
 
                 <div x-show="categories.length > 0" x-ref="suggestionList" class="max-h-[min(55vh,480px)] overflow-y-auto" role="tabpanel">
                     <template x-for="(item, index) in activeItems" :key="item.href ?? `${activeCategory}-${index}`">
-                        <a :href="item.href" class="group flex mr-2 sm:mr-4 items-center gap-2 sm:gap-3 rounded-xl py-2">
+                        <a :href="item.href" class="group flex mr-2 sm:mr-4 items-center gap-2 sm:gap-3 rounded-2xl py-2">
                             <div
-                                class="flex w-6 h-6 min-w-6 xs:w-8 xs:h-8 xs:min-w-8 sm:w-10 sm:h-10 sm:min-w-10 shrink-0 items-center justify-center overflow-hidden rounded-xl bg-slate-200 dark:bg-slate-800 text-slate-600 dark:text-slate-400">
+                                class="flex w-6 h-6 min-w-6 xs:w-8 xs:h-8 xs:min-w-8 sm:w-10 sm:h-10 sm:min-w-10 shrink-0 items-center justify-center overflow-hidden rounded-2xl bg-slate-200 dark:bg-slate-800 text-slate-600 dark:text-slate-400">
                                 <template x-if="item.icon">
                                     <img :src="item.icon" :alt="item.name" class="h-full w-full object-contain p-1.5" loading="lazy" />
                                 </template>

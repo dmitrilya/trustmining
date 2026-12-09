@@ -9,7 +9,7 @@
 
     <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
         <a href="{{ route('database.asic-miners') }}"
-            class="group relative flex flex-col justify-between p-2 sm:p-4 lg:p-6 rounded-xl bg-rose-500/10 border border-rose-500/30 shadow-md transition-all duration-300">
+            class="group relative flex flex-col justify-between p-2 sm:p-4 lg:p-6 rounded-2xl bg-rose-500/10 border border-rose-500/30 shadow-md transition-all duration-300">
             <div>
                 <div class="flex items-center gap-2 mb-3">
                     <span class="text-2xl">⛏️</span>
@@ -28,7 +28,7 @@
         </a>
 
         <a href="{{ route('coins') }}"
-            class="group relative flex flex-col justify-between p-2 sm:p-4 lg:p-6 rounded-xl bg-cyan-500/10 border border-cyan-500/30 shadow-md transition-all duration-300">
+            class="group relative flex flex-col justify-between p-2 sm:p-4 lg:p-6 rounded-2xl bg-cyan-500/10 border border-cyan-500/30 shadow-md transition-all duration-300">
             <div>
                 <div class="flex items-center gap-2 mb-3">
                     <span class="text-2xl">🪙</span>
@@ -48,7 +48,7 @@
         </a>
 
         <a href="{{ route('algorithms') }}"
-            class="group relative flex flex-col justify-between p-2 sm:p-4 lg:p-6 rounded-xl bg-amber-500/10 border border-amber-500/30 shadow-md transition-all duration-300">
+            class="group relative flex flex-col justify-between p-2 sm:p-4 lg:p-6 rounded-2xl bg-amber-500/10 border border-amber-500/30 shadow-md transition-all duration-300">
             <div>
                 <div class="flex items-center gap-2 mb-3">
                     <span class="text-2xl">⚙️</span>
@@ -67,7 +67,7 @@
         </a>
 
         <a href="{{ route('dictionary') }}"
-            class="group relative flex flex-col justify-between p-2 sm:p-4 lg:p-6 rounded-xl bg-indigo-500/10 border border-indigo-500/30 shadow-md transition-all duration-300">
+            class="group relative flex flex-col justify-between p-2 sm:p-4 lg:p-6 rounded-2xl bg-indigo-500/10 border border-indigo-500/30 shadow-md transition-all duration-300">
             <div>
                 <div class="flex items-center gap-2 mb-3">
                     <span class="text-2xl">📖</span>

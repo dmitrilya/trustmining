@@ -6,7 +6,7 @@
         $card = $company->card;
     @endphp
 
-    <x-block.base-container>
+    <x-block.base-container class="space-y-2 sm:space-y-4">
         @include('shop.components.about')
 
         @if (isset($moderation))
@@ -24,10 +24,9 @@
         @endif
 
         @if (!isset($moderation))
-            <div
-                class="bg-white/40 dark:bg-slate-900/40 border border-slate-300 dark:border-slate-700 overflow-hidden shadow shadow-logo-color rounded-xl p-2 sm:p-4 md:p-6 lg:p-8 xl:p-10">
+            <x-block.big-card>
                 @include('company.components.tf')
-            </div>
+            </x-block.big-card>
         @endif
 
         @include('company.components.company', [

@@ -1,7 +1,7 @@
 <div x-data="{
     show: false,
     fullHeight: '64px'
-}" class="mt-6 md:mt-0 md:p-2 md:pt-0 lg:p-4 lg:pt-0">
+}" class="mt-4 sm:mt-6">
     <h2 class="mb-2 sm:mb-3 font-extrabold tracking-tight text-slate-800 dark:text-slate-200">
         {{ __('Profitability analysis overview') }}
     </h2>

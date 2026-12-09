@@ -1,11 +1,11 @@
-<x-block.card class="p-2 sm:p-4 lg:p-6 mt-2 sm:mt-4">
-    <x-font.card-caption>{{ __('Currency converter') }}</x-font.card-caption>
+<x-block.card class="sm:p-4 lg:p-6 mt-2 sm:mt-4">
+    <x-font.card-name>{{ __('Currency converter') }}</x-font.card-name>
 
     <div class="grid grid-cols-1 md:grid-cols-2 gap-2 sm:gap-4 items-center" x-data="currencyConverter(
         {{ collect($coins) }}, {{ json_encode($firstFieldCoinIds) }}, {{ json_encode($secondFieldCoinIds) }}
     )">
         <div
-            class="bg-white/40 dark:bg-slate-900/40 border border-slate-300 dark:border-slate-700 rounded-xl p-2 sm:p-4 flex flex-col justify-between focus-within:ring-1 ring-inset focus-within:ring-indigo-500 dark:focus-within:ring-indigo-500 transition-all">
+            class="bg-white/40 dark:bg-slate-900/40 border border-slate-300 dark:border-slate-700 rounded-2xl p-2 sm:p-4 flex flex-col justify-between focus-within:ring-1 ring-inset focus-within:ring-indigo-500 dark:focus-within:ring-indigo-500 transition-all">
             <div class="flex justify-between items-center mb-3 gap-2 h-8 sm:h-9">
                 <template x-if="firstCoin">
                     <img :src="'/storage/coins/64/' + firstCoin.abbreviation + '.webp'" :alt="firstCoin.name" class="w-8 h-8 rounded-full object-cover">
@@ -30,7 +30,7 @@
         </div>
 
         <div
-            class="bg-white/40 dark:bg-slate-900/40 border border-slate-300 dark:border-slate-700 rounded-xl p-2 sm:p-4 flex flex-col justify-between focus-within:ring-1 ring-inset focus-within:ring-indigo-500 dark:focus-within:ring-indigo-500 transition-all">
+            class="bg-white/40 dark:bg-slate-900/40 border border-slate-300 dark:border-slate-700 rounded-2xl p-2 sm:p-4 flex flex-col justify-between focus-within:ring-1 ring-inset focus-within:ring-indigo-500 dark:focus-within:ring-indigo-500 transition-all">
             <div class="flex justify-between items-center mb-3 gap-2 h-8 sm:h-9">
                 <template x-if="secondCoin">
                     <img :src="'/storage/coins/64/' + secondCoin.abbreviation + '.webp'" :alt="secondCoin.name" class="w-8 h-8 rounded-full object-cover">

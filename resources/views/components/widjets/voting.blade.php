@@ -5,13 +5,13 @@
     $roundId = $period->currentRoundId();
     $morphClass = $category->morphClass();
 
-    $class = $type == 'widjet' ? 'p-2 sm:p-3' : 'p-2 sm:p-4 md:p-6 mt-2 sm:mt-4';
+    $class = $type == 'widjet' ? '' : 'sm:p-4 md:p-6 mt-2 sm:mt-4';
 @endphp
 
-<div {{ $attributes->merge(['class' => $class . ' bg-white/40 dark:bg-slate-900/40 border border-slate-300 dark:border-slate-700 overflow-hidden shadow shadow-logo-color rounded-xl']) }}
+<x-block.card {{ $attributes->merge(['class' => $class]) }}
     x-data="votingWidget('{{ route('voting.vote', $category->slug()) }}', {{ collect(['Vote' => __('Vote'), 'Growth' => __('Growth'), 'Depreciation' => __('Depreciation'), 'Vote counted' => __('Vote counted'), 'Network error. Please try again' => __('Network error. Please try again')]) }})">
     @if ($category === App\Enums\VotingCategory::coin_rate_prediction)
-        <x-font.card-caption>{{ $category->name() }} {{ $candidate->abbreviation }}</x-font.card-caption>
+        <x-font.card-name>{{ $category->name() }} {{ $candidate->abbreviation }}</x-font.card-name>
 
         @php
             $id = $candidate->id;
@@ -131,7 +131,7 @@
                 </a>
             </div>
         @else
-            <x-font.card-caption>{{ $category->name() }}</x-font.card-caption>
+            <x-font.card-name>{{ $category->name() }}</x-font.card-name>
         @endif
         <div class="min-w-0 grid grid-cols-1 gap-6{{ isset($candidate) ? ' md:grid-cols-12' : '' }}">
             @if (isset($candidate))
@@ -153,9 +153,9 @@
                 @endphp
 
                 <div
-                    class="md:col-span-5 flex flex-col justify-between p-4 bg-white/40 dark:bg-slate-900/40 border border-slate-300 dark:border-slate-700 rounded-xl">
+                    class="md:col-span-5 flex flex-col justify-between p-4 bg-white/40 dark:bg-slate-900/40 border border-slate-300 dark:border-slate-700 rounded-2xl">
                     <div class="text-center md:text-left">
-                        <x-font.card-caption>{{ __('Current status of the company') }}</x-font.card-caption>
+                        <x-font.card-name>{{ __('Current status of the company') }}</x-font.card-name>
                         <div class="mt-2 flex items-baseline justify-center md:justify-start gap-2">
                             <span class="text-4xl font-extrabold text-indigo-500">#{{ $rank }}</span>
                             <span class="text-sm text-slate-600 dark:text-slate-400">{{ __('place out of') }} {{ $totalParticipants }}</span>
@@ -179,12 +179,12 @@
 
             <div class="{{ isset($candidate) ? 'md:col-span-7 ' : '' }}flex flex-col justify-center">
                 @if ($type == 'block')
-                    <x-font.card-caption>{{ __('This month\'s leaders') }}</x-font.card-caption>
+                    <x-font.card-name>{{ __('This month\'s leaders') }}</x-font.card-name>
                 @endif
 
                 <div class="space-y-2">
                     @forelse($topCandidates as $index => $topCandidate)
-                        <div class="flex items-center justify-between p-2 border border-indigo-500/30 bg-indigo-500/10 rounded-xl">
+                        <div class="flex items-center justify-between p-2 border border-indigo-500/30 bg-indigo-500/10 rounded-2xl">
                             <div class="flex items-center gap-3">
                                 <span class="text-sm font-bold w-5 text-center">
                                     {{ match ($index + 1) {1 => '🥇',2 => '🥈',3 => '🥉',default => $index + 1} }}
@@ -195,7 +195,7 @@
                             </div>
                         </div>
                     @empty
-                        <div class="text-sm text-slate-500 italic p-4 text-center border border-dashed border-slate-300 dark:border-slate-700 rounded-xl">
+                        <div class="text-sm text-slate-500 italic p-4 text-center border border-dashed border-slate-300 dark:border-slate-700 rounded-2xl">
                             {{ __('Voting has just begun. Be the first!') }}
                         </div>
                     @endforelse
@@ -209,4 +209,4 @@
             @endif
         </div>
     @endif
-</div>
+</x-block.card>

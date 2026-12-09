@@ -3,7 +3,7 @@
     : null">
     <div class="space-y-2 lg:space-y-4">
         @foreach (App\Models\CRM\CRMSystem::all() as $crmSystem)
-            <div class="flex justify-between items-center border dark:border-slate-700 rounded-lg p-4 lg:p-6">
+            <div class="flex justify-between items-center border dark:border-slate-700 rounded-2xl p-4 lg:p-6">
                 <img src="{{ Storage::url('crm_systems/' . $crmSystem->name . '.webp') }}" alt="{{ $crmSystem->name }}"
                     class="w-[40%] max-w-32" />
 

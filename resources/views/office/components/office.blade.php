@@ -1,5 +1,5 @@
 <div
-    class="bg-white/40 dark:bg-slate-900/40 border border-slate-300 dark:border-slate-700 overflow-hidden shadow shadow-logo-color rounded-xl p-2 sm:p-4 md:p-6">
+    class="bg-white/40 dark:bg-slate-900/40 border border-slate-300 dark:border-slate-700 overflow-hidden shadow shadow-logo-color rounded-2xl p-2 sm:p-4 md:p-6">
     <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-7 gap-3 sm:gap-6">
         <div class="md:col-span-3 sm:border-r border-slate-300 dark:border-slate-700 sm:pr-6{{ $images['changed'] ? ' border border-indigo-500' : '' }}">
             <x-carousel :images="$images['data']" min="128" max="128"></x-carousel>
@@ -39,7 +39,7 @@
             @include('components.about-seller', ['user' => $office->user])
 
             @if ($office->video)
-                <div class="w-full aspect-16/9 overflow-hidden rounded-lg mt-8{{ $video['changed'] ? ' border border-indigo-500' : '' }}">
+                <div class="w-full aspect-16/9 overflow-hidden rounded-2xl mt-8{{ $video['changed'] ? ' border border-indigo-500' : '' }}">
                     <iframe class="w-full h-full" src="{{ $video['data'] }}" frameborder="0"
                         allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
                         referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>

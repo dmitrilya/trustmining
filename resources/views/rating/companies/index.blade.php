@@ -19,7 +19,7 @@
 
         @foreach ($users as $user)
             <div
-                class="bg-white/40 dark:bg-slate-900/40 border border-slate-300 dark:border-slate-700 rounded-xl shadow-lg shadow-logo-color p-2 sm:p-4 lg:p-6 relative">
+                class="bg-white/40 dark:bg-slate-900/40 border border-slate-300 dark:border-slate-700 rounded-2xl shadow-lg shadow-logo-color p-2 sm:p-4 lg:p-6 relative">
                 @if ($loop->index == 0)
                     <div class="absolute left-1 sm:left-1.5 lg:left-2 top-1.5 sm:top-2 lg:top-3 w-6 h-6 sm:w-7 sm:h-7 lg:w-8 lg:h-8">
                         <img src="/img/gold.webp" alt="gold medal">

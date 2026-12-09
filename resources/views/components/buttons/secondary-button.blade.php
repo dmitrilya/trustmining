@@ -9,6 +9,6 @@
 @endphp
 
 <button
-    {{ $attributes->merge(['type' => 'button', 'class' => 'flex items-center justify-center px-4 py-2 rounded-lg font-extrabold text-xs sm:text-sm text-slate-800 dark:text-slate-200 uppercase tracking-widest shadow hover:shadow-md hover:-translate-y-0.5 focus:outline-none transition ease-in-out duration-100 ' . $variantClasses]) }}>
+    {{ $attributes->merge(['type' => 'button', 'class' => 'flex items-center justify-center px-4 py-2 rounded-2xl font-extrabold text-xs sm:text-sm text-slate-800 dark:text-slate-200 uppercase tracking-widest shadow hover:shadow-md hover:-translate-y-0.5 focus:outline-none transition ease-in-out duration-100 ' . $variantClasses]) }}>
     {{ $slot }}
 </button>

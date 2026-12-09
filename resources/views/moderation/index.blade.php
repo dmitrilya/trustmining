@@ -6,7 +6,7 @@
             <x-dropdown align="right" width="48">
                 <x-slot name="trigger">
                     <button
-                        class="inline-flex items-center text-sm leading-4 rounded-md text-slate-600 dark:text-slate-400 bg-white/40 dark:bg-slate-900/40 border border-slate-300 dark:border-slate-700 hover:text-slate-800 dark:hover:text-slate-200 focus:outline-none transition ease-in-out duration-100">
+                        class="inline-flex items-center text-sm leading-4 rounded-2xl text-slate-600 dark:text-slate-400 bg-white/40 dark:bg-slate-900/40 border border-slate-300 dark:border-slate-700 hover:text-slate-800 dark:hover:text-slate-200 focus:outline-none transition ease-in-out duration-100">
                         <div>{{ __('Model') }}</div>
 
                         <div class="ml-1">
@@ -103,7 +103,7 @@
         </x-buttons.primary-button>
 
         <div
-            class="bg-white/40 dark:bg-slate-900/40 border border-slate-300 dark:border-slate-700 overflow-hidden shadow shadow-logo-color rounded-xl p-2 sm:p-4 md:p-6">
+            class="bg-white/40 dark:bg-slate-900/40 border border-slate-300 dark:border-slate-700 overflow-hidden shadow shadow-logo-color rounded-2xl p-2 sm:p-4 md:p-6">
             <ul role="list" class="divide-y divide-slate-300 dark:divide-slate-700">
                 @foreach ($moderations as $moderation)
                     @php
@@ -117,7 +117,7 @@
                     @endphp
 
                     <a href="{{ route('moderation', ['moderation' => $moderation->id]) }}"
-                        class="rounded-md hover:bg-slate-200 dark:hover:bg-slate-950 block p-4">
+                        class="rounded-2xl hover:bg-slate-200 dark:hover:bg-slate-950 block p-4">
                         <li>
                             <div class="flex">
                                 @if ($logo)

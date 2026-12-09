@@ -31,7 +31,7 @@
         </p>
     </div>
 
-    <div class="grid grid-cols-1 xs:grid-cols-3 gap-1 xs:gap-2 p-2 sm:p-4 rounded-xl border border-slate-300 dark:border-slate-700">
+    <div class="grid grid-cols-1 xs:grid-cols-3 gap-1 xs:gap-2 p-2 sm:p-4 rounded-2xl border border-slate-300 dark:border-slate-700">
         <x-inputs.text-input id="tariff_tariff" type="text" ::value="tariff" placeholder="₽/{{ __('kW') }}" class="w-full mt-0!"
             @input="tariff = filterDouble($el, 0, 20, 2);$el.value = tariff" />
         <x-inputs.text-input id="tariff_uptime" type="text" ::value="uptime" placeholder="%" class="w-full mt-0!"
@@ -40,7 +40,7 @@
     </div>
 
     <template x-if="tariffs.length">
-        <div class="overflow-hidden border border-slate-300 dark:border-slate-700 rounded-xl bg-white dark:bg-slate-950">
+        <div class="overflow-hidden border border-slate-300 dark:border-slate-700 rounded-2xl bg-white dark:bg-slate-950">
             <table class="min-w-full divide-y divide-slate-300 dark:divide-slate-700 text-left text-xs xs:text-sm text-slate-800 dark:text-slate-200">
                 <thead class="bg-slate-50 dark:bg-slate-800/50 text-slate-600 dark:text-slate-400">
                     <tr>

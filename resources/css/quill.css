@@ -15,8 +15,8 @@
         top: var(--header-height, 0px) !important;
         z-index: 40;
         background: inherit;
-        border-top-left-radius: 0.5rem;
-        border-top-right-radius: 0.5rem;
+        border-top-left-radius: 1rem;
+        border-top-right-radius: 1rem;
     }
 }
 
@@ -27,7 +27,7 @@
 }
 
 .ql-snow .ql-editor .ql-code-block-container {
-    border-radius: 0.5rem !important;
+    border-radius: 1rem !important;
     background-color: oklch(12.9% 0.042 264.695) !important;
     color: oklch(92.9% 0.013 255.508) !important;
 }
@@ -38,7 +38,7 @@
         0 4px 6px -4px var(--tw-shadow-color);
     --tw-shadow: var(--tw-shadow-colored);
     box-shadow: var(--tw-shadow) !important;
-    border-radius: 0.5rem;
+    border-radius: 1rem;
     border-width: 1px;
     background-color: var(--color-white);
     border-color: var(--color-slate-300);
@@ -237,7 +237,7 @@
     display: block;
     margin-left: auto;
     margin-right: auto;
-    border-radius: 0.5rem;
+    border-radius: 1rem;
     overflow: hidden;
     max-height: 512px;
 }
@@ -246,5 +246,5 @@
     display: block;
     width: 100%;
     aspect-ratio: 4 / 3;
-    border-radius: 0.5rem;
+    border-radius: 1rem;
 }

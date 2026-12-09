@@ -57,10 +57,10 @@
             @endif
         </x-breadcrumbs.breadcrumbs>
 
-        <div class="bg-white/40 dark:bg-slate-900/40 border border-slate-300 dark:border-slate-700 shadow-lg shadow-logo-color rounded-xl p-2 sm:p-4 lg:p-6">
-            <x-font.card-caption>
+        <x-block.big-card>
+            <x-font.card-name>
                 {{ $filterType ? __('meta.rating.asics.filters.best', ['prefix' => __("meta.rating.asics.types.$type.best_prefix")]) : __("meta.rating.asics.types.$type.best") }}
-            </x-font.card-caption>
+            </x-font.card-name>
 
             <div class="mx-auto md:grid md:grid-cols-3 md:grid-rows-[auto,auto,1fr] md:gap-x-8">
                 <div class="md:col-span-2 md:border-r border-slate-300 dark:border-slate-700 md:pr-8">
@@ -79,9 +79,9 @@
                             </x-characteristics.characteristics>
 
                             <div class="mt-2 sm:mt-3 grid grid-cols-1 xs:grid-cols-2 gap-2 sm:gap-4">
-                                <div class="p-2 sm:p-4 lg:p-6 rounded-xl relative z-0 bg-slate-900 dark:bg-slate-800 shadow-lg overflow-hidden">
+                                <div class="p-2 sm:p-4 lg:p-6 rounded-2xl relative z-0 bg-slate-900 dark:bg-slate-800 shadow-lg overflow-hidden">
                                     <div class="relative z-10">
-                                        <x-font.card-caption>{{ __('Profit per day') }}</x-font.card-caption>
+                                        <x-font.card-name>{{ __('Profit per day') }}</x-font.card-name>
                                         <div class="mt-2 flex items-baseline gap-2">
                                             <span class="text-xl sm:text-3xl font-black"
                                                 :class="sortedModels[0].netProfit > 1 ? 'text-emerald-500' : 'text-red-600 dark:text-red-400'"
@@ -106,8 +106,8 @@
                                 </div>
 
                                 <div
-                                    class="p-2 sm:p-4 lg:p-6 rounded-xl bg-white dark:bg-slate-300 border border-slate-300 dark:border-slate-700 shadow overflow-hidden">
-                                    <x-font.card-caption>{{ __('Payback') }}</x-font.card-caption>
+                                    class="p-2 sm:p-4 lg:p-6 rounded-2xl bg-white dark:bg-slate-300 border border-slate-300 dark:border-slate-700 shadow overflow-hidden">
+                                    <x-font.card-name>{{ __('Payback') }}</x-font.card-name>
                                     <div class="mt-2">
                                         <span class="text-xl sm:text-3xl font-black text-slate-800"
                                             x-text="sortedModels[0].payback != 99999 ? sortedModels[0].v.p ? Math.round(sortedModels[0].payback) : '{{ __('No data') }}' : '∞'"></span>
@@ -116,7 +116,7 @@
                                         </template>
                                     </div>
                                     <template x-if="sortedModels[0].v.p">
-                                        <div class="mt-1 sm:mt-1.5 w-fit px-1 xs:px-2 py-0.5 rounded text-xxs xxs:text-xs font-bold uppercase tracking-tighter"
+                                        <div class="mt-1 sm:mt-1.5 w-fit px-1 xs:px-2 py-0.5 rounded-2xl text-xxs xxs:text-xs font-bold uppercase tracking-tighter"
                                             :class="{
                                                 'bg-rose-500/10 text-rose-600 dark:text-rose-400': sortedModels[0].payback > 1460 || sortedModels[0].payback ==
                                                     99999,
@@ -166,7 +166,7 @@
                 <div class="mt-6 md:mt-0">
                     <h4 class="sr-only">{{ __('Information') }}</h4>
 
-                    <div class="w-full rounded-lg overflow-hidden mb-4 sm:mb-6">
+                    <div class="w-full rounded-2xl overflow-hidden mb-4 sm:mb-6">
                         <img itemprop="image" class="w-full object-cover" :src="'/storage/asic-miners/' + sortedModels[0].s + '_480.webp'"
                             :alt="sortedModels[0].b + ' ' + sortedModels[0].n">
                     </div>
@@ -186,7 +186,7 @@
                     </div>
                 </div>
             </div>
-        </div>
+        </x-block.big-card>
 
         <div class="flex justify-center">
             <div class="bg-white/40 dark:bg-slate-900/40 border border-slate-300 dark:border-slate-700 rounded-full p-0.5 space-x-2 flex">
@@ -224,9 +224,9 @@
         </div>
 
         <div
-            class="min-h-119.75 sm:min-h-140.75 bg-white/40 dark:bg-slate-900/40 border border-slate-300 dark:border-slate-700 rounded-xl shadow-lg shadow-logo-color p-2 sm:p-4 lg:p-6 relative divide-y divide-slate-300 dark:divide-slate-700">
+            class="min-h-119.75 sm:min-h-140.75 bg-white/40 dark:bg-slate-900/40 border border-slate-300 dark:border-slate-700 rounded-2xl shadow-lg shadow-logo-color p-2 sm:p-4 lg:p-6 relative divide-y divide-slate-300 dark:divide-slate-700">
             <div
-                class="py-2 xs:pb-3 sm:pb-4 group rounded-md grid grid-cols-5 sm:grid-cols-6 md:grid-cols-7 lg:grid-cols-8 xl:grid-cols-10 xxl:grid-cols-11 gap-1 xs:gap-2 items-center font-bold text-slate-500 text-xxs xxs:text-xs">
+                class="py-2 xs:pb-3 sm:pb-4 group rounded-2xl grid grid-cols-5 sm:grid-cols-6 md:grid-cols-7 lg:grid-cols-8 xl:grid-cols-10 xxl:grid-cols-11 gap-1 xs:gap-2 items-center font-bold text-slate-500 text-xxs xxs:text-xs">
                 <p class="col-span-2">{{ __('Model') }}</p>
                 <p class="hidden xl:block">{{ __('Power') }}</p>
                 <p class="hidden xl:block">{{ __('Algorithm') }}</p>
@@ -240,7 +240,7 @@
             </div>
             <template x-for="(model, index) in sortedModels" :key="model.i">
                 <a :href="`/asic-miners/${model.bs}/${model.s}`"
-                    class="py-2 group rounded-md grid grid-cols-5 sm:grid-cols-6 md:grid-cols-7 lg:grid-cols-8 xl:grid-cols-10 xxl:grid-cols-11 gap-1 xs:gap-2 items-center">
+                    class="py-2 group rounded-2xl grid grid-cols-5 sm:grid-cols-6 md:grid-cols-7 lg:grid-cols-8 xl:grid-cols-10 xxl:grid-cols-11 gap-1 xs:gap-2 items-center">
                     <h2
                         class="relative font-bold text-slate-600 dark:text-slate-400 text-xxs xxs:text-xs group-hover:text-slate-800 dark:group-hover:text-slate-200 col-span-2">
                         <div x-show="index < 3"

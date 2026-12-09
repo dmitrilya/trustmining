@@ -18,7 +18,7 @@
                         class="block py-2.5 px-0 w-full text-sm text-slate-800 bg-transparent border-0 appearance-none dark:text-slate-200 group-focus:outline-none focus:ring-0 peer" />
 
                     <button type="button" aria-label="Clear"
-                        class="ml-4 flex h-4 w-4 items-center justify-center rounded-md text-slate-500"
+                        class="ml-4 flex h-4 w-4 items-center justify-center rounded-2xl text-slate-500"
                         @click="search = '';selectedModel = null;$el.previousElementSibling.focus()">
                         <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"
                             aria-hidden="true">
@@ -34,7 +34,7 @@
             </div>
 
             <ul role="listbox" style="display: none" x-show="open"
-                class="overflow-y-auto absolute z-10 mt-1 max-h-56 w-full overflow-auto rounded-md bg-white dark:bg-slate-900 py-1 text-base shadow-lg shadow-logo-color ring-1 ring-slate-300 dark:ring-slate-700 focus:outline-none sm:text-sm">
+                class="overflow-y-auto absolute z-10 mt-1 max-h-56 w-full overflow-auto rounded-2xl bg-white dark:bg-slate-900 py-1 text-base shadow-lg shadow-logo-color ring-1 ring-slate-300 dark:ring-slate-700 focus:outline-none sm:text-sm">
 
                 <template x-for="gpuModel in models" :key="gpuModel.id">
                     <li @click="selectedModel = gpuModel; open = false; search = gpuModel.name" role="option"

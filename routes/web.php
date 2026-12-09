@@ -30,7 +30,6 @@ use App\Http\Controllers\User\OrderController;
 use App\Http\Controllers\User\TariffController;
 use App\Http\Controllers\Morph\ReviewController;
 use App\Http\Controllers\Morph\ModerationController;
-use App\Http\Controllers\Blog\BlogArticleController;
 use App\Http\Controllers\Insight\InsightController;
 use App\Http\Controllers\Insight\ChannelController;
 use App\Http\Controllers\Insight\SeriesController;
@@ -200,11 +199,6 @@ $webRoutes = function () {
             Route::get('/address', [Controller::class, 'dadataSuggsAddress'])->name('dadata.suggs.address');
             Route::get('/city', [Controller::class, 'dadataSuggsCity'])->name('adadata.suggs.city');
         });
-    });
-
-    Route::group(['prefix' => 'blog'], function () {
-        Route::get('/', [BlogArticleController::class, 'index'])->name('blog');
-        Route::get('/article/{article}', [BlogArticleController::class, 'show'])->name('blog.article');
     });
 
     Route::group(['prefix' => 'gas-gensets'], function () {

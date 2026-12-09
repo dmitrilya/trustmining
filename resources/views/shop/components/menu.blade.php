@@ -1,8 +1,8 @@
 <div class="mt-4 sm:mt-5 md:mt-6 lg:mt-8 grid grid-cols-4 sm:grid-cols-2 lg:grid-cols-4 gap-3">
     <a href="{{ route('company', ['user' => $user->slug]) }}"
-        class="group relative flex flex-col sm:flex-row items-center gap-2 sm:gap-4 rounded-lg">
+        class="group relative flex flex-col sm:flex-row items-center gap-2 sm:gap-4 rounded-2xl">
         <div
-            class="flex h-9 sm:h-11 w-9 sm:w-11 flex-none items-center justify-center rounded-lg bg-slate-50 dark:bg-slate-950">
+            class="flex h-9 sm:h-11 w-9 sm:w-11 flex-none items-center justify-center rounded-2xl bg-slate-50 dark:bg-slate-950">
             <svg class="h-5 sm:h-6 w-5 sm:w-6 {{ request()->routeIs('company') ? 'text-indigo-500' : 'text-slate-600 dark:text-slate-400 group-hover:text-indigo-600' }}"
                 aria-hidden="true" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
                 <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"
@@ -30,9 +30,9 @@
     @endphp
 
     <a href="{{ $hasCompany ? route('company.about', ['user' => $user->slug]) : '#' }}"
-        class="group relative flex flex-col sm:flex-row items-center gap-2 sm:gap-4 rounded-lg{{ $hasCompany ? '' : ' opacity-50' }}">
+        class="group relative flex flex-col sm:flex-row items-center gap-2 sm:gap-4 rounded-2xl{{ $hasCompany ? '' : ' opacity-50' }}">
         <div
-            class="flex h-9 sm:h-11 w-9 sm:w-11 flex-none items-center justify-center rounded-lg bg-slate-50 dark:bg-slate-950">
+            class="flex h-9 sm:h-11 w-9 sm:w-11 flex-none items-center justify-center rounded-2xl bg-slate-50 dark:bg-slate-950">
             <svg class="h-5 sm:h-6 w-5 sm:w-6 {{ $hasCompany ? (request()->routeIs('company.about') ? 'text-indigo-500' : 'text-slate-600 dark:text-slate-400 group-hover:text-indigo-600') : 'text-slate-600 dark:text-slate-400' }}"
                 fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true">
                 <path stroke-linecap="round" stroke-linejoin="round"
@@ -50,9 +50,9 @@
         </div>
     </a>
     <a href="{{ $hasHosting ? route('company.hostings', ['user' => $user->slug]) : '#' }}"
-        class="group relative flex flex-col sm:flex-row items-center gap-2 sm:gap-4 rounded-lg{{ $hasHosting ? '' : ' opacity-50' }}">
+        class="group relative flex flex-col sm:flex-row items-center gap-2 sm:gap-4 rounded-2xl{{ $hasHosting ? '' : ' opacity-50' }}">
         <div
-            class="flex h-9 sm:h-11 w-9 sm:w-11 flex-none items-center justify-center rounded-lg bg-slate-50 dark:bg-slate-950">
+            class="flex h-9 sm:h-11 w-9 sm:w-11 flex-none items-center justify-center rounded-2xl bg-slate-50 dark:bg-slate-950">
             <svg class="h-5 sm:h-6 w-5 sm:w-6 {{ $hasHosting ? (request()->routeIs('company.hostings') || request()->routeIs('company.hosting') ? 'text-indigo-500' : 'text-slate-600 dark:text-slate-400 group-hover:text-indigo-600') : 'text-slate-600 dark:text-slate-400' }}"
                 fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true">
                 <path stroke-linecap="round" stroke-linejoin="round"
@@ -71,9 +71,9 @@
         </div>
     </a>
     <a href="{{ route('company.offices', ['user' => $user->slug]) }}"
-        class="group relative flex flex-col sm:flex-row items-center gap-2 sm:gap-4 rounded-lg">
+        class="group relative flex flex-col sm:flex-row items-center gap-2 sm:gap-4 rounded-2xl">
         <div
-            class="flex h-9 sm:h-11 w-9 sm:w-11 flex-none items-center justify-center rounded-lg bg-slate-50 dark:bg-slate-950">
+            class="flex h-9 sm:h-11 w-9 sm:w-11 flex-none items-center justify-center rounded-2xl bg-slate-50 dark:bg-slate-950">
             <svg class="h-5 sm:h-6 w-5 sm:w-6 {{ request()->routeIs('company.offices') ? 'text-indigo-500' : 'text-slate-600 dark:text-slate-400 group-hover:text-indigo-600' }}"
                 aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
                 <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"

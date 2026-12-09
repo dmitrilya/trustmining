@@ -17,8 +17,8 @@
             <input type="hidden" name="reviewable_type" value="{{ $type }}">
             <input type="hidden" name="reviewable_id" value="{{ $id }}">
 
-            <div class="w-full border border-slate-300 rounded-xl bg-slate-50 dark:bg-slate-900 dark:border-slate-700">
-                <div class="px-4 py-2 bg-white rounded-t-xl dark:bg-slate-950">
+            <div class="w-full border border-slate-300 rounded-2xl bg-slate-50 dark:bg-slate-900 dark:border-slate-700">
+                <div class="px-4 py-2 bg-white rounded-t-2xl dark:bg-slate-950">
                     <label for="review" class="sr-only">Your review</label>
                     <textarea id="review" rows="4" x-ref="review" name="review"
                         class="resize-none w-full px-0 text-sm text-slate-800 bg-white border-0 dark:bg-slate-950 focus:ring-0 dark:text-slate-200 dark:placeholder-slate-400"
@@ -28,7 +28,7 @@
                 <div class="flex items-center justify-between p-2 border-t dark:border-slate-700">
                     <div class="flex ps-0 space-x-1">
                         <label for="input-document-review" :class="document ? 'text-indigo-500' : 'text-slate-500'"
-                            class="inline-flex justify-center items-center p-1 xs:p-2 rounded-md cursor-pointer hover:text-slate-800 hover:bg-slate-100 dark:text-slate-400 dark:hover:text-slate-200 dark:hover:bg-slate-700">
+                            class="inline-flex justify-center items-center p-1 xs:p-2 rounded-2xl cursor-pointer hover:text-slate-800 hover:bg-slate-100 dark:text-slate-400 dark:hover:text-slate-200 dark:hover:bg-slate-700">
                             <input id="input-document-review" name="document" class="hidden" type="file"
                                 accept=".pdf,.doc,.docx" @change="document = true">
                             <svg class="w-4 h-4" aria-hidden="true" fill="none" viewBox="0 0 12 20">
@@ -39,7 +39,7 @@
                         </label>
 
                         <label for="input-image-review" :class="image ? 'text-indigo-500' : 'text-slate-500'"
-                            class="inline-flex justify-center items-center p-1 xs:p-2 text-slate-600 rounded-md cursor-pointer hover:text-slate-800 hover:bg-slate-100 dark:text-slate-400 dark:hover:text-slate-200 dark:hover:bg-slate-700">
+                            class="inline-flex justify-center items-center p-1 xs:p-2 text-slate-600 rounded-2xl cursor-pointer hover:text-slate-800 hover:bg-slate-100 dark:text-slate-400 dark:hover:text-slate-200 dark:hover:bg-slate-700">
                             <input id="input-image-review" name="image" class="hidden" type="file"
                                 accept=".png,.jpg,.jpeg,.webp" @change="image = true">
                             <svg class="w-4 h-4" aria-hidden="true" fill="currentColor" viewBox="0 0 20 18">
@@ -64,7 +64,7 @@
                     </div>
 
                     <button type="submit"
-                        class="inline-flex items-center p-1.5 xs:py-2.5 xs:px-4 text-xs text-center text-white bg-indigo-600 rounded-full xs:rounded-lg focus:ring-2 focus:ring-indigo-200 dark:focus:ring-indigo-700 hover:bg-indigo-700">
+                        class="inline-flex items-center p-1.5 xs:py-2.5 xs:px-4 text-xs text-center text-white bg-indigo-600 rounded-full xs:rounded-2xl focus:ring-2 focus:ring-indigo-200 dark:focus:ring-indigo-700 hover:bg-indigo-700">
                         <span class="hidden xs:block">{{ __('Send') }}</span>
                         <span class="xs:hidden">
                             <svg xmlns="http://w3.org" viewBox="0 0 24 24" width="18" height="18" fill="none"
@@ -77,7 +77,7 @@
                 </div>
             </div>
         </form>
-        <div class="w-full border border-slate-300 rounded-b-lg dark:border-slate-700 flex items-center justify-center"
+        <div class="w-full border border-slate-300 rounded-b-2xl dark:border-slate-700 flex items-center justify-center"
             style="height: 172.7px;display:none">
             <p class="text-xl font-semibold text-slate-800 dark:text-slate-200 text-center">
                 {{ __('Sent for moderation') }}</p>

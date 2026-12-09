@@ -2,7 +2,7 @@
     <script src="https://cdn.jsdelivr.net/npm/quill@2.0.3/dist/quill.js"></script>
     <link href="https://cdn.jsdelivr.net/npm/quill@2.0.3/dist/quill.snow.css" rel="stylesheet">
 
-    <div class="p-4 sm:p-8 bg-white/40 dark:bg-slate-900/40 border border-slate-300 dark:border-slate-700 shadow shadow-logo-color rounded-xl">
+    <x-block.big-card>
         <form action="{{ route('insight.post.store', ['channel' => $channel->slug]) }}" method="POST" class="flex flex-col gap-4" enctype=multipart/form-data
             x-data="{ validation: [], loading: false, content: `{{ old('content') }}` }" x-init="const Delta = Quill.import('delta');
             const Inline = Quill.import('blots/inline');
@@ -113,19 +113,19 @@
             const toolbar = quill.getModule('toolbar').container;
             
             toolbar.querySelector('.ql-term').innerHTML = `
-                            <svg viewBox='0 0 24 24' width='18' height='18'>
-                                <path class='ql-stroke' d='M4 5h16v14H4z M8 9h8 M8 13h5' stroke-width='1.7' stroke-linecap='round'/>
-                            </svg>
-                        `;
+                                        <svg viewBox='0 0 24 24' width='18' height='18'>
+                                            <path class='ql-stroke' d='M4 5h16v14H4z M8 9h8 M8 13h5' stroke-width='1.7' stroke-linecap='round'/>
+                                        </svg>
+                                    `;
             
             toolbar.querySelector('.ql-rate').innerHTML = `
-                            <svg viewBox='0 0 24 24' width='18' height='18'>
-                                <circle class='ql-stroke' cx='12' cy='12' r='9' stroke-width='1.7'/>
-                                <path class='ql-stroke' d='M15 8.5c-.7-.7-1.6-1-2.8-1-1.5 0-2.5.8-2.5 1.9 0 3 5.5 1.2 5.5 4.3 0 1.2-1.1 2.1-2.8 2.1-1.2 0-2.3-.4-3.1-1.2 M12 5.5v13'
-                                    fill='none' stroke-width='1.5'
-                                    stroke-linecap='round'/>
-                            </svg>
-                        `;
+                                        <svg viewBox='0 0 24 24' width='18' height='18'>
+                                            <circle class='ql-stroke' cx='12' cy='12' r='9' stroke-width='1.7'/>
+                                            <path class='ql-stroke' d='M15 8.5c-.7-.7-1.6-1-2.8-1-1.5 0-2.5.8-2.5 1.9 0 3 5.5 1.2 5.5 4.3 0 1.2-1.1 2.1-2.8 2.1-1.2 0-2.3-.4-3.1-1.2 M12 5.5v13'
+                                                fill='none' stroke-width='1.5'
+                                                stroke-linecap='round'/>
+                                        </svg>
+                                    `;
             
             let draft = localStorage.getItem('draft-post');
             if (draft) {
@@ -195,7 +195,7 @@
                 <x-inputs.select name="coin" label="Select a coin" :items="$coins" :icon="['type' => 'value', 'path' => '/storage/coins/']" />
             </x-insight-toolbar-modal>
         </form>
-    </div>
+    </x-block.big-card>
 
     <x-slot name="rightSidebar">
         <x-ai-kodex targetWidth="0" />

@@ -16,7 +16,7 @@
 
         <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
             <a href="{{ route('rating.asics.show', 'profit') }}"
-                class="group relative flex flex-col justify-between p-2 sm:p-4 lg:p-6 rounded-xl bg-emerald-500/10 border border-emerald-500/30 shadow-md transition-all duration-300">
+                class="group relative flex flex-col justify-between p-2 sm:p-4 lg:p-6 rounded-2xl bg-emerald-500/10 border border-emerald-500/30 shadow-md transition-all duration-300">
                 <div>
                     <div class="flex items-center gap-2 mb-3">
                         <span class="text-2xl">📈</span>
@@ -36,7 +36,7 @@
             </a>
 
             <a href="{{ route('rating.asics.show', 'payback') }}"
-                class="group relative flex flex-col justify-between p-2 sm:p-4 lg:p-6 rounded-xl bg-indigo-500/10 border border-indigo-500/30 shadow-md transition-all duration-300">
+                class="group relative flex flex-col justify-between p-2 sm:p-4 lg:p-6 rounded-2xl bg-indigo-500/10 border border-indigo-500/30 shadow-md transition-all duration-300">
                 <div>
                     <div class="flex items-center gap-2 mb-3">
                         <span class="text-2xl">⏱️</span>

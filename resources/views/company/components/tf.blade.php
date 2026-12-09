@@ -6,7 +6,7 @@
                 {{ __('The criteria and their strictness depend on the main activity of the company and the presence of certain announcements') }}
             </p>
         </div>
-        <div class="w-full sm:w-fit flex flex-col items-center text-xs px-4 py-2 rounded-xl bg-indigo-500/10 border border-indigo-600">
+        <div class="w-full sm:w-fit flex flex-col items-center text-xs px-4 py-2 rounded-2xl bg-indigo-500/10 border border-indigo-600">
             <div class="whitespace-nowrap text-slate-600 dark:text-slate-400 mb-1">{{ __('Main direction') }}</div>
             <div class="whitespace-nowrap text-indigo-500 uppercase">{{ __('trustfactor.directions.' . $tfData['direction']) }}</div>
         </div>
@@ -14,7 +14,7 @@
 
     <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-2 sm:gap-4">
         @foreach ($tfData['factors'] as $factor)
-            <div class="p-2 sm:p-4 rounded-xl border border-slate-300 dark:border-slate-700 flex flex-col justify-between">
+            <div class="p-2 sm:p-4 rounded-2xl border border-slate-300 dark:border-slate-700 flex flex-col justify-between">
                 <div class="flex justify-between items-start gap-4 {{ $factor['type'] === 'threshold' ? 'mb-6' : 'mb-4' }}">
                     <div>
                         <h3 class="font-bold text-slate-800 dark:text-slate-200 text-sm tracking-wider">
@@ -54,7 +54,7 @@
                     @else
                         <div class="flex items-center gap-2">
                             <div
-                                class="{{ $factor['value'] ? 'opacity-25 ' : '' }}flex items-center gap-1.5 text-xs px-2 py-1 sm:py-1.5 rounded-lg border {{ $factor['penalty'] ? 'border-rose-500/30 bg-rose-500/10 text-rose-600 dark:text-rose-400' : 'border-slate-300 dark:border-slate-700 bg-white/40 dark:bg-slate-900/40 text-slate-800 dark:text-slate-200' }} w-full justify-center">
+                                class="{{ $factor['value'] ? 'opacity-25 ' : '' }}flex items-center gap-1.5 text-xs px-2 py-1 sm:py-1.5 rounded-2xl border {{ $factor['penalty'] ? 'border-rose-500/30 bg-rose-500/10 text-rose-600 dark:text-rose-400' : 'border-slate-300 dark:border-slate-700 bg-white/40 dark:bg-slate-900/40 text-slate-800 dark:text-slate-200' }} w-full justify-center">
                                 @if ($factor['penalty'])
                                     <span class="font-mono">{{ $factor['penalty'] }}</span>
                                 @else
@@ -66,7 +66,7 @@
                             </div>
 
                             <div
-                                class="{{ !$factor['value'] ? 'opacity-25 ' : '' }}flex items-center gap-1.5 text-xs px-2 py-1 sm:py-1.5 rounded-lg border {{ $factor['bonus'] ? 'border-emerald-500/30 bg-emerald-500/10 text-emerald-600 dark:text-emerald-400' : 'border-slate-300 dark:border-slate-700 bg-white/40 dark:bg-slate-900/40 text-slate-800 dark:text-slate-200' }} w-full justify-center">
+                                class="{{ !$factor['value'] ? 'opacity-25 ' : '' }}flex items-center gap-1.5 text-xs px-2 py-1 sm:py-1.5 rounded-2xl border {{ $factor['bonus'] ? 'border-emerald-500/30 bg-emerald-500/10 text-emerald-600 dark:text-emerald-400' : 'border-slate-300 dark:border-slate-700 bg-white/40 dark:bg-slate-900/40 text-slate-800 dark:text-slate-200' }} w-full justify-center">
 
                                 @if ($factor['bonus'])
                                     <span class="font-mono">+{{ $factor['bonus'] }}</span>

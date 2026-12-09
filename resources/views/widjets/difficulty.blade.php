@@ -28,25 +28,25 @@
 }">
     <div class="grid grid-cols-1 lg:grid-cols-2 justify-center gap-2 lg:gap-4 max-w-4xl mx-auto">
         <div class="w-full lg:w-md max-w-md mx-auto">
-            <div class="flex p-1 bg-slate-50 dark:bg-slate-900 rounded-xl w-full">
+            <div class="flex p-1 bg-slate-50 dark:bg-slate-900 rounded-2xl w-full">
                 <button @click="screen = 430" :class="screen === 430 ? 'bg-white dark:bg-slate-800 shadow-lg' : 'opacity-50'"
-                    class="flex-1 py-1.5 text-xs text-slate-600 dark:text-slate-400 font-bold rounded-lg transition">{{ __('Mobile') }}</button>
+                    class="flex-1 py-1.5 text-xs text-slate-600 dark:text-slate-400 font-bold rounded-2xl transition">{{ __('Mobile') }}</button>
                 <button @click="screen = 768" :class="screen === 768 ? 'bg-white dark:bg-slate-800 shadow-lg' : 'opacity-50'"
-                    class="flex-1 py-1.5 text-xs text-slate-600 dark:text-slate-400 font-bold rounded-lg transition">{{ __('Tablet') }}</button>
+                    class="flex-1 py-1.5 text-xs text-slate-600 dark:text-slate-400 font-bold rounded-2xl transition">{{ __('Tablet') }}</button>
                 <button @click="screen = 1280" :class="screen === 1280 ? 'bg-white dark:bg-slate-800 shadow-lg' : 'opacity-50'"
-                    class="flex-1 py-1.5 text-xs text-slate-600 dark:text-slate-400 font-bold rounded-lg transition">{{ __('Desktop') }}</button>
+                    class="flex-1 py-1.5 text-xs text-slate-600 dark:text-slate-400 font-bold rounded-2xl transition">{{ __('Desktop') }}</button>
             </div>
-            <div class="mt-2 flex p-1 bg-slate-50 dark:bg-slate-900 rounded-xl w-full">
+            <div class="mt-2 flex p-1 bg-slate-50 dark:bg-slate-900 rounded-2xl w-full">
                 <button @click="theme = 'light'" :class="theme === 'light' ? 'bg-white dark:bg-slate-800 shadow-lg' : 'opacity-50'"
-                    class="flex-1 py-1.5 text-xs text-slate-600 dark:text-slate-400 font-bold rounded-lg transition">{{ __('Light') }}</button>
+                    class="flex-1 py-1.5 text-xs text-slate-600 dark:text-slate-400 font-bold rounded-2xl transition">{{ __('Light') }}</button>
                 <button @click="theme = 'dark'" :class="theme === 'dark' ? 'bg-white dark:bg-slate-800 shadow-lg' : 'opacity-50'"
-                    class="flex-1 py-1.5 text-xs text-slate-600 dark:text-slate-400 font-bold rounded-lg transition">{{ __('Dark') }}</button>
+                    class="flex-1 py-1.5 text-xs text-slate-600 dark:text-slate-400 font-bold rounded-2xl transition">{{ __('Dark') }}</button>
             </div>
             <div class="mt-2 grid grid-cols-2 gap-2 w-full">
                 <template
                     x-for="(item, key) in {'period': '{{ __('Period') }}', 'prediction': '{{ __('Prediction') }}', 'graph': '{{ __('Graph') }}', 'history': '{{ __('History') }}'}">
                     <button @click="toggleBlock(key)"
-                        class="flex items-center justify-between px-3 py-2 text-xs font-semibold rounded-xl border transition duration-300"
+                        class="flex items-center justify-between px-3 py-2 text-xs font-semibold rounded-2xl border transition duration-300"
                         :class="blocks.includes(key) ?
                             'text-indigo-500 bg-indigo-500/10 border-indigo-500/30' :
                             'bg-white dark:bg-slate-800 border-slate-300 dark:border-slate-700 text-slate-600 dark:text-slate-400 opacity-50'">
@@ -63,7 +63,7 @@
             </div>
         </div>
         <div class="w-full lg:w-md max-w-md mx-auto">
-            <div class="h-full flex items-start group border p-2 sm:p-4 border-slate-300 dark:border-slate-700 rounded-xl">
+            <div class="h-full flex items-start group border p-2 sm:p-4 border-slate-300 dark:border-slate-700 rounded-2xl">
                 <div class="break-all text-slate-800 dark:text-slate-200" x-text='`<script src="https://trustmining.ru/build/assets/difficulty-widjet.js" data-theme="${theme}" data-blocks="${blocks.join(",")}"></script>`'></div>
 
                 <svg @click="navigator.clipboard.writeText($el.previousElementSibling.innerText)
@@ -81,7 +81,7 @@
     </div>
 
     <div itemscope itemtype="https://schema.org/ViewAction" class="mt-4 sm:mt-6 lg:mt-8 flex">
-        <iframe id="diff-widjet_preview" class="mx-auto max-w-full rounded-xl overflow-hidden"
+        <iframe id="diff-widjet_preview" class="mx-auto max-w-full rounded-2xl overflow-hidden"
             :src="`https://trustmining.ru/api/difficulty-widjet/bitcoin?blocks=${blocks.join(',')}&theme=${theme}`" frameborder="0"
             :style="`min-width: ${screen}px; width: ${screen}px; overflow: hidden; border: none; display: block; transform: scale(${scale});transform-origin: top left`"></iframe>
 

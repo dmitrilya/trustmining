@@ -4,17 +4,9 @@
             <x-breadcrumbs.breadcrumb position="1" name="API Documentation" />
         </x-breadcrumbs.breadcrumbs>
 
-        <div
-            class="bg-white/40 dark:bg-slate-900/40 border border-slate-300 dark:border-slate-700 overflow-hidden shadow shadow-logo-color rounded-xl p-2 sm:p-4 md:p-6 text-slate-800 dark:text-slate-200 space-y-12">
-            <div class="border-b border-slate-300 dark:border-slate-700 pb-6">
-                <h1 class="text-3xl font-extrabold tracking-tight text-slate-800 dark:text-slate-200">Trustmining API v1
-                </h1>
-                <p class="mt-2 text-base text-slate-600 dark:text-slate-400">
-                    {{ __('Welcome to the TrustMining integration guide. Our API allows you to automate ad management in the mining hardware (ASIC miners) category.') }}
-                </p>
-            </div>
-
-            <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+        <x-block.big-card title="Trustmining API v1" titleTag="h1" class="space-y-6"
+            caption="Welcome to the TrustMining integration guide. Our API allows you to automate ad management in the mining hardware (ASIC miners) category.">
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 border-t border-slate-300 dark:border-slate-700 pt-6">
                 <div class="lg:col-span-2 space-y-6">
                     <h2 class="text-2xl font-extrabold text-slate-800 dark:text-slate-200 flex items-center gap-2">
                         🔑 {{ __('Authorization and Restrictions') }}
@@ -23,13 +15,13 @@
                         {{ __('To use the API, you need a personal access token, which you can generate in your personal account. Authentication is performed using') }}
                         <strong class="text-slate-800 dark:text-slate-200">Laravel Sanctum</strong>.
                     </p>
-                    <div class="bg-amber-500/10 border-l-4 border-amber-500/30 p-4 rounded-r-md">
+                    <div class="bg-amber-500/10 border-l-4 border-amber-500/30 p-4 rounded-r-2xl">
                         <div class="flex">
                             <div class="shrink-0">⚠️</div>
                             <div class="ml-3">
                                 <p class="text-sm text-amber-800 dark:text-amber-200 font-bold">{{ __('Important Requirement') }}</p>
                                 <p class="text-xs text-amber-600 dark:text-amber-400 mt-1">
-                                    {{ __('Each API request must contain a header') }} <code class="bg-amber-500/10 px-1 py-0.5 rounded">Accept:
+                                    {{ __('Each API request must contain a header') }} <code class="bg-amber-500/10 px-1 py-0.5 rounded-2xl">Accept:
                                         application/json</code>.
                                     {{ __('Without it, the server will return an incorrect response in HTML format instead of JSON') }}.
                                 </p>
@@ -38,17 +30,19 @@
                     </div>
                 </div>
 
-                <div class="bg-slate-50 dark:bg-slate-800/50 border border-slate-300 dark:border-slate-700 rounded-lg p-4 text-xs space-y-3">
-                    <x-font.card-caption>{{ __('Required HTTP Headers') }}</x-font.card-caption>
+                <div class="bg-slate-50 dark:bg-slate-800/50 border border-slate-300 dark:border-slate-700 rounded-2xl p-4 text-xs space-y-3">
+                    <x-font.card-name>{{ __('Required HTTP Headers') }}</x-font.card-name>
                     <div class="space-y-1">
                         <div class="text-emerald-600 dark:text-emerald-400 font-bold">Authorization:</div>
-                        <div class="bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 p-2 rounded-md text-slate-600 dark:text-slate-400">
+                        <div
+                            class="bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 p-2 rounded-2xl text-slate-600 dark:text-slate-400">
                             Bearer 1|plainTextTokenValue...
                         </div>
                     </div>
                     <div class="space-y-1">
                         <div class="text-emerald-600 dark:text-emerald-400 font-bold">Accept:</div>
-                        <div class="bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 p-2 rounded-md text-slate-600 dark:text-slate-400">
+                        <div
+                            class="bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 p-2 rounded-2xl text-slate-600 dark:text-slate-400">
                             application/json
                         </div>
                     </div>
@@ -61,14 +55,14 @@
                 </div>
             </div>
 
-            <div class="border-t border-slate-300 dark:border-slate-700 pt-8 space-y-6">
+            <div class="border-t border-slate-300 dark:border-slate-700 pt-6 space-y-6">
                 <div class="flex flex-wrap items-center gap-3">
-                    <span class="bg-amber-500 text-slate-200 text-xs font-bold px-2.5 py-1.5 rounded-md uppercase">GET</span>
+                    <span class="bg-amber-500 text-slate-200 text-xs font-bold px-2.5 py-1.5 rounded-2xl uppercase">GET</span>
                     <code class="text-sm font-bold text-slate-800 dark:text-slate-200">/api/v1/ads/get</code>
                     <span class="text-slate-600 dark:text-slate-400 text-sm">— {{ __('Getting a list of ASIC miner ads') }}</span>
                 </div>
 
-                <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
                     <div class="space-y-4">
                         <h4 class="text-sm font-semibold uppercase tracking-wider text-slate-600 dark:text-slate-400">{{ __('Return data structure') }}:</h4>
                         <div class="overflow-x-auto">
@@ -161,7 +155,7 @@
                     <div class="space-y-2">
                         <h4 class="text-sm font-semibold uppercase tracking-wider text-slate-600 dark:text-slate-400">
                             {{ __('Example of a successful JSON response') }} (200 OK):</h4>
-                        <pre class="bg-slate-900 text-slate-200 text-xs p-4 rounded-lg overflow-x-auto border border-slate-800 shadow-inner">
+                        <pre class="bg-slate-900 text-slate-200 text-xs p-4 rounded-2xl overflow-x-auto border border-slate-800 shadow-inner">
 {
   <span class="text-indigo-400">"ads"</span>: [
     {
@@ -199,24 +193,24 @@
                 </div>
             </div>
 
-            <div class="border-t border-slate-300 dark:border-slate-700 pt-8 space-y-6">
+            <div class="border-t border-slate-300 dark:border-slate-700 pt-6 space-y-6">
                 <div class="flex flex-wrap items-center gap-3">
-                    <span class="bg-amber-500 text-slate-200 text-xs font-bold px-2.5 py-1.5 rounded-md uppercase tracking">POST</span>
+                    <span class="bg-amber-500 text-slate-200 text-xs font-bold px-2.5 py-1.5 rounded-2xl uppercase tracking">POST</span>
                     <code class="text-sm font-bold text-slate-800 dark:text-slate-200">/api/v1/ads/update</code>
                     <span class="text-slate-600 dark:text-slate-400 text-sm">— {{ __('Bulk editing of ad parameters') }}</span>
                 </div>
 
-                <div class="bg-rose-500/10 border-l-4 border-rose-500/30 p-4 rounded-r-md">
+                <div class="bg-rose-500/10 border-l-4 border-rose-500/30 p-4 rounded-r-2xl">
                     <div class="flex">
                         <div class="shrink-0">🚫</div>
                         <div class="ml-3">
                             <p class="text-sm text-rose-600 dark:text-rose-400 font-bold">{{ __('Editing restrictions') }}</p>
                             <p class="text-xs text-rose-600 dark:text-rose-400 mt-1">
-                                {{ __('Fields') }} <code class="bg-rose-500/10 px-1 py-0.5 rounded-md font-bold">name</code>,
-                                <code class="bg-rose-500/10 px-1 py-0.5 rounded-md font-bold">office</code>,
-                                <code class="bg-rose-500/10 px-1 py-0.5 rounded-md font-bold">props.condition</code>
+                                {{ __('Fields') }} <code class="bg-rose-500/10 px-1 py-0.5 rounded-2xl font-bold">name</code>,
+                                <code class="bg-rose-500/10 px-1 py-0.5 rounded-2xl font-bold">office</code>,
+                                <code class="bg-rose-500/10 px-1 py-0.5 rounded-2xl font-bold">props.condition</code>
                                 {{ __('and') }}
-                                <code class="bg-rose-500/10 px-1 py-0.5 rounded-md font-bold">props.availability</code>
+                                <code class="bg-rose-500/10 px-1 py-0.5 rounded-2xl font-bold">props.availability</code>
                                 {{ __('are') }} <strong class="uppercase">{{ __('not editable') }}</strong>.
                                 {{ __('Changing them is blocked in this method. If you need to list an item with a different name, condition, or availability status, you must create a completely new listing.') }}
                             </p>
@@ -224,7 +218,7 @@
                     </div>
                 </div>
 
-                <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
                     <div class="space-y-4">
                         <h4 class="text-sm font-semibold uppercase tracking-wider text-slate-600 dark:text-slate-400">
                             {{ __('Editable request body parameters') }} (Payload):</h4>
@@ -293,7 +287,7 @@
                     <div class="space-y-2">
                         <h4 class="text-sm font-semibold uppercase tracking-wider text-slate-600 dark:text-slate-400">
                             {{ __('Example of a JSON array passed in a request') }}:</h4>
-                        <pre class="bg-slate-900 text-slate-200 text-xs p-4 rounded-lg overflow-x-auto border border-slate-800 shadow-inner">
+                        <pre class="bg-slate-900 text-slate-200 text-xs p-4 rounded-2xl overflow-x-auto border border-slate-800 shadow-inner">
 {
   <span class="text-indigo-400">"ads"</span>: [
     {
@@ -314,6 +308,6 @@
                     </div>
                 </div>
             </div>
-        </div>
+        </x-block.big-card>
     </x-block.base-container>
 </x-app-layout>

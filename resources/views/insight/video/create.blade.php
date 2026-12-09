@@ -1,5 +1,5 @@
 <x-insight-layout :title="__('meta.insight.content.video.create.title')" :description="__('meta.insight.content.video.create.description')" :header="__('meta.insight.content.video.create.header')">
-    <div class="p-4 sm:p-8 bg-white/40 dark:bg-slate-900/40 border border-slate-300 dark:border-slate-700 shadow shadow-logo-color rounded-xl">
+    <x-block.big-card>
         <form action="{{ route('insight.video.store', ['channel' => $channel->slug]) }}" method="POST" class="flex flex-col gap-4" enctype=multipart/form-data
             x-data="{ validation: [], loading: false }"
             @submit.prevent="if (Object.keys(validation).length > 0) {
@@ -59,7 +59,7 @@
                     ::class="loading ? 'opacity-50 cursor-progress' : ''">{{ __('Save') }}</x-buttons.primary-button>
             </div>
         </form>
-    </div>
+    </x-block.big-card>
 
     <x-slot name="rightSidebar">
         <x-ai-kodex targetWidth="0" />

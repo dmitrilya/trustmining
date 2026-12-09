@@ -501,11 +501,6 @@ return [
         ]
     ],
 
-    'blog' => [
-        'title' => 'TrustMining Blog: Articles, Mining News',
-        'description' => 'News blog by TrustMining. Only the most interesting and relevant articles',
-    ],
-
     'forum' => [
         'title' => 'Cryptocurrency and Mining Forum | TRUSTMINING',
         'description' => 'Expert tips and professional solutions to your problems. Create your own discussion topics, exchange experiences, and get answers to your questions',

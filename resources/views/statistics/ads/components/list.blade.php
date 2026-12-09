@@ -1,4 +1,4 @@
-<div class="bg-white/40 dark:bg-slate-900/40 border border-slate-300 dark:border-slate-700 shadow shadow-logo-color rounded-xl p-2 xs:p-4 md:p-6 mt-4 sm:mt-6">
+<x-block.big-card>
     <div class="sticky top-16 bg-white/40 dark:bg-slate-900/40 border border-slate-300 dark:border-slate-700">
         <div class="py-4 grid grid-cols-7 md:grid-cols-8 lg:grid-cols-9 xl:grid-cols-10 gap-1 xs:gap-2">
             <div class="flex items-center cursor-pointer text-slate-600 text-xxs sm:text-xs hover:text-slate-800 col-start-2"
@@ -79,8 +79,8 @@
     <div class="divide-y divide-slate-300 dark:divide-slate-700">
         <template x-for="ad in ads" :key="ad.id">
             <div class="py-1 sm:py-2 grid grid-cols-7 md:grid-cols-8 lg:grid-cols-9 xl:grid-cols-10 gap-1 xs:gap-2 items-center">
-                <div class="rounded-md sm:rounded-lg overflow-hidden w-3/4 mx-auto">
-                    <div class="w-full aspect-4/3 overflow-hidden rounded-lg flex justify-center items-center">
+                <div class="rounded-2xl overflow-hidden w-3/4 mx-auto">
+                    <div class="w-full aspect-4/3 overflow-hidden rounded-2xl flex justify-center items-center">
                         <img :src="'/storage/' + ad.preview" alt="">
                     </div>
                 </div>
@@ -95,4 +95,4 @@
             </div>
         </template>
     </div>
-</div>
+</x-block.big-card>

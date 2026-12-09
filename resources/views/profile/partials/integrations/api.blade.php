@@ -8,7 +8,7 @@
     </x-slot>
 
     <button
-        class="block ml-auto mt-4 items-center px-4 py-2 bg-primary-gradient rounded-lg font-bold text-xs text-white uppercase tracking-widest hover:opacity-90 focus:outline-none focus:opacity-90"
+        class="block ml-auto mt-4 items-center px-4 py-2 bg-primary-gradient rounded-2xl font-bold text-xs text-white uppercase tracking-widest hover:opacity-90 focus:outline-none focus:opacity-90"
         @click="axios.get('{{ route('api.token.generate') }}').then(r => {
             if (!r.data.success) window.pushToastAlert(r.data.message, 'error');
             else {

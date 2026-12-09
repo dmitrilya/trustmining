@@ -1,5 +1,5 @@
-<x-block.card class="overflow-hidden">
-    <x-font.card-caption class="p-2 sm:p-3">{{ __('Latest forum questions') }}</x-font.card-caption>
+<x-block.card class="overflow-hidden p-0!">
+    <x-font.card-name class="p-2 sm:p-3">{{ __('Latest forum questions') }}</x-font.card-name>
 
     <div class="divide-y divide-slate-300 dark:divide-slate-700">
         @foreach ($forumQuestions as $forumQuestion)

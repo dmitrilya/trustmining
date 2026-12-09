@@ -18,12 +18,12 @@
 
     <template x-if="opened">
         <div x-show="open" @click.away="open = false"
-            class="absolute z-50 mt-5 flex max-w-sm md:max-w-md lg:max-w-lg right-2 sm:right-6 lg:right-8 overflow-hidden border border-slate-300 dark:border-slate-700 rounded-xl shadow-lg shadow-logo-color"
+            class="absolute z-50 mt-5 flex max-w-sm md:max-w-md lg:max-w-lg right-2 sm:right-6 lg:right-8 overflow-hidden border border-slate-300 dark:border-slate-700 rounded-2xl shadow-lg shadow-logo-color"
             style="width: calc(100vw - 1rem);" x-transition:enter="transition ease-out duration-300" x-transition:enter-start="opacity-0 translate-y-2"
             x-transition:enter-end="opacity-100 translate-y-0" x-transition:leave="transition ease-in duration-100"
             x-transition:leave-start="opacity-100 translate-y-0" x-transition:leave-end="opacity-0 translate-y-2">
             <div class="w-full flex-auto bg-slate-100/95 dark:bg-slate-900/95 text-sm leading-6">
-                <div class="block px-4 py-2 text-center text-slate-800 rounded-t-lg bg-slate-50 dark:bg-slate-900 dark:text-slate-200">
+                <div class="block px-4 py-2 text-center text-slate-800 rounded-t-2xl bg-slate-50 dark:bg-slate-900 dark:text-slate-200">
                     {{ __('Notifications') }}
                 </div>
                 <div class="divide-y divide-slate-300 dark:divide-slate-700">
@@ -34,7 +34,7 @@
                     @endif
                 </div>
                 <a href="{{ route('notifications') }}"
-                    class="block py-2 text-sm text-center text-slate-800 rounded-b-lg bg-slate-50 hover:bg-slate-100 dark:bg-slate-900 dark:hover:bg-slate-800 dark:text-slate-200">
+                    class="block py-2 text-sm text-center text-slate-800 rounded-b-2xl bg-slate-50 hover:bg-slate-100 dark:bg-slate-900 dark:hover:bg-slate-800 dark:text-slate-200">
                     <div class="inline-flex items-center ">
                         <svg class="w-4 h-4 mr-2 text-slate-500" aria-hidden="true" fill="currentColor" viewBox="0 0 20 14">
                             <path

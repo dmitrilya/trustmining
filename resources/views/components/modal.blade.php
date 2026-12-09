@@ -1,4 +1,4 @@
-@props(['name', 'show' => false, 'maxWidth' => '2xl', 'rounded' => 'rounded-xl'])
+@props(['name', 'show' => false, 'maxWidth' => '2xl', 'rounded' => 'rounded-2xl'])
 
 @php
     $maxWidth = [

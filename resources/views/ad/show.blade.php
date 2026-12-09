@@ -22,7 +22,7 @@
         @include('ad.components.breadcrumbs')
 
         <div class="xl:flex items-start gap-4">
-            <div class="flex-1 min-w-0 xl:max-w-[calc(100%-336px)]">
+            <div class="flex-1 min-w-0 xl:max-w-[calc(100%-336px)] space-y-2 sm:space-y-4">
                 @if (isset($moderation))
                     @include('moderation.components.buttons', ['withUniqueCheck' => true])
 
@@ -59,13 +59,12 @@
 
                 @if (!isset($moderation))
                     @if ($ad->user->is_anchor)
-                        <x-widjets.your-company title="Is this an ad for your company?" class="p-2 sm:p-4 md:p-6 lg:p-14 mt-2 sm:mt-4 xl:hidden" />
+                        <x-widjets.your-company name="Is this an ad for your company?" class="sm:p-4 lg:p-6 xl:hidden" />
                     @endif
 
-                    <div
-                        class="bg-white/40 dark:bg-slate-900/40 border border-slate-300 dark:border-slate-700 overflow-hidden shadow shadow-logo-color rounded-xl p-2 sm:p-4 md:p-6 lg:p-14 mt-2 sm:mt-4">
+                    <x-block.big-card>
                         @include('company.components.tf')
-                    </div>
+                    </x-block.big-card>
 
                     @if ($ad->adCategory->name == 'miners')
                         @if (isset($ads))
@@ -91,15 +90,14 @@
                 <template x-if="isXL">
                     <div class="flex flex-col gap-4 w-full">
                         @if ($ad->adCategory->name == 'miners')
-                            <div
-                                class="bg-white/40 dark:bg-slate-900/40 border border-slate-300 dark:border-slate-700 overflow-hidden shadow shadow-logo-color rounded-xl p-2 sm:p-3">
+                            <x-block.card>
                                 <script src="https://trustmining.ru/build/assets/calculator-widjet.js" data-theme="dark" data-blocks="additional-params,currency,coins"
                                     data-model="{{ $ad->asicVersion->asicModel->slug }}" data-version="{{ $ad->asicVersion->hashrate }}"></script>
-                            </div>
+                            </x-block.card>
                         @endif
 
                         @if ($ad->user->is_anchor)
-                            <x-widjets.your-company title="Is this an ad for your company?" class="p-2 sm:p-3" />
+                            <x-widjets.your-company name="Is this an ad for your company?" />
                         @endif
 
                         <x-ai-kodex targetWidth="1280" />

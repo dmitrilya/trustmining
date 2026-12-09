@@ -4,8 +4,7 @@
             <x-breadcrumbs.breadcrumb position="1" :name="__('ASIC-miners')" />
         </x-breadcrumbs.breadcrumbs>
 
-        <div class="bg-white/40 dark:bg-slate-900/40 border border-slate-300 dark:border-slate-700 overflow-hidden shadow shadow-logo-color rounded-xl p-2 sm:p-4 md:p-6"
-            x-data="{ search: '' }">
+        <x-block.big-card x-data="{ search: '' }">
             <div class="relative z-0 max-w-xs group mb-6 ml-auto">
                 <input type="text" id="asic-brand_input" placeholder=" " @input="search = $el.value" autocomplete="off" :value="search"
                     class="block py-2.5 px-0 w-full text-slate-800 bg-transparent border-0 border-b-2 border-slate-300 appearance-none dark:text-slate-200 dark:border-slate-700 dark:focus:border-indigo-500 focus:outline-none focus:ring-0 focus:border-indigo-500 peer" />
@@ -22,7 +21,7 @@
                 @foreach ($brands as $brand)
                     <a x-data="{ name: '{{ $brand->name }}'.toLowerCase() }" x-show="name.includes(search.toLowerCase())"
                         href="{{ route('database.asic-miners.brand', ['asicBrand' => $brand->slug]) }}"
-                        class="flex items-center px-2 sm:px-3 py-1 sm:py-2 group hover:bg-slate-200 dark:hover:bg-slate-800 rounded-md">
+                        class="flex items-center px-2 sm:px-3 py-1 sm:py-2 group hover:bg-slate-200 dark:hover:bg-slate-800 rounded-2xl">
                         <img src="{{ Storage::url('public/brands/' . $brand->name . '.webp') }}" alt="{{ $brand->name }}" class="w-5 sm:w-7 mr-2">
                         <h3
                             class="font-semibold text-slate-600 dark:text-slate-400 text-xs sm:text-sm group-hover:text-slate-800 dark:group-hover:text-slate-200">
@@ -31,14 +30,13 @@
                     </a>
                 @endforeach
             </div>
-        </div>
+        </x-block.big-card>
 
-        <div class="mt-4 sm:mt-6 bg-white/40 dark:bg-slate-900/40 border border-slate-300 dark:border-slate-700 overflow-hidden shadow shadow-logo-color rounded-xl p-2 sm:p-4 md:p-6"
-            x-data="modelsData">
+        <x-block.big-card class="mt-4 sm:mt-6" x-data="modelsData">
             <div class="grid grid-cols-2 xs:grid-cols-3 sm:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 gap-1 sm:gap-2 md:mr-8">
                 @foreach ($algos as $algo)
                     <div @click="algo && algo == '{{ $algo->id }}' ? filter(null, search) : filter('{{ $algo->id }}', search)"
-                        class="flex items-center cursor-pointer px-2 py-1 xs:px-2 md:px-3 md:py-2 group border rounded-md"
+                        class="flex items-center cursor-pointer px-2 py-1 xs:px-2 md:px-3 md:py-2 group border rounded-2xl"
                         :class="{
                             'bg-indigo-200 dark:bg-indigo-600 border-indigo-500 dark:border-indigo-700': algo ==
                                 '{{ $algo->id }}',
@@ -140,7 +138,7 @@
 
             <template x-for="model in models.slice(0, pageCount * page)" :key="model.b + '_' + model.n">
                 <a :href="'/asic-miners/' + model.b + '/' + model.s"
-                    class="model py-1 sm:py-2 group rounded-md grid grid-cols-5 sm:grid-cols-6 md:grid-cols-7 lg:grid-cols-8 xl:grid-cols-9 gap-1 xs:gap-2 items-center">
+                    class="model py-1 sm:py-2 group rounded-2xl grid grid-cols-5 sm:grid-cols-6 md:grid-cols-7 lg:grid-cols-8 xl:grid-cols-9 gap-1 xs:gap-2 items-center">
                     <h2 class="font-semibold text-slate-600 dark:text-slate-400 text-xxs sm:text-xs lg:text-sm group-hover:text-slate-800 dark:group-hover:text-slate-200 col-span-2"
                         x-text="model.n">
                     </h2>
@@ -167,7 +165,7 @@
                     </div>
                 </a>
             </template>
-        </div>
+        </x-block.big-card>
 
         @foreach ($brands as $brand)
             @foreach ($brand->asicModels as $asicModel)

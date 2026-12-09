@@ -5,10 +5,10 @@
 <div draggable="false"
     class="shrink-0 snap-start mr-2 sm:mr-4 w-[calc(100%-1.4rem)] xs:w-[calc(50%-1rem)] sm:w-[calc(50%-1.6rem)] md:w-[calc(33.333%-1.5rem)] {{ !$big ? 'lg:w-[calc(50%-1.7rem)] xl:w-[calc(33.333%-1.5rem)]' : 'xl:w-[calc(25%-1.5rem)]' }}">
     <div
-        class="card relative sm:max-w-md h-full bg-white/40 dark:bg-slate-900/40 border border-slate-300 dark:border-slate-700 overflow-hidden rounded-xl flex flex-col offer-card">
+        class="card relative sm:max-w-md h-full bg-white/40 dark:bg-slate-900/40 border border-slate-300 dark:border-slate-700 overflow-hidden rounded-2xl flex flex-col offer-card">
         @switch($model)
             @case('ad')
-                <div class="w-full aspect-4/3 overflow-hidden rounded-xl flex justify-center items-center">
+                <div class="w-full aspect-4/3 overflow-hidden rounded-2xl flex justify-center items-center">
                     <a class="block w-full" href="{{ route('ads', ['adCategory' => 'miners']) }}">
                         <picture class="w-full">
                             <source media="(max-width: 430px)" srcset="/img/miners_xs.jpg">
@@ -39,7 +39,7 @@
             @break
 
             @case('hosting')
-                <div class="w-full aspect-4/3 overflow-hidden rounded-xl flex justify-center items-center">
+                <div class="w-full aspect-4/3 overflow-hidden rounded-2xl flex justify-center items-center">
                     <a class="block w-full" href="{{ route('hostings') }}">
                         <picture class="w-full">
                             <source media="(max-width: 430px)" srcset="/img/hostings_xs.jpg">
@@ -69,7 +69,7 @@
             @break
 
             @case('article')
-                <div class="w-full aspect-4/3 overflow-hidden rounded-xl flex justify-center items-center">
+                <div class="w-full aspect-4/3 overflow-hidden rounded-2xl flex justify-center items-center">
                     <a class="block w-full" href="{{ route('insight.index') }}">
                         <picture class="w-full">
                             <source media="(max-width: 430px)" srcset="/img/articles_xs.jpg">
@@ -101,7 +101,7 @@
             @break
 
             @case('gpu')
-                <div class="w-full aspect-4/3 overflow-hidden rounded-xl flex justify-center items-center">
+                <div class="w-full aspect-4/3 overflow-hidden rounded-2xl flex justify-center items-center">
                     <a class="block w-full" href="{{ route('ads', ['adCategory' => 'gpus']) }}">
                         <picture class="w-full">
                             <source media="(max-width: 430px)" srcset="/img/gpu_xs.jpg">

@@ -20,7 +20,7 @@
                 ->get();
         @endphp
 
-        <div class="bg-white/40 dark:bg-slate-900/40 border border-slate-300 dark:border-slate-700 shadow-lg shadow-logo-color rounded-xl p-2 sm:p-4 lg:p-6">
+        <x-block.big-card>
             <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
                 <div class="flex flex-col">
                     <h3
@@ -31,7 +31,7 @@
                     <div class="grid grid-cols-2 xs:grid-cols-3 lg:grid-cols-2 xl:grid-cols-3 gap-2">
                         @foreach ($difficultyCoins as $coin)
                             <a href="{{ route('metrics.network.difficulty', strtolower($coin->name)) }}"
-                                class="flex items-center gap-2 p-2 rounded-lg bg-white/40 dark:bg-slate-900/40 border border-slate-300 dark:border-slate-700 hover:border-indigo-500 dark:hover:border-indigo-500">
+                                class="flex items-center gap-2 p-2 rounded-2xl bg-white/40 dark:bg-slate-900/40 border border-slate-300 dark:border-slate-700 hover:border-indigo-500 dark:hover:border-indigo-500">
                                 <img src="{{ Storage::url('public/coins/' . $coin->abbreviation . '.webp') }}" alt="{{ $coin->name }} icon" class="w-5 h-5">
                                 <div class="text-xs text-slate-600 dark:text-slate-400 truncate">{{ $coin->name }}</div>
                             </a>
@@ -48,7 +48,7 @@
                     <div class="grid grid-cols-2 xs:grid-cols-3 lg:grid-cols-2 xl:grid-cols-3 gap-2">
                         @foreach ($hashrateCoins as $coin)
                             <a href="{{ route('metrics.network.hashrate', strtolower($coin->name)) }}"
-                                class="flex items-center gap-2 p-2 rounded-lg bg-white/40 dark:bg-slate-900/40 border border-slate-300 dark:border-slate-700 hover:border-indigo-500 dark:hover:border-indigo-500">
+                                class="flex items-center gap-2 p-2 rounded-2xl bg-white/40 dark:bg-slate-900/40 border border-slate-300 dark:border-slate-700 hover:border-indigo-500 dark:hover:border-indigo-500">
                                 <img src="{{ Storage::url('public/coins/' . $coin->abbreviation . '.webp') }}" alt="{{ $coin->name }} icon" class="w-5 h-5">
                                 <div class="text-xs text-slate-600 dark:text-slate-400 truncate">{{ $coin->name }}</div>
                             </a>
@@ -56,6 +56,6 @@
                     </div>
                 </div>
             </div>
-        </div>
+        </x-block.big-card>
     </section>
 </x-home-layout>

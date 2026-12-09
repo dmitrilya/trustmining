@@ -1,7 +1,7 @@
 <x-app-layout :title="__('meta.support.title')" :description="__('meta.support.description')">
     <x-block.base-container style="height: calc(100dvh - 104.4px)" x-data="{ tab: '{{ request()->tab ?? 'chat' }}' }">
         <div
-            class="w-full h-full bg-white/40 dark:bg-slate-900/40 border border-slate-300 dark:border-slate-700 rounded-xl shadow-lg shadow-logo-color">
+            class="w-full h-full bg-white/40 dark:bg-slate-900/40 border border-slate-300 dark:border-slate-700 rounded-2xl shadow-lg shadow-logo-color">
             <ul class="flex text-sm text-center text-slate-600 dark:text-slate-200 rounded-t-2xl divide-x divide-slate-300 dark:divide-slate-700 border-b border-slate-300 dark:border-slate-700"
                 role="tablist">
                 {{-- <li class="w-full">
@@ -29,14 +29,14 @@
                 @include('support.components.video')
 
                 <div x-show="tab == 'chat'"
-                    class="h-full flex flex-col bg-white/40 dark:bg-slate-900/40 border border-slate-300 dark:border-slate-700 rounded-b-xl p-1 sm:p-4"
+                    class="h-full flex flex-col bg-white/40 dark:bg-slate-900/40 border border-slate-300 dark:border-slate-700 rounded-b-2xl p-1 sm:p-4"
                     role="tabpanel" aria-labelledby="question-tab">
                     @if (!$auth)
                         <div class="flex items-center justify-center w-full h-full">
                             <x-buttons.primary-button @click="$dispatch('open-modal', 'login')">{{ __('Sign in') }}</x-buttons.primary-button>
                         </div>
                     @else
-                        <div class="bg-slate-100 dark:bg-slate-950 p-1 rounded-t-md h-full overflow-hidden">
+                        <div class="bg-slate-100 dark:bg-slate-950 p-1 rounded-t-2xl h-full overflow-hidden">
                             <div class="bg-slate-100 dark:bg-slate-950 p-1 sm:p-5 h-full space-y-1 overflow-y-auto duration-100" id="chat-messages"
                                 style="opacity: 0" x-init="setTimeout(() => {
                                     $el.scrollTo(0, $el.scrollHeight);

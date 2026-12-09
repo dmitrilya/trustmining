@@ -2,7 +2,7 @@
     <div class="mb-6 sm:mb-8 lg:mb-10 text-xs sm:text-sm text-center text-slate-600 border-b border-slate-300 dark:text-slate-400 dark:border-slate-700">
         <ul class="flex flex-wrap -mb-px">
             <li class="mr-0.5 sm:mr-2 md:hidden">
-                <button class="inline-block p-1 xs:p-2 sm:p-3 lg:p-4 border-b-2 rounded-t-lg" @click="selectedTab = 'characteristics'"
+                <button class="inline-block p-1 xs:p-2 sm:p-3 lg:p-4 border-b-2 rounded-t-2xl" @click="selectedTab = 'characteristics'"
                     :class="{
                         'border-transparent hover:text-slate-800 dark:hover:text-slate-200 hover:border-slate-400 dark:hover:border-slate-600': 'characteristics' !=
                             selectedTab,
@@ -13,7 +13,7 @@
                 </button>
             </li>
             <li class="mr-0.5 sm:mr-2">
-                <button class="inline-block p-1 xs:p-2 sm:p-3 lg:p-4 border-b-2 rounded-t-lg" @click="selectedTab = 'description'"
+                <button class="inline-block p-1 xs:p-2 sm:p-3 lg:p-4 border-b-2 rounded-t-2xl" @click="selectedTab = 'description'"
                     :class="{
                         'border-transparent hover:text-slate-800 dark:hover:text-slate-200 hover:border-slate-400 dark:hover:border-slate-600': 'description' !=
                             selectedTab,
@@ -24,7 +24,7 @@
                 </button>
             </li>
             <li class="mr-0.5 sm:mr-2">
-                <button class="inline-block p-1 xs:p-2 sm:p-3 lg:p-4 border-b-2 rounded-t-lg" @click="selectedTab = 'reviews'"
+                <button class="inline-block p-1 xs:p-2 sm:p-3 lg:p-4 border-b-2 rounded-t-2xl" @click="selectedTab = 'reviews'"
                     :class="{
                         'border-transparent hover:text-slate-800 dark:hover:text-slate-200 hover:border-slate-400 dark:hover:border-slate-600': 'reviews' !=
                             selectedTab,

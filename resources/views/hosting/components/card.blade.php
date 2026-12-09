@@ -1,7 +1,7 @@
 @if ($sm ?? false)
-    <div class="card sm:max-w-md h-full bg-white/40 dark:bg-slate-900/40 border border-slate-300 dark:border-slate-700 overflow-hidden rounded-xl flex flex-col">
+    <div class="card sm:max-w-md h-full bg-white/40 dark:bg-slate-900/40 border border-slate-300 dark:border-slate-700 overflow-hidden rounded-2xl flex flex-col">
         @if (count($hosting->images))
-            <div class="w-full aspect-4/3 overflow-hidden rounded-xl justify-center items-center">
+            <div class="w-full aspect-4/3 overflow-hidden rounded-2xl justify-center items-center">
                 <a class="block w-full" href="{{ route('company.hostings', ['user' => $hosting->user->slug]) }}" draggable="false" x-data="{ shown: false }"
                     x-intersect.once.margin.300px="shown = true" aria-label="{{ $hosting->user->name }} hosting">
                     @php
@@ -49,11 +49,11 @@
         </div>
     </div>
 @else
-    <div class="card bg-white/40 dark:bg-slate-900/40 border border-slate-300 dark:border-slate-700 overflow-hidden shadow shadow-logo-color rounded-xl p-2 sm:p-4">
+    <div class="card bg-white/40 dark:bg-slate-900/40 border border-slate-300 dark:border-slate-700 overflow-hidden shadow shadow-logo-color rounded-2xl p-2 sm:p-4">
         <div class="h-full grid grid-cols-1 md:grid-cols-2 lg:grid-cols-7 gap-2 md:gap-4">
             <div class="lg:col-span-4 md:border-r border-slate-300 dark:border-slate-700 md:pr-4">
                 @if (count($hosting->images))
-                    <div class="w-full aspect-4/3 overflow-hidden rounded-xl justify-center items-center">
+                    <div class="w-full aspect-4/3 overflow-hidden rounded-2xl justify-center items-center">
                         <a class="block w-full" href="{{ route('company.hostings', ['user' => $hosting->user->slug]) }}" draggable="false"
                             x-data="{ shown: false }" x-intersect.once.margin.300px="shown = true" aria-label="{{ $hosting->user->name }} hosting">
                             @php
@@ -92,7 +92,7 @@
 
                     <div class="grid grid-cols-3 xl:grid-cols-2 gap-2">
                         @foreach ($hosting->tariffs as $tariff)
-                            <div class="rounded-xl py-2 sm:py-3 bg-indigo-500/10 border border-indigo-600 flex flex-col items-center">
+                            <div class="rounded-2xl py-2 sm:py-3 bg-indigo-500/10 border border-indigo-600 flex flex-col items-center">
                                 <div class="text-xl xs:text-2xl sm:text-3xl text-indigo-500 mb-1">{{ $tariff['t'] }} <span
                                         class="text-xs sm:text-sm text-slate-600 dark:text-slate-400">₽/{{ __('kW') }}</span></div>
                                 <div class="text-xxs xs:text-xs tracking-wider text-slate-600 dark:text-slate-400 uppercase">{{ __('Uptime') }}

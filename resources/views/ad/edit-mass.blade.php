@@ -6,8 +6,7 @@
     </x-slot>
 
     <x-block.base-container>
-        <div class="bg-white/40 dark:bg-slate-900/40 border border-slate-300 dark:border-slate-700 shadow shadow-logo-color rounded-xl p-2 sm:p-4 md:p-6"
-            x-data="{ search: '', changings: [] }">
+        <x-block.big-card x-data="{ search: '', changings: [] }">
             <div class="flex justify-between items-center my-6">
                 <div class="relative z-0">
                     <input type="text" id="asic-model_search-name" placeholder=" " @input="search = $el.value" autocomplete="off" :value="search"
@@ -63,7 +62,7 @@
                         </div>
                         <div class="col-span-2">
                             <div class="flex items-center">
-                                <x-inputs.text-input autocomplete="price" class="w-full mr-1 sm:mr-2 text-xxs sm:text-sm mt-0! rounded-md px-2!" id="price"
+                                <x-inputs.text-input autocomplete="price" class="w-full mr-1 sm:mr-2 text-xxs sm:text-sm mt-0! rounded-2xl px-2!" id="price"
                                     name="price" type="number" required value="{{ $ad->price }}"
                                     @change="let id = $el.closest('.ad').getAttribute('data-id');
                                     let index = changings.findIndex(el => el.id == id);
@@ -122,6 +121,6 @@
                 })">
                 {{ __('Save') }}
             </x-buttons.primary-button>
-        </div>
+        </x-block.big-card>
     </x-block.base-container>
 </x-app-layout>

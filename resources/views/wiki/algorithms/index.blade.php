@@ -19,8 +19,8 @@
 
         <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-2">
             @foreach ($algorithms as $algorithm)
-                <div x-show="search === '' || '{{ $algorithm->name }}'.toLowerCase().indexOf(search.toLowerCase()) !== -1"
-                    class="bg-white/40 dark:bg-slate-900/40 border border-slate-300 dark:border-slate-700 shadow shadow-logo-color rounded-xl p-2 sm:p-3 flex flex-col justify-between">
+                <x-block.card x-show="search === '' || '{{ $algorithm->name }}'.toLowerCase().indexOf(search.toLowerCase()) !== -1"
+                    class="flex flex-col justify-between">
                     <div>
                         <div class="flex items-center">
                             <div class="relative w-10 mr-2">
@@ -42,7 +42,7 @@
                     <a class="block w-fit ml-auto text-xs sm:text-sm text-indigo-500 hover:text-indigo-600"
                         aria-label="{{ __('Learn more about') }} {{ $algorithm->name }}"
                         href="{{ route('algorithm.show', ['algorithm' => $algorithm->slug ?? strtolower($algorithm->name)]) }}">{{ __('Details') }}</a>
-                </div>
+                </x-block.card>
             @endforeach
         </div>
     </div>

@@ -41,7 +41,7 @@
     </div>
 
     <div
-        class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-1 xs:gap-2 p-2 sm:p-4 rounded-xl border border-slate-300 dark:border-slate-700">
+        class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-1 xs:gap-2 p-2 sm:p-4 rounded-2xl border border-slate-300 dark:border-slate-700">
         <x-inputs.text-input id="mode_hashrate" type="text" x-model="hashrate" ::placeholder="measurement + '/s'" class="w-full mt-0!" />
         <x-inputs.text-input id="mode_efficiency" type="number" step="0.1" x-model="efficiency" ::placeholder="'{{ __('Eff.') }}' + ' j/' + measurement" class="w-full mt-0!" />
         <x-inputs.select handleChange="(strainLevel => strain = strainLevel)" :items="collect($strainLevels)" size="lg" />
@@ -49,7 +49,7 @@
     </div>
 
     <template x-if="modes.length">
-        <div class="overflow-hidden border border-slate-300 dark:border-slate-700 rounded-xl bg-white dark:bg-slate-950">
+        <div class="overflow-hidden border border-slate-300 dark:border-slate-700 rounded-2xl bg-white dark:bg-slate-950">
             <table class="min-w-full divide-y divide-slate-300 dark:divide-slate-700 text-left text-xs xs:text-sm text-slate-800 dark:text-slate-200">
                 <thead class="bg-slate-50 dark:bg-slate-800/50 text-slate-600 dark:text-slate-400">
                     <tr>

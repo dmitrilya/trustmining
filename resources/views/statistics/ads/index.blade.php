@@ -7,7 +7,7 @@
         </h1>
     </x-slot>
 
-    <x-block.base-container x-data="adsStatisticsData">
+    <x-block.base-container class="space-y-2 sm:space-y-4" x-data="adsStatisticsData">
         @include('statistics.components.period')
 
         @include('statistics.ads.components.summary')

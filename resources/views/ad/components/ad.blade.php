@@ -1,5 +1,4 @@
-<div itemscope itemtype="https://schema.org/Product"
-    class="bg-white/40 dark:bg-slate-900/40 border border-slate-300 dark:border-slate-700 overflow-hidden shadow shadow-logo-color rounded-xl p-2 sm:p-4 md:p-6 lg:p-14">
+<x-block.big-card itemscope itemtype="https://schema.org/Product">
     <meta itemprop="sku" content="{{ $ad->id }}">
     <link itemprop="url" href="{{ url()->current() }}">
     <meta itemprop="description" content="{{ $description }}">
@@ -15,8 +14,8 @@
             <meta itemprop="bestRating" content="5" />
         </div>
     @endif
-    <div class="mx-auto md:grid md:grid-cols-12 md:grid-rows-[auto,auto,1fr] md:gap-x-8 offer-card">
-        <div class="md:col-span-5">
+    <div class="mx-auto md:grid md:grid-cols-12 md:grid-rows-[auto,auto,1fr] md:gap-x-4 lg:gap-x-6 offer-card">
+        <div class="md:col-span-5 md:border-r border-slate-300 dark:border-slate-700 md:pr-4 lg:pr-6"">
             <div class="h-full flex flex-col justify-between">
                 <div class="{{ $preview['changed'] || $images['changed'] ? 'border border-indigo-500' : '' }}">
                     <x-images :images="[$preview['data'], ...$images['data']]" :alt="$alt" />
@@ -28,7 +27,7 @@
             </div>
         </div>
 
-        <div class="mt-4 sm:mt-8 md:mt-0 md:col-span-7 md:border-l border-slate-300 dark:border-slate-700 md:pl-8">
+        <div class="mt-4 sm:mt-8 md:mt-0 md:col-span-7>
             <div class="flex items-start justify-between">
                 @if ($ad->adCategory->name == 'miners')
                     <meta itemprop="brand" content="{{ $ad->asicVersion->asicModel->asicBrand->name }}" />
@@ -120,7 +119,7 @@
 
                     <div class="flex flex-wrap gap-1 xs:gap-2 mt-4">
                         @if ($latestModerationDate = $ad->acceptedModerations()->whereNotNull('data->price')->latest()->value('created_at'))
-                            <div class="bg-indigo-500/10 border border-indigo-500/30 text-indigo-500 text-xxs xs:text-xs w-fit rounded-md px-1.5 py-0.5">
+                            <div class="bg-indigo-500/10 border border-indigo-500/30 text-indigo-500 text-xxs xs:text-xs w-fit rounded-2xl px-1.5 py-0.5">
                                 {{ __('Price updated') }}
                                 {{ $latestModerationDate->diffForHumans() }}
                             </div>
@@ -128,7 +127,7 @@
 
                         @if ($with_vat['data'])
                             <div
-                                class="bg-emerald-500/10 border border-emerald-500/30 text-emerald-600 dark:text-emerald-400 text-xxs xs:text-xs w-fit rounded-md px-1.5 py-0.5">
+                                class="bg-emerald-500/10 border border-emerald-500/30 text-emerald-600 dark:text-emerald-400 text-xxs xs:text-xs w-fit rounded-2xl px-1.5 py-0.5">
                                 {{ __('The price includes VAT') }}
                             </div>
                         @endif
@@ -202,7 +201,7 @@
         <div class="mb-6 sm:mb-8 lg:mb-10 text-xs sm:text-sm text-center text-slate-600 dark:text-slate-400 border-b border-slate-300 dark:border-slate-700">
             <ul class="flex flex-wrap -mb-px">
                 <li class="mr-0.5 sm:mr-2">
-                    <button class="inline-block p-1 xs:p-2 sm:p-3 lg:p-4 border-b-2 rounded-t-lg" @click="selectedTab = 'description'"
+                    <button class="inline-block p-1 xs:p-2 sm:p-3 lg:p-4 border-b-2 rounded-t-2xl" @click="selectedTab = 'description'"
                         :class="{
                             'border-transparent hover:text-slate-800 dark:hover:text-slate-200 hover:border-slate-400 dark:hover:border-slate-600': 'description' !=
                                 selectedTab,
@@ -213,7 +212,7 @@
                     </button>
                 </li>
                 <li class="mr-0.5 sm:mr-2 md:hidden">
-                    <button class="inline-block p-1 xs:p-2 sm:p-3 lg:p-4 border-b-2 rounded-t-lg" @click="selectedTab = 'characteristics'"
+                    <button class="inline-block p-1 xs:p-2 sm:p-3 lg:p-4 border-b-2 rounded-t-2xl" @click="selectedTab = 'characteristics'"
                         :class="{
                             'border-transparent hover:text-slate-800 dark:hover:text-slate-200 hover:border-slate-400 dark:hover:border-slate-600': 'characteristics' !=
                                 selectedTab,
@@ -224,7 +223,7 @@
                     </button>
                 </li>
                 <li class="mr-0.5 sm:mr-2">
-                    <button class="inline-block p-1 xs:p-2 sm:p-3 lg:p-4 border-b-2 rounded-t-lg" @click="selectedTab = 'reviews'"
+                    <button class="inline-block p-1 xs:p-2 sm:p-3 lg:p-4 border-b-2 rounded-t-2xl" @click="selectedTab = 'reviews'"
                         :class="{
                             'border-transparent hover:text-slate-800 dark:hover:text-slate-200 hover:border-slate-400 dark:hover:border-slate-600': 'reviews' !=
                                 selectedTab,
@@ -235,7 +234,7 @@
                     </button>
                 </li>
                 <li>
-                    <button class="inline-block p-1 xs:p-2 sm:p-3 lg:p-4 border-b-2 rounded-t-lg" @click="selectedTab = 'location'"
+                    <button class="inline-block p-1 xs:p-2 sm:p-3 lg:p-4 border-b-2 rounded-t-2xl" @click="selectedTab = 'location'"
                         :class="{
                             'border-transparent hover:text-slate-800 dark:hover:text-slate-200 hover:border-slate-400 dark:hover:border-slate-600': 'location' !=
                                 selectedTab,
@@ -274,4 +273,4 @@
             @include('ad.components.location', ['location' => $ad->user->name . ', ' . $ad->office->address])
         </div>
     </div>
-</div>
+</x-block.big-card>

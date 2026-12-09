@@ -1,11 +1,10 @@
-<div
-    class="bg-white/40 dark:bg-slate-900/40 border border-slate-300 dark:border-slate-700 shadow shadow-logo-color rounded-xl py-1 sm:px-1 sm:py-2 md:px-3 md:py-4">
+<x-block.card>
     @php
-        $strokeWidth = '2';
+        $strokeWidth = '1.7';
     @endphp
 
     @if (request()->routeIs('insight.index'))
-        <a href="{{ route('insight.index') }}" class="flex items-center group bg-slate-200 dark:bg-slate-800 px-3 py-2 rounded-full">
+        <a href="{{ route('insight.index') }}" class="flex items-center group bg-slate-100 dark:bg-slate-900 shadow shadow-logo-color px-3 py-2 rounded-full">
             @include('insight.svg.home-active', [
                 'svgClass' => 'text-slate-800 dark:text-slate-200 stroke-slate-800 dark:stroke-slate-200 w-6 h-6',
             ])
@@ -26,7 +25,7 @@
         </a>
     @endif
     @if (request()->routeIs('insight.article.*'))
-        <a href="{{ route('insight.article.index') }}" class="flex items-center group bg-slate-200 dark:bg-slate-800 px-3 py-2 rounded-full">
+        <a href="{{ route('insight.article.index') }}" class="flex items-center group bg-slate-100 dark:bg-slate-900 shadow shadow-logo-color px-3 py-2 rounded-full">
             @include('insight.svg.article-active', [
                 'svgClass' => 'text-slate-800 dark:text-slate-200 stroke-slate-800 dark:stroke-slate-200 w-6 h-6',
             ])
@@ -47,7 +46,7 @@
         </a>
     @endif
     @if (request()->routeIs('insight.post.*'))
-        <a href="{{ route('insight.post.index') }}" class="flex items-center group bg-slate-200 dark:bg-slate-800 px-3 py-2 rounded-full">
+        <a href="{{ route('insight.post.index') }}" class="flex items-center group bg-slate-100 dark:bg-slate-900 shadow shadow-logo-color px-3 py-2 rounded-full">
             @include('insight.svg.post-active', [
                 'svgClass' => 'text-slate-800 dark:text-slate-200 stroke-slate-800 dark:stroke-slate-200 w-6 h-6',
             ])
@@ -68,7 +67,7 @@
         </a>
     @endif
     @if (request()->routeIs('insight.video.*'))
-        <a href="{{ route('insight.video.index') }}" class="flex items-center group bg-slate-200 dark:bg-slate-800 px-3 py-2 rounded-full">
+        <a href="{{ route('insight.video.index') }}" class="flex items-center group bg-slate-100 dark:bg-slate-900 shadow shadow-logo-color px-3 py-2 rounded-full">
             @include('insight.svg.video-active', [
                 'svgClass' => 'text-slate-800 dark:text-slate-200 stroke-slate-800 dark:stroke-slate-200 w-6 h-6',
             ])
@@ -89,7 +88,7 @@
         </a>
     @endif
     @if (request()->routeIs('insight.subscriptions.*'))
-        <a href="{{ route('insight.subscriptions.index') }}" class="flex items-center group bg-slate-200 dark:bg-slate-800 px-3 py-2 rounded-full">
+        <a href="{{ route('insight.subscriptions.index') }}" class="flex items-center group bg-slate-100 dark:bg-slate-900 shadow shadow-logo-color px-3 py-2 rounded-full">
             @include('insight.svg.subscriptions-active', [
                 'svgClass' => 'text-slate-800 dark:text-slate-200 stroke-slate-800 dark:stroke-slate-200 w-6 h-6',
             ])
@@ -114,7 +113,7 @@
             request()->routeIs('insight.channel.create') ||
             request()->routeIs('insight.channel.edit'))
         <a @if (auth()->check()) href="{{ auth()->user()->channel ? route('insight.channel.show', ['channel' => auth()->user()->channel->slug]) : route('insight.channel.create') }}" @else href="#" @click="$dispatch('open-modal', 'login')" @endif
-            class="flex items-center group bg-slate-200 dark:bg-slate-800 px-3 py-2 rounded-full">
+            class="flex items-center group bg-slate-100 dark:bg-slate-900 shadow shadow-logo-color px-3 py-2 rounded-full">
             @include('insight.svg.channel-active', [
                 'svgClass' => 'text-slate-800 dark:text-slate-200 stroke-slate-800 dark:stroke-slate-200 w-6 h-6',
             ])
@@ -165,7 +164,7 @@
 
         @if (request()->routeIs('insight.channel.delayed'))
             <a href="{{ route('insight.channel.delayed', ['channel' => $channel->slug]) }}"
-                class="flex items-center group bg-slate-200 dark:bg-slate-800 px-3 py-2 rounded-full">
+                class="flex items-center group bg-slate-100 dark:bg-slate-900 shadow shadow-logo-color px-3 py-2 rounded-full">
                 @include('insight.svg.delayed-active', [
                     'svgClass' => 'text-slate-800 dark:text-slate-200 stroke-slate-800 dark:stroke-slate-200 w-6 h-6',
                 ])
@@ -202,7 +201,7 @@
 
         @if (request()->routeIs('insight.channel.statistics'))
             <a href="{{ route('insight.channel.statistics', ['channel' => $channel->slug]) }}"
-                class="flex items-center group bg-slate-200 dark:bg-slate-800 px-3 py-2 rounded-full">
+                class="flex items-center group bg-slate-100 dark:bg-slate-900 shadow shadow-logo-color px-3 py-2 rounded-full">
                 @include('insight.svg.statistics-active', [
                     'svgClass' => 'text-slate-800 dark:text-slate-200 stroke-slate-800 dark:stroke-slate-200 w-6 h-6',
                 ])
@@ -223,4 +222,4 @@
             </a>
         @endif
     @endif
-</div>
+</x-block.card>

@@ -10,18 +10,18 @@
     <div class="flex flex-wrap gap-2 sm:gap-3 mb-4 sm:mb-6">
         @if ($coin->networkDifficulties()->exists())
             <a href="{{ route('metrics.network.difficulty', ['coin' => strtolower(request()->route()->coin->name)]) }}"
-                class="flex items-center cursor-pointer px-2 py-1 xs:px-2 md:px-3 md:py-2 font-semibold text-xs lg:text-sm border rounded-md border-slate-300 dark:border-slate-700 hover:border-indigo-500 dark:hover:border-indigo-700 text-slate-600 dark:text-slate-400 group-hover:text-indigo-600 dark:group-hover:text-slate-200">
+                class="flex items-center cursor-pointer px-2 py-1 xs:px-2 md:px-3 md:py-2 font-semibold text-xs lg:text-sm border rounded-2xl border-slate-300 dark:border-slate-700 hover:border-indigo-500 dark:hover:border-indigo-700 text-slate-600 dark:text-slate-400 group-hover:text-indigo-600 dark:group-hover:text-slate-200">
                 {{ __('Difficulty') }}
             </a>
         @endif
         @if ($coin->networkHashrates()->exists())
             <a href="{{ route('metrics.network.hashrate', ['coin' => strtolower(request()->route()->coin->name)]) }}"
-                class="flex items-center cursor-pointer px-2 py-1 xs:px-2 md:px-3 md:py-2 font-semibold text-xs lg:text-sm border rounded-md border-slate-300 dark:border-slate-700 hover:border-indigo-500 dark:hover:border-indigo-700 text-slate-600 dark:text-slate-400 group-hover:text-indigo-600 dark:group-hover:text-slate-200">
+                class="flex items-center cursor-pointer px-2 py-1 xs:px-2 md:px-3 md:py-2 font-semibold text-xs lg:text-sm border rounded-2xl border-slate-300 dark:border-slate-700 hover:border-indigo-500 dark:hover:border-indigo-700 text-slate-600 dark:text-slate-400 group-hover:text-indigo-600 dark:group-hover:text-slate-200">
                 {{ __('Hashrate') }}
             </a>
         @endif
         <a href="#"
-            class="flex items-center cursor-pointer px-2 py-1 xs:px-2 md:px-3 md:py-2 font-semibold text-xs lg:text-sm border rounded-md bg-indigo-200 dark:bg-indigo-600 border-indigo-500 dark:border-indigo-700 text-indigo-500 dark:text-slate-200">
+            class="flex items-center cursor-pointer px-2 py-1 xs:px-2 md:px-3 md:py-2 font-semibold text-xs lg:text-sm border rounded-2xl bg-indigo-200 dark:bg-indigo-600 border-indigo-500 dark:border-indigo-700 text-indigo-500 dark:text-slate-200">
             {{ __('Rate') }}
         </a>
     </div>
@@ -30,9 +30,9 @@
         window.buildGraph(r.data.rates, period, 'graph', 'value');
         items = r.data.rates.reverse().splice(0, 91);
     })">
-        <x-block.card class="p-2 sm:p-4 lg:p-6">
+        <x-block.card class="sm:p-4 lg:p-6">
             <div class="flex justify-between lg:justify-end items-start mb-3 xs:mb-4 lg:mb-6">
-                <div class="bg-slate-100 dark:bg-slate-900 w-7 h-7 sm:w-8 sm:h-8 rounded-md shadow shadow-logo-color cursor-pointer border dark:border-slate-700 flex justify-center items-center lg:hidden"
+                <div class="bg-slate-100 dark:bg-slate-900 w-7 h-7 sm:w-8 sm:h-8 rounded-2xl shadow shadow-logo-color cursor-pointer border dark:border-slate-700 flex justify-center items-center lg:hidden"
                     @click="show = !show">
                     <svg class="w-4 h-4 text-slate-800 dark:text-slate-200" aria-hidden="true" width="24" height="24" fill="none" viewBox="0 0 24 24">
                         <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
@@ -41,7 +41,7 @@
                 </div>
 
                 <div class="flex justify-end space-x-2 xs:space-x-3 sm:space-x-4">
-                    <div class="flex bg-slate-100 dark:bg-slate-900 rounded-lg overflow-hidden border dark:border-slate-700 h-7 sm:h-8">
+                    <div class="flex bg-slate-100 dark:bg-slate-900 rounded-2xl overflow-hidden border dark:border-slate-700 h-7 sm:h-8">
                         <div @click="period = '3m';window.graph_chart.xAxes.values[0].setAll({min: window.dateDiffs['3m'], groupData: false});"
                             :class="{
                                 'text-slate-800 dark:text-slate-200 bg-slate-200 dark:bg-slate-800': period ==
@@ -119,7 +119,7 @@
             'secondFieldCoinIds' => $converterCoins->pluck('id'),
         ])
 
-        <x-block.card class="p-2 sm:p-4 lg:p-6 mt-2 sm:mt-4">
+        <x-block.card class="sm:p-4 lg:p-6 mt-2 sm:mt-4">
             <div class="grid grid-cols-6 gap-1 sm:gap-3 mb-2 sm:mb-3">
                 <div class="col-span-2 font-bold text-xs sm:text-sm lg:text-base text-slate-500">
                     {{ __('Date') }}</div>

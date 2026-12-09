@@ -4,7 +4,7 @@
         else action = '{{ route('register', ['redirect' => url()->current()]) }}';
         $dispatch('open-modal', 'register');
     ">
-    <x-modal name="register" maxWidth="sm" rounded="rounded-xl">
+    <x-modal name="register" maxWidth="sm" rounded="rounded-2xl">
         <div class="p-6 lg:p-8">
             <div class="flex justify-between items-center mb-6">
                 <h2 class="text-lg text-slate-800 dark:text-slate-200">
@@ -12,7 +12,7 @@
                 </h2>
 
                 <button type="button" aria-label="{{ __('Close') }}"
-                    class="ml-4 flex w-6 h-6 items-center justify-center rounded-md bg-white dark:bg-slate-950 text-slate-500" @click="show = false">
+                    class="ml-4 flex w-6 h-6 items-center justify-center rounded-2xl bg-white dark:bg-slate-950 text-slate-500" @click="show = false">
                     <span class="sr-only">Close</span>
                     <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
@@ -108,7 +108,7 @@
 
                 <div class="flex items-center justify-end mt-6 lg:mt-8">
                     <button type="button" @click="show = false; $dispatch('open-modal', 'login');"
-                        class="text-sm text-slate-600 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-200 rounded-md focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500 dark:focus:ring-offset-slate-900">
+                        class="text-sm text-slate-600 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-200 rounded-2xl focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500 dark:focus:ring-offset-slate-900">
                         {{ __('Login') }}
                     </button>
 

@@ -1,6 +1,4 @@
-<x-block.card class="p-2 sm:p-3" x-data="{ show: false }">
-    <x-font.card-caption>{{ __('Brands') }}</x-font.card-caption>
-
+<x-block.card name="Brands" x-data="{ show: false }">
     <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-2 gap-2">
         @foreach ($asicBrands->slice(0, 6) as $asicBrand)
             <a href="{{ route('database.asic-miners.brand', ['asicBrand' => $asicBrand->slug]) }}" class="flex items-center group">

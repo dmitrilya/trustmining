@@ -15,10 +15,9 @@
                 </div>
 
                 <div
-                    class="shrink-0 text-xxs font-mono w-6 flex justify-center py-0.5 rounded
-                                                    {{ ($component['value'] && $component['max'] > 0) || (!$component['value'] && $component['max'] == 0)
-                                                        ? 'bg-emerald-500/10 text-emerald-600 dark:text-emerald-400'
-                                                        : 'bg-rose-500/10 text-rose-600 dark:text-rose-400' }}">
+                    class="shrink-0 text-xxs font-mono w-6 flex justify-center py-0.5 rounded {{ ($component['value'] && $component['max'] > 0) || (!$component['value'] && $component['max'] == 0)
+                        ? 'bg-emerald-500/10 text-emerald-600 dark:text-emerald-400'
+                        : 'bg-rose-500/10 text-rose-600 dark:text-rose-400' }}">
                     {{ $component['value'] && $component['max'] > 0 ? '+' : '' }}
                     @if ($component['value'])
                         {{ $component['score'] }}

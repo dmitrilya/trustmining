@@ -15,7 +15,6 @@ use App\Models\Database\AsicModel;
 use App\Models\Database\GPUBrand;
 use App\Models\Database\Algorithm;
 use App\Models\Database\Coin;
-use App\Models\Blog\BlogArticle;
 use App\Models\Insight\Channel;
 use App\Models\Dictionary\DictionaryCategory;
 use App\Models\Forum\ForumCategory;
@@ -186,11 +185,6 @@ class SitemapGenerate extends Command
                     $out .= $this->addUrl('gpus/' . $gpuBrand->slug . '/' . $gpuModel->slug . '/ads/' . $ad->user->slug . '-' . $ad->id, $ad->updated_at);
                 }
             }
-        }
-
-        $out .= $this->addUrl('blog');
-        foreach (BlogArticle::select(['id', 'title'])->get() as $article) {
-            $out .= $this->addUrl('blog/article/' . $article->id . '-' . Str::slug($article->title));
         }
 
         $out .= $this->addUrl('insight');

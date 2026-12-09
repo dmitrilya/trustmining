@@ -1,11 +1,11 @@
 <form action="{{ route('forum.comment.store') }}" method="POST" x-data="{ text: `{{ old('text') }}`, range: null, link_text: null, link_url: null }"
     @submit.prevent="if (text.length > 1500) return window.pushToastAlert('{{ __('The maximum comment length is 1500 characters.') }}', 'error');$el.submit()"
-    enctype=multipart/form-data class="bg-slate-50 dark:bg-slate-950 rounded-xl">
+    enctype=multipart/form-data class="bg-slate-50 dark:bg-slate-950 rounded-2xl">
     @csrf
 
     <input type="hidden" name="forum_answer_id" value="{{ $answer->id }}">
 
-    <div class="px-4 py-2 bg-slate-50 dark:bg-slate-950 rounded-t-lg">
+    <div class="px-4 py-2 bg-slate-50 dark:bg-slate-950 rounded-t-2xl">
         <input type="hidden" name="text" :value="text">
         <pre required id="comment-text_{{ $answer->id }}" aria-placeholder="{{ __('Your comment...') }}"
             contenteditable="true" x-ref="pre"
@@ -18,7 +18,7 @@
     <div class="flex items-center justify-between px-3 py-1 border-t dark:border-slate-700" x-data="{ images: 0, files: 0 }">
         <div class="flex ps-0 space-x-1">
             <label for="input-file-comment_{{ $answer->id }}"
-                class="inline-flex justify-center items-center p-2 text-slate-600 rounded-md cursor-pointer hover:text-slate-800 hover:bg-slate-100 dark:text-slate-400 dark:hover:text-slate-200 dark:hover:bg-slate-700">
+                class="inline-flex justify-center items-center p-2 text-slate-600 rounded-2xl cursor-pointer hover:text-slate-800 hover:bg-slate-100 dark:text-slate-400 dark:hover:text-slate-200 dark:hover:bg-slate-700">
                 <input id="input-file-comment_{{ $answer->id }}" name="files[]" class="hidden" type="file"
                     accept=".pdf,.doc,.docx,.txt" multiple
                     @change="if ($el.files.length > 3) {$el.value=null;return pushToastAlert('{{ __('validation.max.array', ['max' => 3]) }}', 'error')};files = $el.files.length">
@@ -30,7 +30,7 @@
             </label>
 
             <label for="input-image-comment_{{ $answer->id }}"
-                class="inline-flex justify-center items-center p-2 text-slate-600 rounded-md cursor-pointer hover:text-slate-800 hover:bg-slate-100 dark:text-slate-400 dark:hover:text-slate-200 dark:hover:bg-slate-700">
+                class="inline-flex justify-center items-center p-2 text-slate-600 rounded-2xl cursor-pointer hover:text-slate-800 hover:bg-slate-100 dark:text-slate-400 dark:hover:text-slate-200 dark:hover:bg-slate-700">
                 <input id="input-image-comment_{{ $answer->id }}" name="images[]" class="hidden" type="file"
                     accept=".png,.jpg,.jpeg,.webp" multiple
                     @change="if ($el.files.length > 5) {$el.value=null;return pushToastAlert('{{ __('validation.max.array', ['max' => 5]) }}', 'error')};images = $el.files.length">
@@ -43,7 +43,7 @@
 
             <div @click="$dispatch('open-modal', 'create-comment-link_{{ $answer->id }}');link_text = prepareLink(range, $refs.pre)"
                 aria-label="Create hyperlink"
-                class="inline-flex justify-center items-center p-1 text-slate-600 rounded-md cursor-pointer hover:text-slate-800 hover:bg-slate-100 dark:text-slate-400 dark:hover:text-slate-200 dark:hover:bg-slate-700">
+                class="inline-flex justify-center items-center p-1 text-slate-600 rounded-2xl cursor-pointer hover:text-slate-800 hover:bg-slate-100 dark:text-slate-400 dark:hover:text-slate-200 dark:hover:bg-slate-700">
                 <svg class="w-5 h-5" aria-hidden="true" width="24" height="24" fill="none" viewBox="0 0 24 24">
                     <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                         d="M13.213 9.787a3.391 3.391 0 0 0-4.795 0l-3.425 3.426a3.39 3.39 0 0 0 4.795 4.794l.321-.304m-.321-4.49a3.39 3.39 0 0 0 4.795 0l3.424-3.426a3.39 3.39 0 0 0-4.794-4.795l-1.028.961" />
@@ -90,7 +90,7 @@
             <x-dropdown align="bottom" width="auto">
                 <x-slot name="trigger">
                     <button type="button" data-dropdown-placement="top"
-                        class="inline-flex justify-center items-center p-2 text-slate-600 rounded-md cursor-pointer hover:text-slate-800 hover:bg-slate-100 dark:text-slate-400 dark:hover:text-slate-200 dark:hover:bg-slate-700">
+                        class="inline-flex justify-center items-center p-2 text-slate-600 rounded-2xl cursor-pointer hover:text-slate-800 hover:bg-slate-100 dark:text-slate-400 dark:hover:text-slate-200 dark:hover:bg-slate-700">
                         <span>&#128516</span>
                         <span class="sr-only">Add emoji</span>
                     </button>
@@ -115,7 +115,7 @@
         </div>
 
         <button type="submit" id="send-comment-button_{{ $answer->id }}" @click="$el.classList.add('hidden')"
-            class="inline-flex items-center py-2 px-4 text-xs text-center text-white bg-indigo-600 rounded-lg focus:ring-2 focus:ring-indigo-200 dark:focus:ring-indigo-700 hover:bg-indigo-700">
+            class="inline-flex items-center py-2 px-4 text-xs text-center text-white bg-indigo-600 rounded-2xl focus:ring-2 focus:ring-indigo-200 dark:focus:ring-indigo-700 hover:bg-indigo-700">
             {{ __('Send') }}
         </button>
     </div>

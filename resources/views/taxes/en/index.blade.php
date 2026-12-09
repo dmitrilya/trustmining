@@ -6,7 +6,7 @@
             </h1>
 
             <button id="header-toc-toggle"
-                class="xl:hidden flex items-center p-1.5 text-xs font-semibold text-slate-800 dark:text-slate-200 bg-slate-100 dark:bg-slate-800 rounded-lg hover:bg-slate-200 dark:hover:bg-slate-700 transition">
+                class="xl:hidden flex items-center p-1.5 text-xs font-semibold text-slate-800 dark:text-slate-200 bg-slate-100 dark:bg-slate-800 rounded-2xl hover:bg-slate-200 dark:hover:bg-slate-700 transition">
                 <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke-width="2.5" stroke="currentColor">
                     <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5" />
                 </svg>
@@ -102,14 +102,13 @@
 
     <x-block.base-container>
         <div class="grid grid-cols-1 xl:grid-cols-7 gap-4">
-            <div x-init="toc($el, '{{ __('TOC') }}', false, 'space-y-1')"
-                class="bg-white/40 dark:bg-slate-900/40 border border-slate-300 dark:border-slate-700 shadow shadow-logo-color rounded-xl p-2 sm:p-4 lg:p-6 space-y-12 text-sm xl:col-span-5">
+            <x-block.big-card x-init="toc($el, '{{ __('TOC') }}', false, 'space-y-1')" class="space-y-12 text-sm xl:col-span-5">
                 <section id="block-1">
                     <div class="border-b border-slate-300 dark:border-slate-700 pb-4 mb-6">
                         <h2
                             class="scroll-mt-135 xl:scroll-mt-36 text-xl sm:text-2xl lg:text-3xl font-bold text-slate-800 dark:text-slate-200 sm:flex items-center gap-3">
                             <span
-                                class="inline-flex mr-1 xs:mr-2 sm:mr-0 items-center justify-center min-w-8 h-8 rounded-xl bg-white/40 dark:bg-slate-900/40 text-slate-600 dark:text-slate-400 font-mono text-base border border-slate-300 dark:border-slate-700">01</span>
+                                class="inline-flex mr-1 xs:mr-2 sm:mr-0 items-center justify-center min-w-8 h-8 rounded-2xl bg-white/40 dark:bg-slate-900/40 text-slate-600 dark:text-slate-400 font-mono text-base border border-slate-300 dark:border-slate-700">01</span>
                             Правовой статус и легализация майнинга в РФ
                         </h2>
                     </div>
@@ -159,8 +158,7 @@
                             </p>
 
                             <div class="grid grid-cols-1 lg:grid-cols-2 gap-2 sm:gap-4">
-                                <div
-                                    class="bg-white/40 dark:bg-slate-900/40 border border-slate-300 dark:border-slate-700 rounded-xl p-2 sm:p-4 shadow-md shadow-logo-color">
+                                <x-block.card>
                                     <h4 class="flex items-center gap-2 mb-2 text-rose-600 dark:text-rose-400 font-semibold text-sm sm:text-base lg:text-lg">
                                         <span>🏢</span> Обязаны войти в Реестр ФНС
                                     </h4>
@@ -181,10 +179,9 @@
                                                     кВт·ч</strong> в календарный месяц.</span>
                                         </li>
                                     </ul>
-                                </div>
+                                </x-block.card>
 
-                                <div
-                                    class="bg-white/40 dark:bg-slate-900/40 border border-slate-300 dark:border-slate-700 rounded-xl p-2 sm:p-4 shadow-md shadow-logo-color">
+                                <x-block.card>
                                     <h4 class="flex items-center gap-2 mb-2 text-green-500 font-semibold text-sm sm:text-base lg:text-lg">
                                         <span>👤</span> Имеют право работать без Реестра
                                     </h4>
@@ -204,7 +201,7 @@
                                             <span>Объект майнинга расположен вне зон действия тотальных региональных запретов.</span>
                                         </li>
                                     </ul>
-                                </div>
+                                </x-block.card>
                             </div>
                         </div>
 
@@ -218,7 +215,7 @@
                             </p>
 
                             <div class="space-y-2 sm:space-y-4">
-                                <div class="p-2 sm:p-4 border-l-4 border-rose-500/30 bg-rose-500/10 rounded-r-lg">
+                                <div class="p-2 sm:p-4 border-l-4 border-rose-500/30 bg-rose-500/10 rounded-r-2xl">
                                     <h4 class="font-semibold text-rose-600 dark:text-rose-400 text-sm sm:text-base lg:text-lg mb-1">
                                         Административная ответственность (<a target="_blank" class="inline text-indigo-500 hover:text-indigo-600 underline"
                                             href="https://www.consultant.ru/document/cons_doc_LAW_34661/75bd42f831f7b882297cf0c477ced1e5dcfc89f2/">ст. 14.1 КоАП
@@ -234,7 +231,7 @@
                                     </p>
                                 </div>
 
-                                <div class="p-2 sm:p-4 border-l-4 border-red-600/60 bg-red-500/10 rounded-r-lg">
+                                <div class="p-2 sm:p-4 border-l-4 border-red-600/60 bg-red-500/10 rounded-r-2xl">
                                     <h4 class="font-semibold text-red-800 dark:text-red-200 text-sm sm:text-base lg:text-lg mb-1">
                                         Уголовная ответственность (<a target="_blank" class="inline text-indigo-500 hover:text-indigo-600 underline"
                                             href="https://www.consultant.ru/document/cons_doc_LAW_10699/cc12ef68af6f5296cb8a9dad10ca87865d02f12f/">ст. 171 УК
@@ -258,7 +255,7 @@
                         <h2
                             class="scroll-mt-135 xl:scroll-mt-36 text-xl sm:text-2xl lg:text-3xl font-bold text-slate-800 dark:text-slate-200 sm:flex items-center gap-3">
                             <span
-                                class="inline-flex mr-1 xs:mr-2 sm:mr-0 items-center justify-center min-w-8 h-8 rounded-xl bg-white/40 dark:bg-slate-900/40 text-slate-600 dark:text-slate-400 font-mono text-base border border-slate-300 dark:border-slate-700">02</span>
+                                class="inline-flex mr-1 xs:mr-2 sm:mr-0 items-center justify-center min-w-8 h-8 rounded-2xl bg-white/40 dark:bg-slate-900/40 text-slate-600 dark:text-slate-400 font-mono text-base border border-slate-300 dark:border-slate-700">02</span>
                             Двухэтапная концепция налогообложения
                         </h2>
                     </div>
@@ -290,12 +287,11 @@
                         </div>
 
                         <div class="grid grid-cols-1 lg:grid-cols-2 gap-2 sm:gap-4">
-                            <div
-                                class="bg-white/40 dark:bg-slate-900/40 border border-slate-300 dark:border-slate-700 rounded-xl p-2 sm:p-4 shadow-md shadow-logo-color flex flex-col justify-between">
+                            <x-block.card class="flex flex-col justify-between">
                                 <div>
                                     <div class="flex items-center justify-between mb-2 sm:mb-4">
                                         <span
-                                            class="text-xs font-bold uppercase tracking-wider px-2.5 py-1 rounded-lg bg-blue-500/10 text-blue-600 dark:text-blue-400 border border-blue-500/30">
+                                            class="text-xs font-bold uppercase tracking-wider px-2.5 py-1 rounded-2xl bg-blue-500/10 text-blue-600 dark:text-blue-400 border border-blue-500/30">
                                             Этап №1</span>
                                         <span class="text-xs text-slate-500">Приход на кошелек</span>
                                     </div>
@@ -308,21 +304,20 @@
                                     </p>
                                 </div>
                                 <div
-                                    class="bg-slate-100 dark:bg-slate-950 p-2 sm:p-4 rounded-xl border border-slate-300 dark:border-slate-700 text-xs sm:text-sm text-slate-600 dark:text-slate-400 space-y-1">
+                                    class="bg-slate-100 dark:bg-slate-950 p-2 sm:p-4 rounded-2xl border border-slate-300 dark:border-slate-700 text-xs sm:text-sm text-slate-600 dark:text-slate-400 space-y-1">
                                     <p><strong class="text-slate-800 dark:text-slate-200">База:</strong> Рыночная стоимость полученного объема монет.</p>
                                     <p><strong class="text-slate-800 dark:text-slate-200">Оценка курса:</strong> На дату зачисления по срезу котировок на
                                         крупнейших верифицированных криптобиржах.</p>
                                     <p><strong class="text-slate-800 dark:text-slate-200">Учет расходов:</strong> На этом этапе уменьшить доход на затраты
                                         (электричество/амортизацию) могут только ИП и юрлица на ОСНО, а также физлица при подаче 3-НДФЛ.</p>
                                 </div>
-                            </div>
+                            </x-block.card>
 
-                            <div
-                                class="bg-white/40 dark:bg-slate-900/40 border border-slate-300 dark:border-slate-700 rounded-xl p-2 sm:p-4 shadow-md shadow-logo-color flex flex-col justify-between">
+                            <x-block.card class="flex flex-col justify-between">
                                 <div>
                                     <div class="flex items-center justify-between mb-2 sm:mb-4">
                                         <span
-                                            class="text-xs font-bold uppercase tracking-wider px-2.5 py-1 rounded-lg bg-emerald-500/10 border border-emerald-500/30 text-emerald-600 dark:text-emerald-400">
+                                            class="text-xs font-bold uppercase tracking-wider px-2.5 py-1 rounded-2xl bg-emerald-500/10 border border-emerald-500/30 text-emerald-600 dark:text-emerald-400">
                                             Этап №2</span>
                                         <span class="text-xs text-slate-500">Конвертация в фиат</span>
                                     </div>
@@ -335,7 +330,7 @@
                                     </p>
                                 </div>
                                 <div
-                                    class="bg-slate-100 dark:bg-slate-950 p-2 sm:p-4 rounded-xl border border-slate-300 dark:border-slate-700 text-xs sm:text-sm text-slate-600 dark:text-slate-400 space-y-1">
+                                    class="bg-slate-100 dark:bg-slate-950 p-2 sm:p-4 rounded-2xl border border-slate-300 dark:border-slate-700 text-xs sm:text-sm text-slate-600 dark:text-slate-400 space-y-1">
                                     <p><strong class="text-slate-800 dark:text-slate-200">Если курс вырос:</strong> Разница между ценой продажи и ценой
                                         фиксации на Этапе 1 признается внереализационным доходом и облагается налогом.</p>
                                     <p><strong class="text-slate-800 dark:text-slate-200">Если курс упал:</strong> Образуется чистый убыток от реализации
@@ -343,10 +338,10 @@
                                     <p><strong class="text-slate-800 dark:text-slate-200">Ограничение убытка:</strong> Убыток уменьшает только доходы от
                                         операций с криптой и не переносится на обычную деятельность.</p>
                                 </div>
-                            </div>
+                            </x-block.card>
                         </div>
 
-                        <div class="bg-blue-500/10 border border-blue-500/30 rounded-xl p-2 sm:p-4">
+                        <div class="bg-blue-500/10 border border-blue-500/30 rounded-2xl p-2 sm:p-4">
                             <h4 class="font-bold text-blue-600 dark:text-blue-400 text-base mb-2">
                                 <span class="inline mr-1 sm:mr-2">💡</span> Математическая модель двухэтапного начисления
                             </h4>
@@ -356,7 +351,7 @@
                             </p>
 
                             <div
-                                class="space-y-4 font-mono text-xs bg-white dark:bg-slate-950 p-2 sm:p-4 rounded-xl border border-blue-500/30 text-slate-800 dark:text-slate-200">
+                                class="space-y-4 font-mono text-xs bg-white dark:bg-slate-950 p-2 sm:p-4 rounded-2xl border border-blue-500/30 text-slate-800 dark:text-slate-200">
                                 <div>
                                     <span class="text-blue-600 dark:text-blue-400 font-bold">ФОРМУЛА ЭТАПА 1 (Налог на добычу):</span><br />
                                     <span class="text-slate-800 dark:text-slate-200">Налоговая База 1 = Объем Добытых Монет × Рыночный Курс Монеты (на дату
@@ -381,7 +376,7 @@
                         <h2
                             class="scroll-mt-135 xl:scroll-mt-36 text-xl sm:text-2xl lg:text-3xl font-bold text-slate-800 dark:text-slate-200 sm:flex items-center gap-3">
                             <span
-                                class="inline-flex mr-1 xs:mr-2 sm:mr-0 items-center justify-center min-w-8 h-8 rounded-xl bg-white/40 dark:bg-slate-900/40 text-slate-600 dark:text-slate-400 font-mono text-base border border-slate-300 dark:border-slate-700">03</span>
+                                class="inline-flex mr-1 xs:mr-2 sm:mr-0 items-center justify-center min-w-8 h-8 rounded-2xl bg-white/40 dark:bg-slate-900/40 text-slate-600 dark:text-slate-400 font-mono text-base border border-slate-300 dark:border-slate-700">03</span>
                             Майнинг для физических лиц (без статуса ИП)
                         </h2>
                     </div>
@@ -399,8 +394,7 @@
                                     class="text-rose-600 dark:text-rose-400 font-bold">6 000 кВт·ч в месяц</strong> на одного человека.
                             </p>
 
-                            <div
-                                class="bg-white/40 dark:bg-slate-900/40 border border-slate-300 dark:border-slate-700 rounded-xl p-2 sm:p-4 shadow-md shadow-logo-color">
+                            <x-block.card>
                                 <h4 class="font-semibold  text-slate-800 dark:text-slate-200 text-sm sm:text-base lg:text-lg block mb-2 sm:mb-4">🔍 Как
                                     энергосбытовые компании ведут контроль:</h4>
                                 <ul class="list-disc list-inside space-y-1 pl-1 text-slate-600 dark:text-slate-400">
@@ -412,7 +406,7 @@
                                         расценивается как нецелевое использование сетей. Потребителю принудительно пересчитывают тариф со льготного (для
                                         населения) на коммерческий (промышленный) и инициируют процедуру отключения.</li>
                                 </ul>
-                            </div>
+                            </x-block.card>
                         </div>
 
                         <div>
@@ -425,7 +419,7 @@
                             </p>
 
                             <div class="grid grid-cols-1 md:grid-cols-2 gap-2 sm:gap-4">
-                                <div class="border-l-4 border-red-600/60 bg-red-500/10 p-2 sm:p-4 rounded-r-lg">
+                                <div class="border-l-4 border-red-600/60 bg-red-500/10 p-2 sm:p-4 rounded-r-2xl">
                                     <h4 class="font-semibold text-red-800 dark:text-red-200 text-sm sm:text-base lg:text-lg mb-1">
                                         Тотальный круглогодичный запрет
                                     </h4>
@@ -436,7 +430,7 @@
                                         территориях ДНР, ЛНР, Запорожской и Херсонской областей.
                                     </p>
                                 </div>
-                                <div class="border-l-4 border-amber-500/50 bg-amber-500/10 p-2 sm:p-4 rounded-r-lg">
+                                <div class="border-l-4 border-amber-500/50 bg-amber-500/10 p-2 sm:p-4 rounded-r-2xl">
                                     <h4 class="font-semibold text-amber-800 dark:text-amber-200 text-sm sm:text-base lg:text-lg mb-1">
                                         Сезонный запрет (Пиковые нагрузки)
                                     </h4>
@@ -472,7 +466,7 @@
                                 Процентная ставка зависит от совокупного размера вашей налоговой базы за календарный год:
                             </p>
 
-                            <div class="bg-white/40 dark:bg-slate-900/40 border border-slate-300 dark:border-slate-700 rounded-xl shadow-md shadow-logo-color">
+                            <x-block.card class="p-0!">
                                 <table class="w-full text-left text-xs sm:text-sm border-collapse">
                                     <thead>
                                         <tr class="text-slate-600 dark:text-slate-400 font-semibold">
@@ -518,7 +512,7 @@
                                         </tr>
                                     </tbody>
                                 </table>
-                            </div>
+                            </x-block.card>
                         </div>
 
                         <div>
@@ -538,7 +532,7 @@
                                     расходов</strong>, непосредственно связанных с этой деятельностью.
                             </p>
 
-                            <div class="bg-blue-500/10 border border-blue-500/30 p-2 sm:p-4 rounded-xl text-xs md:text-sm">
+                            <div class="bg-blue-500/10 border border-blue-500/30 p-2 sm:p-4 rounded-2xl text-xs md:text-sm">
                                 <h4 class="font-bold text-blue-600 dark:text-blue-400 text-base mb-4">
                                     <span class="inline mr-1 sm:mr-2">📋</span> Какие расходы физлицо может официально вычесть из доходов
                                 </h4>
@@ -562,16 +556,15 @@
                         <h2
                             class="scroll-mt-135 xl:scroll-mt-36 text-xl sm:text-2xl lg:text-3xl font-bold text-slate-800 dark:text-slate-200 sm:flex items-center gap-3">
                             <span
-                                class="inline-flex mr-1 xs:mr-2 sm:mr-0 items-center justify-center min-w-8 h-8 rounded-xl bg-white/40 dark:bg-slate-900/40 text-slate-600 dark:text-slate-400 font-mono text-base border border-slate-300 dark:border-slate-700">04</span>
+                                class="inline-flex mr-1 xs:mr-2 sm:mr-0 items-center justify-center min-w-8 h-8 rounded-2xl bg-white/40 dark:bg-slate-900/40 text-slate-600 dark:text-slate-400 font-mono text-base border border-slate-300 dark:border-slate-700">04</span>
                             Практические кейсы расчетов для физических лиц
                         </h2>
                     </div>
 
                     <div class="space-y-4 lg:space-y-6 text-sm sm:text-base lg:text-lg">
-                        <div
-                            class="bg-white/40 dark:bg-slate-900/40 border border-slate-300 dark:border-slate-700 rounded-xl p-2 sm:p-4 shadow-md shadow-logo-color">
+                        <x-block.card>
                             <div class="sm:flex items-center gap-3 mb-2 sm:mb-3">
-                                <span class="px-2 py-1 rounded-lg bg-blue-500/10 text-blue-600 dark:text-blue-400 font-bold text-xs whitespace-nowrap">Кейс
+                                <span class="px-2 py-1 rounded-2xl bg-blue-500/10 text-blue-600 dark:text-blue-400 font-bold text-xs whitespace-nowrap">Кейс
                                     А</span>
                                 <h3 class="scroll-mt-135 xl:scroll-mt-36 inline text-base font-bold text-slate-800 dark:text-slate-200">
                                     Майнер в «зеленой зоне» с крупной прибылью
@@ -591,7 +584,7 @@
                                 </p>
 
                                 <div
-                                    class="bg-white dark:bg-slate-950 p-2 sm:p-4 rounded-xl border border-slate-300 dark:border-slate-700 text-xs md:text-sm font-mono space-y-2">
+                                    class="bg-white dark:bg-slate-950 p-2 sm:p-4 rounded-2xl border border-slate-300 dark:border-slate-700 text-xs md:text-sm font-mono space-y-2">
                                     <p class="text-slate-500 font-sans font-bold">Пошаговый расчет налоговой базы и НДФЛ:</p>
                                     <p>1. Общий доход (Этап 1) = 6 000 000 ₽</p>
                                     <p>2. Профессиональный вычет (<a target="_blank" class="inline text-indigo-500 hover:text-indigo-600 underline"
@@ -610,12 +603,11 @@
                                     </div>
                                 </div>
                             </div>
-                        </div>
+                        </x-block.card>
 
-                        <div
-                            class="bg-white/40 dark:bg-slate-900/40 border border-slate-300 dark:border-slate-700 rounded-xl p-2 sm:p-4 shadow-md shadow-logo-color">
+                        <x-block.card>
                             <div class="sm:flex items-center gap-3 mb-2 sm:mb-3">
-                                <span class="px-2 py-1 rounded-lg bg-blue-500/10 text-blue-600 dark:text-blue-400 font-bold text-xs whitespace-nowrap">Кейс
+                                <span class="px-2 py-1 rounded-2xl bg-blue-500/10 text-blue-600 dark:text-blue-400 font-bold text-xs whitespace-nowrap">Кейс
                                     Б</span>
                                 <h3 class="scroll-mt-135 xl:scroll-mt-36 inline text-base font-bold text-slate-800 dark:text-slate-200">
                                     Расходы на электроэнергию перекрывают доход (Убыточный майнинг)
@@ -632,7 +624,7 @@
                                 </p>
 
                                 <div
-                                    class="bg-white dark:bg-slate-950 p-2 sm:p-4 rounded-xl border border-slate-300 dark:border-slate-700 text-xs md:text-sm font-mono space-y-2">
+                                    class="bg-white dark:bg-slate-950 p-2 sm:p-4 rounded-2xl border border-slate-300 dark:border-slate-700 text-xs md:text-sm font-mono space-y-2">
                                     <p class="text-slate-500 font-sans font-bold">Расчет налоговой базы:</p>
                                     <p>1. Общий доход = 150 000 ₽</p>
                                     <p>2. Документированные расходы = 180 000 ₽</p>
@@ -651,12 +643,11 @@
                                     000 ₽) на будущие года для уменьшения налогов следующих периодов. Налог просто обнуляется за текущий год.
                                 </p>
                             </div>
-                        </div>
+                        </x-block.card>
 
-                        <div
-                            class="bg-white/40 dark:bg-slate-900/40 border border-slate-300 dark:border-slate-700 rounded-xl p-2 sm:p-4 shadow-md shadow-logo-color">
+                        <x-block.card>
                             <div class="sm:flex items-center gap-3 mb-2 sm:mb-3">
-                                <span class="px-2 py-1 rounded-lg bg-blue-500/10 text-blue-600 dark:text-blue-400 font-bold text-xs whitespace-nowrap">Кейс
+                                <span class="px-2 py-1 rounded-2xl bg-blue-500/10 text-blue-600 dark:text-blue-400 font-bold text-xs whitespace-nowrap">Кейс
                                     В</span>
                                 <h3 class="scroll-mt-135 xl:scroll-mt-36 inline text-base font-bold text-slate-800 dark:text-slate-200">
                                     Продажа намайненной монеты (Работа Этапа №2)
@@ -671,22 +662,22 @@
                                 </p>
 
                                 <div class="grid grid-cols-1 lg:grid-cols-2 gap-2 sm:gap-4">
-                                    <div class="p-2 sm:p-4 bg-emerald-500/10 border border-emerald-500/30 rounded-xl text-xs md:text-sm">
+                                    <div class="p-2 sm:p-4 bg-emerald-500/10 border border-emerald-500/30 rounded-2xl text-xs md:text-sm">
                                         <span class="font-bold text-emerald-600 dark:text-emerald-400 block mb-1">Сценарий 1: Курс монеты вырос</span>
                                         <p class="mb-2">Майнер продал свой 0.1 BTC позже на бирже за <strong class="text-slate-800 dark:text-slate-200">700
                                                 000 ₽</strong>.</p>
-                                        <div class="font-mono bg-white dark:bg-slate-950 p-2 rounded-lg border border-emerald-500/30 space-y-1">
+                                        <div class="font-mono bg-white dark:bg-slate-950 p-2 rounded-2xl border border-emerald-500/30 space-y-1">
                                             <p>Доход Этапа 2 = 700 000 ₽ − 500 000 ₽</p>
                                             <p>База налога = 200 000 ₽ (Прибыль)</p>
                                             <p>НДФЛ (13%) = 200 000 ₽ × 13% = <strong class="text-emerald-600">26 000 ₽</strong></p>
                                         </div>
                                     </div>
 
-                                    <div class="p-2 sm:p-4 border border-rose-500/30 bg-rose-500/10 rounded-xl text-xs md:text-sm">
+                                    <div class="p-2 sm:p-4 border border-rose-500/30 bg-rose-500/10 rounded-2xl text-xs md:text-sm">
                                         <span class="font-bold text-rose-600 dark:text-rose-400 block mb-1">Сценарий 2: Курс монеты упал</span>
                                         <p class="mb-2">Майнер продал свой 0.1 BTC позже на бирже за <strong class="text-slate-800 dark:text-slate-200">400
                                                 000 ₽</strong>.</p>
-                                        <div class="font-mono bg-white dark:bg-slate-950 p-2 rounded-lg border border-rose-500/30 space-y-1">
+                                        <div class="font-mono bg-white dark:bg-slate-950 p-2 rounded-2xl border border-rose-500/30 space-y-1">
                                             <p>Доход Этапа 2 = 400 000 ₽ − 500 000 ₽</p>
                                             <p>База налога = −100 000 ₽ (Убыток)</p>
                                             <p>НДФЛ к уплате на Этапе 2 = <strong class="text-blue-600 dark:text-blue-400">0 ₽</strong></p>
@@ -694,7 +685,7 @@
                                     </div>
                                 </div>
 
-                                <div class="p-2 sm:p-4 bg-amber-500/10 border border-amber-500/30 rounded-xl text-xs">
+                                <div class="p-2 sm:p-4 bg-amber-500/10 border border-amber-500/30 rounded-2xl text-xs">
                                     <strong class="text-amber-800 dark:text-amber-400">🚨 Важное ограничение <a target="_blank"
                                             href="https://www.consultant.ru/document/cons_doc_LAW_28165/9b06776ae7a39546ad4e3ba04bebef14baabf8d2/"
                                             class="inline text-indigo-500 hover:text-indigo-600 underline">пункта 2.3 статьи 210 НК РФ</a>:</strong> Налоговый
@@ -707,8 +698,7 @@
                                     операций с цифровыми активами.
                                 </div>
                             </div>
-                        </div>
-
+                        </x-block.card>
                     </div>
                 </section>
 
@@ -717,7 +707,7 @@
                         <h2
                             class="scroll-mt-135 xl:scroll-mt-36 text-xl sm:text-2xl lg:text-3xl font-bold text-slate-800 dark:text-slate-200 sm:flex items-center gap-3">
                             <span
-                                class="inline-flex mr-1 xs:mr-2 sm:mr-0 items-center justify-center min-w-8 h-8 rounded-xl bg-white/40 dark:bg-slate-900/40 text-slate-600 dark:text-slate-400 font-mono text-base border border-slate-300 dark:border-slate-700">05</span>
+                                class="inline-flex mr-1 xs:mr-2 sm:mr-0 items-center justify-center min-w-8 h-8 rounded-2xl bg-white/40 dark:bg-slate-900/40 text-slate-600 dark:text-slate-400 font-mono text-base border border-slate-300 dark:border-slate-700">05</span>
                             Индивидуальные предприниматели (ИП) на ОСНО
                         </h2>
                     </div>
@@ -741,7 +731,7 @@
                                 сельхозналог (ЕСХН), патентную систему (ПСН) и налог на профессиональный доход (НПД / самозанятость).
                             </p>
 
-                            <div class="p-2 sm:p-4 border-l-4 border-rose-500/30 bg-rose-500/10 rounded-r-lg">
+                            <div class="p-2 sm:p-4 border-l-4 border-rose-500/30 bg-rose-500/10 rounded-r-2xl">
                                 <h4 class="font-bold text-rose-600 dark:text-rose-400 text-sm sm:text-base lg:text-lg block mb-1">
                                     ⚠️ Последствия нарушения запрета
                                 </h4>
@@ -791,8 +781,7 @@
                             </p>
 
                             <div class="space-y-2 sm:space-y-4">
-                                <div
-                                    class="bg-white/40 dark:bg-slate-900/40 border border-slate-300 dark:border-slate-700 rounded-xl p-2 sm:p-4 shadow-md shadow-logo-color flex">
+                                <x-block.card class="flex">
                                     <div class="shrink-0 text-xl mr-2 sm:mr-3">🔌</div>
                                     <div>
                                         <h4 class="font-bold text-sm sm:text-base lg:text-lg text-slate-800 dark:text-slate-200 mb-1">Затраты на электроэнергию
@@ -803,10 +792,9 @@
                                             для уменьшения базы ИП использовать нельзя.
                                         </p>
                                     </div>
-                                </div>
+                                </x-block.card>
 
-                                <div
-                                    class="bg-white/40 dark:bg-slate-900/40 border border-slate-300 dark:border-slate-700 rounded-xl p-2 sm:p-4 shadow-md shadow-logo-color flex">
+                                <x-block.card class="flex">
                                     <div class="shrink-0 text-xl mr-2 sm:mr-3">🏢</div>
                                     <div>
                                         <h4 class="font-bold text-sm sm:text-base lg:text-lg text-slate-800 dark:text-slate-200 mb-1">Аренда площадки и услуги
@@ -819,10 +807,9 @@
                                                 важно:</strong> сам дата-центр должен состоять в официальном реестре операторов ФНС, иначе расходы снимут.
                                         </p>
                                     </div>
-                                </div>
+                                </x-block.card>
 
-                                <div
-                                    class="bg-white/40 dark:bg-slate-900/40 border border-slate-300 dark:border-slate-700 rounded-xl p-2 sm:p-4 shadow-md shadow-logo-color flex">
+                                <x-block.card class="flex">
                                     <div class="shrink-0 text-xl mr-2 sm:mr-3">🤝</div>
                                     <div>
                                         <h4 class="font-bold text-sm sm:text-base lg:text-lg text-slate-800 dark:text-slate-200 mb-1">Комиссии майнинг-пулов
@@ -833,11 +820,11 @@
                                             устройств на балансе.
                                         </p>
                                     </div>
-                                </div>
+                                </x-block.card>
                             </div>
                         </div>
 
-                        <div class="bg-blue-500/10 border border-blue-500/30 p-2 sm:p-4 rounded-xl">
+                        <div class="bg-blue-500/10 border border-blue-500/30 p-2 sm:p-4 rounded-2xl">
                             <h4 class="font-bold text-blue-600 dark:text-blue-400 text-base mb-2">
                                 <span class="inline mr-1 sm:mr-2">📊</span> Практический пример расчета для ИП на ОСНО:
                             </h4>
@@ -846,20 +833,21 @@
                                 операционные расходы (электроэнергия по договору + хостинг ЦОД) составили <strong class="underline">2 000 000 ₽</strong>.
                                 Входящий НДС от энергетиков составил 400 000 ₽ (включен в общую стоимость затрат, так как вычет по НДС для майнеров запрещен).
                             </p>
-                            <div
-                                class="text-xs space-y-1 bg-white/40 dark:bg-slate-900/40 p-2 sm:p-4 rounded-xl border border-blue-500/30 font-mono text-slate-800 dark:text-slate-200">
-                                <p>1. Общий доход (Этап 1) = 5 000 000 ₽</p>
-                                <p>2. Профессиональный вычет (Затраты операционные с учетом НДС) = 2 000 000 ₽</p>
-                                <p>3. Налоговая база = 5 000 000 ₽ − 2 000 000 ₽ = 3 000 000 ₽</p>
-                                <p class="text-slate-500 font-sans mt-2">Расчет НДФЛ по прогрессивной шкале:</p>
-                                <p>• С базы 2 400 000 ₽ платится 13%: 2 400 000 × 13% = 312 000 ₽</p>
-                                <p>• С остатка (3 000 000 − 2 400 000 = 600 000 ₽) платится 15%: 600 000 × 15% = 90 000 ₽</p>
-                                <div
-                                    class="pt-2 border-t border-slate-300 dark:border-slate-700 font-sans text-sm font-bold flex justify-between text-slate-800 dark:text-slate-200">
-                                    <span>Итоговый налог к уплате:</span>
-                                    <span class="text-green-500">312 000 + 90 000 = 402 000 ₽</span>
+                            <x-block.card>
+                                <div class="text-xs space-y-1 font-mono text-slate-800 dark:text-slate-200">
+                                    <p>1. Общий доход (Этап 1) = 5 000 000 ₽</p>
+                                    <p>2. Профессиональный вычет (Затраты операционные с учетом НДС) = 2 000 000 ₽</p>
+                                    <p>3. Налоговая база = 5 000 000 ₽ − 2 000 000 ₽ = 3 000 000 ₽</p>
+                                    <p class="text-slate-500 font-sans mt-2">Расчет НДФЛ по прогрессивной шкале:</p>
+                                    <p>• С базы 2 400 000 ₽ платится 13%: 2 400 000 × 13% = 312 000 ₽</p>
+                                    <p>• С остатка (3 000 000 − 2 400 000 = 600 000 ₽) платится 15%: 600 000 × 15% = 90 000 ₽</p>
+                                    <div
+                                        class="pt-2 border-t border-slate-300 dark:border-slate-700 font-sans text-sm font-bold flex justify-between text-slate-800 dark:text-slate-200">
+                                        <span>Итоговый налог к уплате:</span>
+                                        <span class="text-green-500">312 000 + 90 000 = 402 000 ₽</span>
+                                    </div>
                                 </div>
-                            </div>
+                            </x-block.card>
                         </div>
                     </div>
                 </section>
@@ -869,7 +857,7 @@
                         <h2
                             class="scroll-mt-135 xl:scroll-mt-36 text-xl sm:text-2xl lg:text-3xl font-bold text-slate-800 dark:text-slate-200 sm:flex items-center gap-3">
                             <span
-                                class="inline-flex mr-1 xs:mr-2 sm:mr-0 items-center justify-center min-w-8 h-8 rounded-xl bg-white/40 dark:bg-slate-900/40 text-slate-600 dark:text-slate-400 font-mono text-base border border-slate-300 dark:border-slate-700">06</span>
+                                class="inline-flex mr-1 xs:mr-2 sm:mr-0 items-center justify-center min-w-8 h-8 rounded-2xl bg-white/40 dark:bg-slate-900/40 text-slate-600 dark:text-slate-400 font-mono text-base border border-slate-300 dark:border-slate-700">06</span>
                             Юридические лица (ОСНО) - Налог на прибыль и НДС
                         </h2>
                     </div>
@@ -893,22 +881,20 @@
                             </p>
 
                             <div class="grid grid-cols-1 md:grid-cols-2 gap-2 sm:gap-4">
-                                <div
-                                    class="bg-white/40 dark:bg-slate-900/40 border border-slate-300 dark:border-slate-700 rounded-xl p-2 sm:p-4 shadow-md shadow-logo-color">
+                                <x-block.card>
                                     <span class="font-bold text-slate-800 dark:text-slate-200 block mb-1 text-sm">🇷🇺 Федеральный бюджет РФ</span>
                                     <p class="text-xs md:text-sm text-slate-600 dark:text-slate-400">
                                         В федеральный бюджет зачисляется сумма налога, исчисленная по налоговой ставке в размере <strong
                                             class="text-slate-800 dark:text-slate-200 font-extrabold">8%</strong>.
                                     </p>
-                                </div>
-                                <div
-                                    class="bg-white/40 dark:bg-slate-900/40 border border-slate-300 dark:border-slate-700 rounded-xl p-2 sm:p-4 shadow-md shadow-logo-color">
+                                </x-block.card>
+                                <x-block.card>
                                     <span class="font-bold text-slate-800 dark:text-slate-200 block mb-1 text-sm">🏙️ Региональный бюджет субъекта РФ</span>
                                     <p class="text-xs md:text-sm text-slate-600 dark:text-slate-400">
                                         В бюджет субъекта РФ (по месту нахождения организации или её обособленных подразделений/ЦОД) зачисляется сумма налога по
                                         ставке в размере <strong class="text-slate-800 dark:text-slate-200 font-extrabold">17%</strong>.
                                     </p>
-                                </div>
+                                </x-block.card>
                             </div>
                             <p class="mt-4 text-xs text-slate-500">
                                 *Примечание: Законодательные органы субъектов РФ имеют право снижать налоговую ставку в своей части (17%) для отдельных
@@ -930,7 +916,7 @@
                                 Организация-майнер не начисляет НДС "сверху" при продаже крипты и не выставляет счета-фактуры покупателям.
                             </p>
 
-                            <div class="p-2 sm:p-4 border border-rose-500/30 bg-rose-500/10 rounded-xl mb-2 sm:mb-4">
+                            <div class="p-2 sm:p-4 border border-rose-500/30 bg-rose-500/10 rounded-2xl mb-2 sm:mb-4">
                                 <span class="font-bold text-rose-600 dark:text-rose-400 text-sm block mb-1">⚠️ Финансовое последствие: Запрет вычетов</span>
                                 <p class="text-xs md:text-sm text-slate-600 dark:text-slate-400">
                                     Поскольку конечная операция освобождена от НДС, организация <strong
@@ -945,8 +931,7 @@
                                 </p>
                             </div>
 
-                            <div
-                                class="bg-white/40 dark:bg-slate-900/40 border border-slate-300 dark:border-slate-700 rounded-xl p-2 sm:p-4 shadow-md shadow-logo-color">
+                            <x-block.card>
                                 <span class="font-bold text-slate-800 dark:text-slate-200 text-sm sm:text-base lg:text-lg block mb-1">📊 Обязанность ведения
                                     раздельного учета (<a class="inline text-indigo-500 hover:text-indigo-600 underline"
                                         href="https://www.consultant.ru/document/cons_doc_LAW_28165/c8ebcedc9ddce9d959d6c520c3b0d602f71e8e12/"
@@ -959,7 +944,7 @@
                                     затрат и сумм входящего НДС. При отсутствии раздельного учета компания лишается права включать входящий НДС в расходы по
                                     налогу на прибыль.
                                 </p>
-                            </div>
+                            </x-block.card>
                         </div>
 
                         <div>
@@ -1000,7 +985,7 @@
                                         рассчитывается отдельно по каждому объекту. Начисление производится ежемесячно равными долями, начиная с 1-го числа
                                         месяца, следующего за месяцем ввода устройства в эксплуатацию (приказ по форме ОС-1). Ежемесячная норма амортизации
                                         вычисляется по формуле: <code
-                                            class="bg-slate-100 dark:bg-slate-950 px-1.5 py-0.5 rounded-lg font-mono font-bold text-slate-800 dark:text-slate-200">K
+                                            class="bg-slate-100 dark:bg-slate-950 px-1.5 py-0.5 rounded-2xl font-mono font-bold text-slate-800 dark:text-slate-200">K
                                             = (1 / СПИ в месяцах) × 100%</code>.
                                     </div>
                                 </li>
@@ -1024,20 +1009,18 @@
                             </p>
 
                             <div class="grid grid-cols-1 md:grid-cols-2 gap-2 sm:gap-4 text-slate-600 dark:text-slate-400">
-                                <div
-                                    class="bg-white/40 dark:bg-slate-900/40 border border-slate-300 dark:border-slate-700 rounded-xl p-2 sm:p-4 shadow-md shadow-logo-color">
+                                <x-block.card>
                                     <strong class="text-slate-800 dark:text-slate-200 block mb-2">🕒 Бессрочный перенос</strong>
                                     <span>Законодательное ограничение по сроку переноса убытков (ранее составлявшее 10 лет) полностью исключено. Компания имеет
                                         право переносить полученный убыток на любые последующие налоговые периоды до полного его погашения.</span>
-                                </div>
-                                <div
-                                    class="bg-white/40 dark:bg-slate-900/40 border border-slate-300 dark:border-slate-700 rounded-xl p-2 sm:p-4 shadow-md shadow-logo-color">
+                                </x-block.card>
+                                <x-block.card>
                                     <strong class="text-slate-800 dark:text-slate-200 block mb-2">🛑 Ограничение базы в 50%</strong>
                                     <span>Налоговая база за текущий отчетный (налоговый) период <strong
                                             class="underline font-semibold text-slate-800 dark:text-slate-200">не может быть уменьшена более чем на
                                             50%</strong> за счет накопленных убытков прошлых лет. Организация в любом случае обязана рассчитать и уплатить налог
                                         на прибыль минимум с половины фактически заработанного дохода за текущий год.</span>
-                                </div>
+                                </x-block.card>
                             </div>
                         </div>
 
@@ -1047,7 +1030,7 @@
                             </h3>
 
                             <div class="space-y-2 sm:space-y-4 text-xs md:text-sm text-slate-600 dark:text-slate-400">
-                                <div class="p-2 sm:p-4 bg-white/40 dark:bg-slate-900/40 border border-blue-500/30 rounded-xl shadow-md">
+                                <x-block.card>
                                     <strong class="text-slate-800 dark:text-slate-200 block mb-2">📅 Год №1 (Капитальные затраты и фиксация убытка):</strong>
                                     Компанией приобретено и введено в эксплуатацию оборудование на сумму <strong class="text-slate-800 dark:text-slate-200">1
                                         000 000 ₽</strong>. Выбран минимальный срок полезного использования - 36 месяцев.
@@ -1062,9 +1045,9 @@
                                         РЕЗУЛЬТАТ ГОДА №1: Налоговая база = 400 000 ₽ − 533 333.36 ₽ = −133 333.36 ₽ (Убыток). Налог на прибыль к уплате = 0 ₽.
                                         Убыток фиксируется в налоговом регистре.
                                     </span>
-                                </div>
+                                </x-block.card>
 
-                                <div class="p-2 sm:p-4 bg-white/40 dark:bg-slate-900/40 border border-blue-500/30 rounded-xl shadow-md">
+                                <x-block.card>
                                     <strong class="text-slate-800 dark:text-slate-200 block mb-2">📅 Год №2 (Рост рынка и выход на чистую прибыль):</strong>
                                     Оборудование продолжает работать. Амортизация за полный второй год составила 333 333.36 ₽. Затраты на электроэнергию
                                     составили 200 000 ₽. Итого совокупные расходы за второй год = 533 333.36 ₽. На фоне роста курса стоимость добытой на кошелек
@@ -1072,22 +1055,24 @@
                                     <p class="font-mono text-xs mt-4 font-bold text-rose-600 dark:text-rose-400">
                                         -> Промежуточная прибыль до вычета убытков: 1 000 000 ₽ − 533 333.36 ₽ = 466 666.64 ₽.
                                     </p>
-                                </div>
+                                </x-block.card>
 
-                                <div
-                                    class="p-2 sm:p-4 bg-white dark:bg-slate-950 border border-blue-500/30 rounded-xl font-mono text-xs space-y-1 text-slate-800 dark:text-slate-200">
-                                    <p class="font-sans font-bold text-slate-500">Алгоритм применения ст. 283 НК РФ (Перенос убытка прошлого периода):</p>
-                                    <p>1. Расчет лимита уменьшения налоговой базы текущего года (максимум 50%):</p>
-                                    <p class="pl-4">Лимит списания = 466 666.64 ₽ × 50% = 233 333.32 ₽.</p>
-                                    <p>2. Сравнение накопленного убытка Года №1 с установленным лимитом ФНС:</p>
-                                    <p class="pl-4">Наш реальный убыток (133 333.36 ₽) меньше лимита (233 333.32 ₽). Мы имеем полное законное право погасить
-                                        его за счет прибыли Года №2 в полном объеме.</p>
-                                    <p>3. Корректировка чистой налоговой базы Года №2:</p>
-                                    <p class="pl-4">Окончательная база = 466 666.64 ₽ − 133 333.36 ₽ = 333 333.28 ₽.</p>
-                                    <p>4. Итоговый расчет налога на прибыль по ставке 25%:</p>
-                                    <p class="pl-4">Налог к уплате = 333 333.28 ₽ × 25% = <span class="text-sm font-bold text-green-500">83
-                                            333.32 ₽</span>.</p>
-                                </div>
+                                <x-block.card>
+                                    <div class="font-mono text-xs space-y-1 text-slate-800 dark:text-slate-200">
+                                        <p class="font-sans font-bold text-slate-500">Алгоритм применения ст. 283 НК РФ (Перенос убытка прошлого периода):</p>
+                                        <p>1. Расчет лимита уменьшения налоговой базы текущего года (максимум 50%):</p>
+                                        <p class="pl-4">Лимит списания = 466 666.64 ₽ × 50% = 233 333.32 ₽.</p>
+                                        <p>2. Сравнение накопленного убытка Года №1 с установленным лимитом ФНС:</p>
+                                        <p class="pl-4">Наш реальный убыток (133 333.36 ₽) меньше лимита (233 333.32 ₽). Мы имеем полное законное право
+                                            погасить
+                                            его за счет прибыли Года №2 в полном объеме.</p>
+                                        <p>3. Корректировка чистой налоговой базы Года №2:</p>
+                                        <p class="pl-4">Окончательная база = 466 666.64 ₽ − 133 333.36 ₽ = 333 333.28 ₽.</p>
+                                        <p>4. Итоговый расчет налога на прибыль по ставке 25%:</p>
+                                        <p class="pl-4">Налог к уплате = 333 333.28 ₽ × 25% = <span class="text-sm font-bold text-green-500">83
+                                                333.32 ₽</span>.</p>
+                                    </div>
+                                </x-block.card>
                             </div>
                         </div>
                     </div>
@@ -1098,7 +1083,7 @@
                         <h2
                             class="scroll-mt-135 xl:scroll-mt-36 text-xl sm:text-2xl lg:text-3xl font-bold text-slate-800 dark:text-slate-200 sm:flex items-center gap-3">
                             <span
-                                class="inline-flex mr-1 xs:mr-2 sm:mr-0 items-center justify-center min-w-8 h-8 rounded-xl bg-white/40 dark:bg-slate-900/40 text-slate-600 dark:text-slate-400 font-mono text-base border border-slate-300 dark:border-slate-700">07</span>
+                                class="inline-flex mr-1 xs:mr-2 sm:mr-0 items-center justify-center min-w-8 h-8 rounded-2xl bg-white/40 dark:bg-slate-900/40 text-slate-600 dark:text-slate-400 font-mono text-base border border-slate-300 dark:border-slate-700">07</span>
                             Продажа и списание оборудования
                         </h2>
                     </div>
@@ -1118,11 +1103,10 @@
                                 Ключевым экономическим показателем при расчете налога является <strong class="text-slate-800 dark:text-slate-200">остаточная
                                     стоимость</strong> амортизируемого имущества. Она рассчитывается по следующей строгой формуле:
                             </p>
-                            <div
-                                class="bg-white/40 dark:bg-slate-900/40 border border-slate-300 dark:border-slate-700 rounded-xl p-2 sm:p-4 shadow-md shadow-logo-color mb-4">
+                            <x-block.card class="mb-4">
                                 <p class="font-mono text-xs md:text-sm text-center text-slate-800 dark:text-slate-200 font-bold">Остаточная Стоимость =
                                     Первоначальная Цена (Покупка) − Сумма Всей Начисленной Амортизации</p>
-                            </div>
+                            </x-block.card>
                             <p class="text-slate-600 dark:text-slate-400">
                                 Согласно подпункту 1 пункта 1 статьи 268 НК РФ, при продаже оборудования организация (или ИП на ОСНО) имеет полное законное
                                 право уменьшить полученный доход от реализации на величину этой остаточной стоимости.
@@ -1138,7 +1122,7 @@
                                 цене, которая превышает его текущую остаточную стоимость на балансе, у вас возникает прибыль от реализации.
                             </p>
 
-                            <div class="bg-blue-500/10 border border-blue-500/30 p-2 sm:p-4 rounded-xl mb-4">
+                            <div class="bg-blue-500/10 border border-blue-500/30 p-2 sm:p-4 rounded-2xl mb-4">
                                 <h4 class="font-bold text-blue-600 dark:text-blue-400 text-sm sm:text-base lg:text-lg mb-2">
                                     <span class="inline mr-1 sm:mr-2">📋</span> Пример продажи оборудования с прибылью:
                                 </h4>
@@ -1147,14 +1131,15 @@
                                     начислена амортизация в размере <strong class="underline">40 000 ₽</strong>. Оборудование продано стороннему лицу за
                                     <strong class="underline">80 000 ₽</strong>.
                                 </p>
-                                <div
-                                    class="text-xs space-y-1 bg-white/40 dark:bg-slate-900/40 p-2 sm:p-4 rounded-xl border border-blue-500/30 font-mono text-slate-800 dark:text-slate-200">
-                                    <p>1. Расчет остаточной стоимости устройства: 100 000 ₽ − 40 000 ₽ = 60 000 ₽</p>
-                                    <p>2. Определение налоговой базы при реализации: 80 000 ₽ (Цена продажи) − 60 000 ₽ (Остаточная цена) = 20 000 ₽</p>
-                                    <p>3. Налог на прибыль к уплате (ставка 25%): 20 000 ₽ × 25% = <span class="text-sm font-bold text-green-500">5 000
-                                            ₽</span>
-                                    </p>
-                                </div>
+                                <x-block.card>
+                                    <div class="text-xs space-y-1 font-mono text-slate-800 dark:text-slate-200">
+                                        <p>1. Расчет остаточной стоимости устройства: 100 000 ₽ − 40 000 ₽ = 60 000 ₽</p>
+                                        <p>2. Определение налоговой базы при реализации: 80 000 ₽ (Цена продажи) − 60 000 ₽ (Остаточная цена) = 20 000 ₽</p>
+                                        <p>3. Налог на прибыль к уплате (ставка 25%): 20 000 ₽ × 25% = <span class="text-sm font-bold text-green-500">5 000
+                                                ₽</span>
+                                        </p>
+                                    </div>
+                                </x-block.card>
                             </div>
                             <p class="text-xs text-rose-600 dark:text-rose-400">
                                 *Внимание: Если оборудование продается после полного нормативного списания (через 3–5 лет), его остаточная стоимость равна 0 ₽.
@@ -1177,8 +1162,7 @@
                                 запрещает списывать весь полученный убыток в расходы единовременно в месяце совершения сделки.
                             </p>
 
-                            <div
-                                class="bg-white/40 dark:bg-slate-900/40 border border-slate-300 dark:border-slate-700 rounded-xl p-2 sm:p-4 shadow-md shadow-logo-color mb-2 sm:mb-4">
+                            <x-block.card class="mb-2 sm:mb-4">
                                 <span class="font-bold text-slate-800 dark:text-slate-200 block mb-1">⚖️ Порядок признания убытка по правилам ФНС:</span>
                                 <p class="text-slate-600 dark:text-slate-400">
                                     Полученный убыток включается в состав прочих расходов налогоплательщика <strong
@@ -1186,9 +1170,9 @@
                                     определяемого как разница между установленным сроком полезного использования (СПИ) этого имущества и фактическим сроком его
                                     эксплуатации до момента продажи.
                                 </p>
-                            </div>
+                            </x-block.card>
 
-                            <div class="bg-blue-500/10 border border-blue-500/30 p-2 sm:p-4 rounded-xl">
+                            <div class="bg-blue-500/10 border border-blue-500/30 p-2 sm:p-4 rounded-2xl">
                                 <h4 class="font-bold text-blue-600 dark:text-blue-400 text-sm sm:text-base lg:text-lg mb-2">
                                     <span class="inline mr-1 sm:mr-2">📋</span> Пример продажи оборудования с убытком:
                                 </h4>
@@ -1197,16 +1181,19 @@
                                     стоимость составляла <strong class="underline">60 000 ₽</strong>. Из-за падения энергоэффективности устройство было продано
                                     за <strong class="underline">36 000 ₽</strong>.
                                 </p>
-                                <div
-                                    class="text-xs space-y-1 bg-white/40 dark:bg-slate-900/40 p-2 sm:p-4 rounded-xl border border-blue-500/30 font-mono text-slate-800 dark:text-slate-200">
-                                    <p>1. Расчет общего убытка от сделки: 36 000 ₽ − 60 000 ₽ = −24 000 ₽ (Чистый убыток)</p>
-                                    <p>2. Определение оставшегося срока амортизации: 36 мес. − 24 мес. = 12 месяцев</p>
-                                    <p>3. Порядок списания убытка в КУДиР / Налоговый регистр:</p>
-                                    <p class="my-2 sm:my-4 font-sans text-slate-600 dark:text-slate-400">Компания не может уменьшить базу текущего месяца на 24
-                                        000 ₽. Вместо этого она обязана списывать данный убыток равными долями в течение следующих 12 месяцев.</p>
-                                    <p>4. Сумма ежемесячного списания убытка: 24 000 ₽ ÷ 12 месяцев = <span class="text-sm font-bold text-green-500">2 000 ₽ в
-                                            месяц</span></p>
-                                </div>
+                                <x-block.card>
+                                    <div class="text-xs space-y-1 font-mono text-slate-800 dark:text-slate-200">
+                                        <p>1. Расчет общего убытка от сделки: 36 000 ₽ − 60 000 ₽ = −24 000 ₽ (Чистый убыток)</p>
+                                        <p>2. Определение оставшегося срока амортизации: 36 мес. − 24 мес. = 12 месяцев</p>
+                                        <p>3. Порядок списания убытка в КУДиР / Налоговый регистр:</p>
+                                        <p class="my-2 sm:my-4 font-sans text-slate-600 dark:text-slate-400">Компания не может уменьшить базу текущего месяца
+                                            на 24
+                                            000 ₽. Вместо этого она обязана списывать данный убыток равными долями в течение следующих 12 месяцев.</p>
+                                        <p>4. Сумма ежемесячного списания убытка: 24 000 ₽ ÷ 12 месяцев = <span class="text-sm font-bold text-green-500">2 000
+                                                ₽ в
+                                                месяц</span></p>
+                                    </div>
+                                </x-block.card>
                             </div>
                         </div>
                     </div>
@@ -1217,7 +1204,7 @@
                         <h2
                             class="scroll-mt-135 xl:scroll-mt-36 text-xl sm:text-2xl lg:text-3xl font-bold text-slate-800 dark:text-slate-200 sm:flex items-center gap-3">
                             <span
-                                class="inline-flex mr-1 xs:mr-2 sm:mr-0 items-center justify-center w-8 h-8 rounded-xl bg-white/40 dark:bg-slate-900/40 text-slate-600 dark:text-slate-400 font-mono text-base border border-slate-300 dark:border-slate-700">08</span>
+                                class="inline-flex mr-1 xs:mr-2 sm:mr-0 items-center justify-center w-8 h-8 rounded-2xl bg-white/40 dark:bg-slate-900/40 text-slate-600 dark:text-slate-400 font-mono text-base border border-slate-300 dark:border-slate-700">08</span>
                             Первичные документы и чек-лист проверки ФНС
                         </h2>
                     </div>
@@ -1238,7 +1225,7 @@
                                     лет</strong>.
                             </p>
 
-                            <div class="p-2 sm:p-4 border-l-4 border-amber-500/50 bg-amber-500/10 rounded-r-lg mb-4">
+                            <div class="p-2 sm:p-4 border-l-4 border-amber-500/50 bg-amber-500/10 rounded-r-2xl mb-4">
                                 <span class="font-bold text-amber-800 dark:text-amber-200 text-xs md:text-sm block mb-1">
                                     ⚠️ Особое юридическое исключение при переносе убытков (п. 4 ст. 283 НК РФ):
                                 </span>
@@ -1266,8 +1253,7 @@
                             </p>
 
                             <div class="grid grid-cols-1 lg:grid-cols-2 gap-2 sm:gap-4">
-                                <div
-                                    class="bg-white/40 dark:bg-slate-900/40 border border-slate-300 dark:border-slate-700 rounded-xl p-2 sm:p-4 shadow-md shadow-logo-color">
+                                <x-block.card>
                                     <div>
                                         <h4 class="font-bold text-sm sm:text-base lg:text-lg text-slate-800 dark:text-slate-200 mb-3">
                                             <span class="inline mr-1 sm:mr-2">📦</span> Правовой статус техники и бухучет основных средств
@@ -1307,10 +1293,9 @@
                                             </li>
                                         </ul>
                                     </div>
-                                </div>
+                                </x-block.card>
 
-                                <div
-                                    class="bg-white/40 dark:bg-slate-900/40 border border-slate-300 dark:border-slate-700 rounded-xl p-2 sm:p-4 shadow-md shadow-logo-color">
+                                <x-block.card>
                                     <div>
                                         <h4 class="font-bold text-sm sm:text-base lg:text-lg text-slate-800 dark:text-slate-200 mb-3">
                                             <span class="inline mr-1 sm:mr-2">⛓️</span> Инфраструктура, розетка и блокчейн-учет доходов
@@ -1344,7 +1329,7 @@
                                             </li>
                                         </ul>
                                     </div>
-                                </div>
+                                </x-block.card>
                             </div>
                         </div>
 
@@ -1365,8 +1350,7 @@
                                     class="inline text-indigo-500 hover:text-indigo-600 underline">статьи 76 НК РФ</a>.
                             </p>
 
-                            <div
-                                class="bg-white/40 dark:bg-slate-900/40 border border-slate-300 dark:border-slate-700 rounded-xl shadow-md shadow-logo-color overflow-x-auto">
+                            <x-block.card class="p-0! overflow-x-auto">
                                 <table class="w-full text-left text-sm border-collapse text-slate-600 dark:text-slate-400">
                                     <thead>
                                         <tr class="text-slate-600 dark:text-slate-400 font-semibold">
@@ -1401,7 +1385,7 @@
                                         </tr>
                                     </tbody>
                                 </table>
-                            </div>
+                            </x-block.card>
                         </div>
 
                         <div>
@@ -1418,7 +1402,7 @@
                             </p>
 
                             <div
-                                class="bg-white dark:bg-slate-950 p-2 sm:p-4 rounded-xl border border-blue-500/30 space-y-2 text-xs md:text-sm text-slate-600 dark:text-slate-400">
+                                class="bg-white dark:bg-slate-950 p-2 sm:p-4 rounded-2xl border border-blue-500/30 space-y-2 text-xs md:text-sm text-slate-600 dark:text-slate-400">
                                 <p><strong class="text-slate-800 dark:text-slate-200">• Предельный срок:</strong> Строго <strong
                                         class="text-rose-600 dark:text-rose-400 font-bold">до 20-го числа месяца</strong>, следующего за месяцем добычи
                                     (например, подробный отчет за май обязаны отправить до 20 июня).</p>
@@ -1440,7 +1424,7 @@
                         </div>
                     </div>
                 </section>
-            </div>
+            </x-block.big-card>
 
             <div class="hidden xl:block xl:col-span-2">
                 <div class="max-h-[80vh] overflow-y-auto" id="toc-lg-container"></div>

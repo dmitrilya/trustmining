@@ -1,5 +1,4 @@
-<div
-    class="bg-white/40 dark:bg-slate-900/40 border border-slate-300 dark:border-slate-700 overflow-hidden shadow shadow-logo-color rounded-xl p-2 sm:p-4 md:p-6">
+<x-block.big-card>
     <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-7 gap-3 sm:gap-6">
         <div class="lg:col-span-4 sm:border-r border-slate-300 dark:border-slate-700 sm:pr-6">
             <div class="{{ $images['changed'] ? 'border border-indigo-500' : '' }}">
@@ -29,7 +28,7 @@
 
             <div class="grid grid-cols-3 lg:grid-cols-2 xl:grid-cols-3 gap-2{{ $tariffs['changed'] ? ' border border-indigo-500' : '' }}">
                 @foreach ($tariffs['data'] as $tariff)
-                    <div class="rounded-xl py-2 sm:py-3 bg-indigo-500/10 border border-indigo-600 flex flex-col items-center">
+                    <div class="rounded-2xl py-2 sm:py-3 bg-indigo-500/10 border border-indigo-600 flex flex-col items-center">
                         <div class="text-xl xs:text-2xl sm:text-3xl text-indigo-500 mb-1">{{ $tariff['t'] }} <span
                                 class="text-xs sm:text-sm text-slate-600 dark:text-slate-400">₽/{{ __('kW') }}</span></div>
                         <div class="text-xxs xs:text-xs tracking-wider text-slate-600 dark:text-slate-400 uppercase">{{ __('Uptime') }}
@@ -169,7 +168,7 @@
         @endif
 
         @if ($video['data'])
-            <div class="w-full aspect-16/9 overflow-hidden rounded-lg mt-8{{ $video['changed'] ? ' border border-indigo-500' : '' }}">
+            <div class="w-full aspect-16/9 overflow-hidden rounded-2xl mt-8{{ $video['changed'] ? ' border border-indigo-500' : '' }}">
                 <iframe class="w-full h-full" src="{{ $video['data'] }}" frameborder="0"
                     allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
                     referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
@@ -183,7 +182,7 @@
                 class="mb-6 sm:mb-8 lg:mb-10 text-xs sm:text-sm text-center text-slate-600 border-b border-slate-300 dark:text-slate-400 dark:border-slate-700">
                 <ul class="flex flex-wrap -mb-px">
                     <li class="mr-0.5 sm:mr-2">
-                        <button class="inline-block p-1 xs:p-2 sm:p-3 lg:p-4 border-b-2 rounded-t-lg" @click="selectedTab = 'description'"
+                        <button class="inline-block p-1 xs:p-2 sm:p-3 lg:p-4 border-b-2 rounded-t-2xl" @click="selectedTab = 'description'"
                             :class="{
                                 'border-transparent hover:text-slate-800 dark:hover:text-slate-200 hover:border-slate-400 dark:hover:border-slate-600': 'description' !=
                                     selectedTab,
@@ -194,7 +193,7 @@
                         </button>
                     </li>
                     <li class="mr-0.5 sm:mr-2">
-                        <button class="inline-block p-1 xs:p-2 sm:p-3 lg:p-4 border-b-2 rounded-t-lg" @click="selectedTab = 'reviews'"
+                        <button class="inline-block p-1 xs:p-2 sm:p-3 lg:p-4 border-b-2 rounded-t-2xl" @click="selectedTab = 'reviews'"
                             :class="{
                                 'border-transparent hover:text-slate-800 dark:hover:text-slate-200 hover:border-slate-400 dark:hover:border-slate-600': 'reviews' !=
                                     selectedTab,
@@ -205,7 +204,7 @@
                         </button>
                     </li>
                     <li>
-                        <button class="inline-block p-1 xs:p-2 sm:p-3 lg:p-4 border-b-2 rounded-t-lg" @click="selectedTab = 'location'"
+                        <button class="inline-block p-1 xs:p-2 sm:p-3 lg:p-4 border-b-2 rounded-t-2xl" @click="selectedTab = 'location'"
                             :class="{
                                 'border-transparent hover:text-slate-800 dark:hover:text-slate-200 hover:border-slate-400 dark:hover:border-slate-600': 'location' !=
                                     selectedTab,
@@ -250,4 +249,4 @@
             {!! $description['data'] !!}
         </div>
     @endif
-</div>
+</x-block.big-card>

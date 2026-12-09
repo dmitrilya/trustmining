@@ -32,7 +32,7 @@
                     }
                 @endphp
 
-                <div class="border border-slate-300 dark:border-slate-700 shadow-md rounded-xl p-2 lg:p-4">
+                <div class="border border-slate-300 dark:border-slate-700 shadow-md rounded-2xl p-2 lg:p-4">
                     <h2 class="text-slate-800 dark:text-slate-200 mb-2 lg:mb-4">
                         {{ __($notification->name) }}
                     </h2>

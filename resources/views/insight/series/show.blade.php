@@ -4,11 +4,11 @@
     <div itemprop="mainEntity" itemscope itemtype="https://schema.org/CreativeWorkSeries">
         @if ($channel->banner)
             <img itemprop="image" src="{{ Storage::url($channel->banner) }}" alt="{{ $channel->name }} banner"
-                class="w-full aspect-960/360 rounded-xl mb-4 lg:mb-6">
+                class="w-full aspect-960/360 rounded-2xl mb-4 lg:mb-6">
         @endif
 
         <div
-            class="border border-slate-300 dark:border-slate-700 shadow-lg shadow-logo-color rounded-xl p-4 lg:p-6 mb-4 lg:mb-6">
+            class="border border-slate-300 dark:border-slate-700 shadow-lg shadow-logo-color rounded-2xl p-4 lg:p-6 mb-4 lg:mb-6">
             <div itemprop="author" itemscope itemtype="https://schema.org/Organization"
                 class="flex items-start justify-between mb-1 sm:mb-2">
                 @include('insight.components.channel', [
@@ -45,7 +45,7 @@
 
             <div class="flex">
                 <img itemprop="image" src="{{ Storage::url($series->getPublishedContent()->first()?->preview) }}"
-                    alt="{{ $series->name }} preview" class="h-20 rounded-xl mr-4 lg:mr-6">
+                    alt="{{ $series->name }} preview" class="h-20 rounded-2xl mr-4 lg:mr-6">
 
                 <div>
                     <p itemprop="name" class="text-base sm:text-lg lg:text-xl text-slate-800 dark:text-slate-200">

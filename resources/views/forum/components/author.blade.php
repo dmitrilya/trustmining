@@ -67,7 +67,7 @@
                 </div>
 
                 <div x-show="open" style="display: none"
-                    class="absolute top-7 left-1/2 -translate-x-1/2 px-2 py-3 sm:px-4 sm:py-5 space-y-3 sm:space-y-4 bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-700 rounded-xl z-20">
+                    class="absolute top-7 left-1/2 -translate-x-1/2 px-2 py-3 sm:px-4 sm:py-5 space-y-3 sm:space-y-4 bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-700 rounded-2xl z-20">
                     <div class="flex justify-center items-center">
                         <svg class="{{ isset($sm) ? 'w-3 h-3 sm:w-4 sm:h-4' : 'w-4 h-4 sm:w-5 sm:h-5' }} text-slate-800 dark:text-slate-200"
                             aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24"

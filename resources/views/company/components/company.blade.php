@@ -1,8 +1,7 @@
-<div
-    class="bg-white/40 dark:bg-slate-900/40 border border-slate-300 dark:border-slate-700 overflow-hidden shadow shadow-logo-color rounded-xl p-2 sm:p-4 md:p-6 lg:p-8 xl:p-10 mt-2 sm:mt-4">
-    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-6">
+<x-block.big-card>
+    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4 lg:gap-6">
         @if (count($images['data']))
-            <div class="sm:border-r border-slate-300 dark:border-slate-700 sm:pr-6{{ $images['changed'] ? ' border border-indigo-500' : '' }}"">
+            <div class="sm:border-r border-slate-300 dark:border-slate-700 sm:pr-4 lg:pr-6{{ $images['changed'] ? ' border border-indigo-500' : '' }}"">
                 <x-carousel :images="$images['data']" min="128" max="128"></x-carousel>
             </div>
         @endif
@@ -84,7 +83,7 @@
     @endif
 
     @if ($video['data'])
-        <div class="w-full aspect-16/9 overflow-hidden rounded-lg mt-8{{ $video['changed'] ? ' border border-indigo-500' : '' }}"">
+        <div class="w-full aspect-16/9 overflow-hidden rounded-2xl mt-8{{ $video['changed'] ? ' border border-indigo-500' : '' }}"">
             <iframe class="w-full h-full" src="{{ $video['data'] }}" frameborder="0"
                 allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
                 referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
@@ -95,7 +94,7 @@
         <div class="mb-6 sm:mb-8 lg:mb-10 text-xs sm:text-sm text-center text-slate-600 dark:text-slate-400 border-b border-slate-300 dark:border-slate-700">
             <ul class="flex flex-wrap -mb-px">
                 <li class="mr-0.5 sm:mr-2">
-                    <button class="inline-block p-1 xs:p-2 sm:p-3 lg:p-4 border-b-2 rounded-t-lg" @click="selectedTab = 'information'"
+                    <button class="inline-block p-1 xs:p-2 sm:p-3 lg:p-4 border-b-2 rounded-t-2xl" @click="selectedTab = 'information'"
                         :class="{
                             'border-transparent hover:text-slate-800 dark:hover:text-slate-200 hover:border-slate-400 dark:hover:border-slate-600': 'information' !=
                                 selectedTab,
@@ -106,7 +105,7 @@
                     </button>
                 </li>
                 <li class="mr-0.5 sm:mr-2">
-                    <button class="inline-block p-1 xs:p-2 sm:p-3 lg:p-4 border-b-2 rounded-t-lg" @click="selectedTab = 'reviews'"
+                    <button class="inline-block p-1 xs:p-2 sm:p-3 lg:p-4 border-b-2 rounded-t-2xl" @click="selectedTab = 'reviews'"
                         :class="{
                             'border-transparent hover:text-slate-800 dark:hover:text-slate-200 hover:border-slate-400 dark:hover:border-slate-600': 'reviews' !=
                                 selectedTab,
@@ -117,7 +116,7 @@
                     </button>
                 </li>
                 <li>
-                    <button class="inline-block p-1 xs:p-2 sm:p-3 lg:p-4 border-b-2 rounded-t-lg" @click="selectedTab = 'location'"
+                    <button class="inline-block p-1 xs:p-2 sm:p-3 lg:p-4 border-b-2 rounded-t-2xl" @click="selectedTab = 'location'"
                         :class="{
                             'border-transparent hover:text-slate-800 dark:hover:text-slate-200 hover:border-slate-400 dark:hover:border-slate-600': 'location' !=
                                 selectedTab,
@@ -181,4 +180,4 @@
             @include('ad.components.location', ['location' => $user->name . ', ' . $card['address']])
         </div>
     </div>
-</div>
+</x-block.big-card>

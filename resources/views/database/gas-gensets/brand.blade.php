@@ -5,8 +5,7 @@
             <x-breadcrumbs.breadcrumb position="2" :name="$brand->name" />
         </x-breadcrumbs.breadcrumbs>
 
-        <div class="bg-white/40 dark:bg-slate-900/40 border border-slate-300 dark:border-slate-700 overflow-hidden shadow shadow-logo-color rounded-xl p-2 sm:p-4 md:p-6"
-            x-data="{
+        <x-block.big-card x-data="{
                 models: {{ $brand->gpuModels }},
                 search: null,
                 sortAsc: false,
@@ -75,7 +74,7 @@
 
             <template x-for="model in models" :key="model.id">
                 <a :href="'/gas-gensets/' + model.brand_slug + '/' + model.slug"
-                    class="py-1 sm:py-2 group rounded-md grid grid-cols-4 gap-1 xs:gap-2 items-center">
+                    class="py-1 sm:py-2 group rounded-2xl grid grid-cols-4 gap-1 xs:gap-2 items-center">
                     <div class="text-slate-600 dark:text-slate-400 text-xxs sm:text-xs group-hover:text-slate-800 dark:group-hover:text-slate-200"
                         x-text="model.brand_name"></div>
                     <h5 class="font-semibold text-slate-600 dark:text-slate-400 text-xxs sm:text-xs group-hover:text-slate-800 dark:group-hover:text-slate-200"
@@ -87,7 +86,7 @@
                         x-text="Math.round(model.fuel_consumption) + ' {{ __('m³/h') }}'"></div>
                 </a>
             </template>
-        </div>
+        </x-block.big-card>
 
         @foreach ($brand->gpuModels as $gpuModel)
             <a href="{{ route('database.gas-gensets.model', ['gpuBrand' => $brand->slug, 'gpuModel' => $gpuModel->slug]) }}"></a>

@@ -1,16 +1,16 @@
 <div style="min-height: 228px" class="space-y-2 sm:space-y-4">
-    <div class="flex p-1 bg-white/80 dark:bg-slate-900/80 rounded-xl w-full max-w-xs mx-auto">
+    <div class="flex p-1 bg-white/80 dark:bg-slate-900/80 rounded-2xl w-full max-w-xs mx-auto">
         <button @click="view = 'day'" :class="view === 'day' ? 'bg-white dark:bg-slate-800 shadow shadow-logo-color' : 'opacity-80'"
-            class="flex-1 py-1.5 text-xs text-slate-800 dark:text-slate-200 font-bold rounded-lg transition">{{ __('Day') }}</button>
+            class="flex-1 py-1.5 text-xs text-slate-800 dark:text-slate-200 font-bold rounded-2xl transition">{{ __('Day') }}</button>
         <button @click="view = 'month'" :class="view === 'month' ? 'bg-white dark:bg-slate-800 shadow shadow-logo-color' : 'opacity-80'"
-            class="flex-1 py-1.5 text-xs text-slate-800 dark:text-slate-200 font-bold rounded-lg transition">{{ __('Month') }}</button>
+            class="flex-1 py-1.5 text-xs text-slate-800 dark:text-slate-200 font-bold rounded-2xl transition">{{ __('Month') }}</button>
         <button @click="view = 'year'" :class="view === 'year' ? 'bg-white dark:bg-slate-800 shadow shadow-logo-color' : 'opacity-80'"
-            class="flex-1 py-1.5 text-xs text-slate-800 dark:text-slate-200 font-bold rounded-lg transition">{{ __('Year') }}</button>
+            class="flex-1 py-1.5 text-xs text-slate-800 dark:text-slate-200 font-bold rounded-2xl transition">{{ __('Year') }}</button>
     </div>
 
     <div>
         <div class="text-center">
-            <x-font.card-caption>{{ __('Net Profit') }}</x-font.card-caption>
+            <x-font.card-name>{{ __('Net Profit') }}</x-font.card-name>
             <div class="text-3xl sm:text-4xl lg:text-5xl font-black text-slate-800 dark:text-slate-200 mt-1"
                 x-text="dailyProfit + (currency == 'RUB' ? ' ₽' : ' USDT')">
             </div>
@@ -19,7 +19,7 @@
         <div class="space-y-2">
             @if ($firmwares->count() && in_array('additional-params', $blocks))
                 <template x-if="availableFirmwares.length && (firmware != null || availableFirmwares[0].up > 0)">
-                    <div class="w-fit mx-auto mt-2 px-2 py-1 rounded-lg bg-indigo-500/10 text-indigo-500 border border-indigo-500/30 text-xs text-center">
+                    <div class="w-fit mx-auto mt-2 px-2 py-1 rounded-2xl bg-indigo-500/10 text-indigo-500 border border-indigo-500/30 text-xs text-center">
                         <span
                             x-text="firmware == null ? `+${availableFirmwares[0]?.up}% {{ __('with firmware (enable in advanced settings)') }}` : '{{ __('The :hashrate firmware from :company was selected') }}'.replace(':hashrate', firmware.h + firmware.m + '/s').replace(':company', firmware.c)"></span>
                         <template x-if="firmware != null">
@@ -32,7 +32,7 @@
             @endif
 
             <template x-if="dailyProfit < 0">
-                <div class="w-fit mx-auto mt-2 px-2 py-1 rounded-lg bg-amber-500/10 text-amber-600 dark:text-amber-400 border border-amber-500/30 text-xs text-center">
+                <div class="w-fit mx-auto mt-2 px-2 py-1 rounded-2xl bg-amber-500/10 text-amber-600 dark:text-amber-400 border border-amber-500/30 text-xs text-center">
                     <span x-text="'{{ __('It will work in plus with the tariff') }} ' + maxProfitableTariff + ' ₽/{{ __('kW·h') }}'"></span>
                 </div>
             </template>
@@ -69,8 +69,8 @@
         </div>
 
         <template x-if="taxEnabled">
-            <div class="mt-6 bg-white/40 dark:bg-slate-900/40 border border-slate-300 dark:border-slate-700 rounded-xl p-2 sm:p-4 shadow-md shadow-logo-color">
-                <x-font.card-caption>{{ __('Tax calculation') }} {{ __('per day') }}</x-font.card-caption>
+            <div class="mt-6 bg-white/40 dark:bg-slate-900/40 border border-slate-300 dark:border-slate-700 rounded-2xl p-2 sm:p-4 shadow-md shadow-logo-color">
+                <x-font.card-name>{{ __('Tax calculation') }} {{ __('per day') }}</x-font.card-name>
                 <div class="font-mono text-slate-800 dark:text-slate-200 text-xs sm:text-sm tracking-tight" x-html="taxHelp">
                 </div>
                 <div class="mt-2 text-xxs text-slate-500">*{{ __('Tax calculation can be disabled in additional settings') }}</div>

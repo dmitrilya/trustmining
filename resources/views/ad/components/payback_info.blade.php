@@ -6,9 +6,9 @@
         tariff: {{ $tariff }}
     }">
     <div
-        class="p-2 sm:p-4 lg:p-6 rounded-xl relative z-0 bg-slate-900 dark:bg-slate-800 shadow-lg overflow-hidden">
+        class="p-2 sm:p-4 lg:p-6 rounded-2xl relative z-0 bg-slate-900 dark:bg-slate-800 shadow-lg overflow-hidden">
         <div class="relative z-10">
-            <x-font.card-caption>{{ __('Profit per day') }}</x-font.card-caption>
+            <x-font.card-name>{{ __('Profit per day') }}</x-font.card-name>
             <div class="mt-2 flex items-baseline gap-2">
                 <span class="text-xl sm:text-3xl font-black"
                     :class="profit - expense * tariff > 1 ? 'text-emerald-500' : 'text-red-600 dark:text-red-400'">
@@ -35,8 +35,8 @@
     </div>
 
     <div
-        class="p-2 sm:p-4 lg:p-6 rounded-xl bg-white dark:bg-slate-300 border border-slate-300 dark:border-slate-700 shadow overflow-hidden">
-        <x-font.card-caption>{{ __('Payback') }}</x-font.card-caption>
+        class="p-2 sm:p-4 lg:p-6 rounded-2xl bg-white dark:bg-slate-300 border border-slate-300 dark:border-slate-700 shadow overflow-hidden">
+        <x-font.card-name>{{ __('Payback') }}</x-font.card-name>
         <div class="mt-2">
             <span class="text-xl sm:text-3xl font-black text-slate-800"
                 x-text="payback != '∞' ? payback != 0 ? Math.round(payback) : '{{ __('No data') }}' : '∞'"></span>
@@ -45,7 +45,7 @@
             @endif
         </div>
         @if ($price != 0)
-            <div class="mt-1 sm:mt-1.5 w-fit px-1 xs:px-2 py-0.5 rounded text-xxs xxs:text-xs font-bold uppercase tracking-tighter"
+            <div class="mt-1 sm:mt-1.5 w-fit px-1 xs:px-2 py-0.5 rounded-2xl text-xxs xxs:text-xs font-bold uppercase tracking-tighter"
                 :class="{
                     'bg-rose-500/10 text-rose-600 dark:text-rose-400': payback > 1460 || payback == '∞',
                     'bg-amber-500/10 text-amber-600 dark:text-amber-400': payback > 730 && payback <= 1460,

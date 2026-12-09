@@ -6,10 +6,9 @@
         <x-breadcrumbs.breadcrumb position="4" :name="__('dictionary.' . $category->name . '.terms.' . $term->name . '.name')" />
     </x-breadcrumbs.breadcrumbs>
 
-    <div class="bg-white/40 dark:bg-slate-900/40 border border-slate-300 dark:border-slate-700 shadow shadow-logo-color rounded-xl p-2 sm:p-4 lg:p-6" x-data={}
-        x-init="addView('term', {{ $term->id }})">
+    <x-block.big-card x-data={} x-init="addView('term', {{ $term->id }})">
         <div class="text-sm text-slate-600 dark:text-slate-400 space-y-4 html-description">
             {!! __('dictionary.' . $category->name . '.terms.' . $term->name . '.definition') !!}
         </div>
-    </div>
+    </x-block.big-card>
 </x-home-layout>

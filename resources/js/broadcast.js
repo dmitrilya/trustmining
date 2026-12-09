@@ -72,7 +72,7 @@ window.messagesChannelEvent = function (e) {
         }
     } else document.getElementById('chat-list').insertAdjacentHTML('afterbegin', `
         <a href="/chat/${e.chat_id}" id="chat-${e.chat_id}"
-            class="rounded-lg hover:bg-slate-100 dark:hover:bg-slate-950 block p-2 xs:p-3 bg-slate-50 dark:bg-slate-800">
+            class="rounded-2xl hover:bg-slate-100 dark:hover:bg-slate-950 block p-2 xs:p-3 bg-slate-50 dark:bg-slate-800">
             <li>
                 <div id="chat-signal-${e.chat_id}"
                     class="absolute block w-2 h-2 xs:w-3 xs:h-3 bg-red-500 border xs:border-2 border-white dark:border-slate-950 rounded-full top-0.5 inset-e-0.5 xs:top-1 xs:inset-e-1">
@@ -99,7 +99,7 @@ window.messagesChannelEvent = function (e) {
 
         if (e.message) messageElement = messageElement + `<div class="flex justify-start">
         <div
-            class="flex flex-col w-full max-w-100 leading-1.5 px-3 py-2 bg-white/40 dark:bg-slate-900/40 border border-slate-300 dark:border-slate-700 rounded-b-xl mr-6 rounded-tr-xl">
+            class="flex flex-col w-full max-w-100 leading-1.5 px-3 py-2 bg-white/40 dark:bg-slate-900/40 border border-slate-300 dark:border-slate-700 rounded-b-2xl mr-6 rounded-tr-xl">
             <div class="flex items-center space-x-2 mb-2">
                 <span class="text-xs text-slate-500">${date}</span>
             </div>
@@ -110,14 +110,14 @@ window.messagesChannelEvent = function (e) {
 
         if (e.images.length) {
             messageElement = messageElement + `<div class="flex justify-start">
-            <div class="flex flex-col w-full max-w-100 leading-1.5 px-3 py-2 bg-white/40 dark:bg-slate-900/40 border border-slate-300 dark:border-slate-700 rounded-b-xl mr-6 rounded-tr-xl">
+            <div class="flex flex-col w-full max-w-100 leading-1.5 px-3 py-2 bg-white/40 dark:bg-slate-900/40 border border-slate-300 dark:border-slate-700 rounded-b-2xl mr-6 rounded-tr-xl">
                 <div class="flex items-center space-x-2 mb-2">
                     <span class="text-xs text-slate-500">${date}</span>
                 </div>
                 <div class="grid gap-2 ${e.images.length > 1 ? e.images.length > 4 ? 'grid-cols-3' : 'grid-cols-2' : 'grid-cols-1'}">`;
 
             for (let image of e.images) {
-                messageElement = messageElement + `<img src="/storage/${image}" class="rounded-lg" />`;
+                messageElement = messageElement + `<img src="/storage/${image}" class="rounded-2xl" />`;
             }
 
             messageElement = messageElement + `</div></div></div>`;
@@ -125,16 +125,16 @@ window.messagesChannelEvent = function (e) {
 
         if (e.files.length) {
             messageElement = messageElement + `<div class="flex justify-start">
-            <div class="flex flex-col w-full max-w-100 leading-1.5 px-3 py-2 bg-white/40 dark:bg-slate-900/40 border border-slate-300 dark:border-slate-700 rounded-b-xl mr-6 rounded-tr-xl">
+            <div class="flex flex-col w-full max-w-100 leading-1.5 px-3 py-2 bg-white/40 dark:bg-slate-900/40 border border-slate-300 dark:border-slate-700 rounded-b-2xl mr-6 rounded-tr-xl">
                 <div class="flex items-center space-x-2 mb-2">
                     <span class="text-xs text-slate-500">${date}</span>
                 </div>
                 <div class="space-y-2">`;
 
             for (let file of e.files) {
-                messageElement = messageElement + `<div class="bg-slate-100 dark:bg-slate-800 p-3 rounded-lg">
+                messageElement = messageElement + `<div class="bg-slate-100 dark:bg-slate-800 p-3 rounded-2xl">
                     <div class="flex items-center">
-                        <div class="rounded-md overflow-hidden min-w-14 w-14 h-14 mr-4 bg-white dark:bg-slate-950 flex items-center justify-center">
+                        <div class="rounded-2xl overflow-hidden min-w-14 w-14 h-14 mr-4 bg-white dark:bg-slate-950 flex items-center justify-center">
                             <svg class="w-7 h-7 text-slate-600 aria-hidden="true" fill="none" viewBox="0 0 16 20">
                                 <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                                     d="M1 17V2a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H3a2 2 0 0 0-2 2Zm0 0a2 2 0 0 0 2 2h12M5 15V1m8 18v-4">

@@ -1,10 +1,10 @@
 @props(['images', 'max' => '96', 'min' => '56', 'model'])
 
-<div id="ad-images" class="relative max-w-full rounded-lg overflow-hidden" x-data="{ slide: 1, slides: '{{ count($images) }}', width: 0 }" x-init="width = $el.clientWidth">
+<div id="ad-images" class="relative max-w-full rounded-2xl overflow-hidden" x-data="{ slide: 1, slides: '{{ count($images) }}', width: 0 }" x-init="width = $el.clientWidth">
     <div class="max-h-90 duration-500 ease-in-out flex items-center relative h-full"
         :style="{ left: -1 * (slide - 1) * width + 'px' }">
         @foreach ($images as $image)
-            <div class="rounded-lg overflow-hidden bg-white" x-init="$el.style.minWidth = width + 'px'">
+            <div class="rounded-2xl overflow-hidden bg-white" x-init="$el.style.minWidth = width + 'px'">
                 @if (isset($model))
                     @switch($model)
                         @case('office_card')

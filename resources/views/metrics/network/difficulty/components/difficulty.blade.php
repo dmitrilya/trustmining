@@ -8,7 +8,7 @@
 
         <span class="sr-only">{{ __('The data is current at the time') }} {{ $actualDate->toIso8601String() }}</span>
         <div
-            class="text-xxs xxs:text-xs px-2 xs:px-4 py-1.5 xs:py-2 rounded-lg bg-indigo-500/10 border border-indigo-600 text-slate-600 dark:text-slate-400 uppercase tracking-widest">
+            class="text-xxs xxs:text-xs px-2 xs:px-4 py-1.5 xs:py-2 rounded-2xl bg-indigo-500/10 border border-indigo-600 text-slate-600 dark:text-slate-400 uppercase tracking-widest">
             {{ __('Updated') }}: <span class="text-indigo-500">{{ $actualDate->diffForHumans() }}</span>
         </div>
 
@@ -55,9 +55,9 @@
 })">
     <div class="grid grid-cols-1 md:grid-cols-5 gap-2 lg:gap-4 items-stretch">
         <div
-            class="md:col-span-2 bg-white/40 dark:bg-slate-900/40 p-2 sm:p-4 rounded-xl border border-slate-300 dark:border-slate-700 shadow flex flex-col justify-between">
+            class="md:col-span-2 bg-white/40 dark:bg-slate-900/40 p-2 sm:p-4 rounded-2xl border border-slate-300 dark:border-slate-700 shadow flex flex-col justify-between">
             <div>
-                <x-font.card-caption>{{ __('Current difficulty') }}</x-font.card-caption>
+                <x-font.card-name>{{ __('Current difficulty') }}</x-font.card-name>
                 <span class="text-xl xs:text-2xl lg:text-3xl font-black text-slate-800 dark:text-slate-200 break-all">
                     {{ number_format($difficulty->difficulty) }}
                 </span>
@@ -70,10 +70,10 @@
 
         @if ($prediction !== null && in_array('prediction', $blocks))
             <div
-                class="md:col-span-3 bg-white/40 dark:bg-slate-900/40 p-2 sm:p-4 rounded-xl border border-slate-300 dark:border-slate-700 shadow flex flex-col justify-between gap-2 sm:gap-4">
+                class="md:col-span-3 bg-white/40 dark:bg-slate-900/40 p-2 sm:p-4 rounded-2xl border border-slate-300 dark:border-slate-700 shadow flex flex-col justify-between gap-2 sm:gap-4">
                 <div class="flex justify-between gap-2">
                     <div style="max-width: 60%">
-                        <x-font.card-caption>{{ __('Difficulty prediction') }}</x-font.card-caption>
+                        <x-font.card-name>{{ __('Difficulty prediction') }}</x-font.card-name>
                         <span class="text-2xl xs:text-4xl lg:text-5xl font-black {{ $prediction > 0 ? 'text-green-500' : 'text-red-600 dark:text-red-400' }}">
                             {{ $prediction > 0 ? '+' : '' }}{{ $prediction }}%
                         </span>
@@ -81,7 +81,7 @@
 
                     <div class="text-right flex-1 flex flex-col justify-between">
                         <div>
-                            <x-font.card-caption>{{ __('Blocks before recalculation') }}</x-font.card-caption>
+                            <x-font.card-name>{{ __('Blocks before recalculation') }}</x-font.card-name>
                             <div class="flex items-baseline justify-end gap-1">
                                 <span class="xs:text-lg sm:text-xl font-bold text-slate-800 dark:text-slate-200">
                                     {{ $difficulty->need_blocks }}
@@ -122,30 +122,30 @@
             </h2>
 
             <div class="grid grid-cols-2 xs:grid-cols-4 gap-2 lg:gap-4">
-                <div class="bg-white/40 dark:bg-slate-900/40 p-2 lg:p-4 rounded-xl border border-slate-300 dark:border-slate-700 text-center shadow">
-                    <x-font.card-caption>30 {{ __('days') }}</x-font.card-caption>
+                <div class="bg-white/40 dark:bg-slate-900/40 p-2 lg:p-4 rounded-2xl border border-slate-300 dark:border-slate-700 text-center shadow">
+                    <x-font.card-name>30 {{ __('days') }}</x-font.card-name>
                     </span>
                     <span class="sm:text-lg lg:text-xl xl:text-2xl font-bold tracking-tight"
                         x-text="diff30d ? (diff30d > 0 ? '+' + diff30d : diff30d) + '%' : '...'" :class="diff30d > 0 ? 'text-green-500' : 'text-red-600 dark:text-red-400'">
                     </span>
                 </div>
 
-                <div class="bg-white/40 dark:bg-slate-900/40 p-2 lg:p-4 rounded-xl border border-slate-300 dark:border-slate-700 text-center shadow">
-                    <x-font.card-caption>90 {{ __('days') }}</x-font.card-caption>
+                <div class="bg-white/40 dark:bg-slate-900/40 p-2 lg:p-4 rounded-2xl border border-slate-300 dark:border-slate-700 text-center shadow">
+                    <x-font.card-name>90 {{ __('days') }}</x-font.card-name>
                     <span class="sm:text-lg lg:text-xl xl:text-2xl font-bold tracking-tight"
                         x-text="diff90d ? (diff90d > 0 ? '+' + diff90d : diff90d) + '%' : '...'" :class="diff90d > 0 ? 'text-green-500' : 'text-red-600 dark:text-red-400'">
                     </span>
                 </div>
 
-                <div class="bg-white/40 dark:bg-slate-900/40 p-2 lg:p-4 rounded-xl border border-slate-300 dark:border-slate-700 text-center shadow">
-                    <x-font.card-caption>180 {{ __('days') }}</x-font.card-caption>
+                <div class="bg-white/40 dark:bg-slate-900/40 p-2 lg:p-4 rounded-2xl border border-slate-300 dark:border-slate-700 text-center shadow">
+                    <x-font.card-name>180 {{ __('days') }}</x-font.card-name>
                     <span class="sm:text-lg lg:text-xl xl:text-2xl font-bold tracking-tight"
                         x-text="diff180d ? (diff180d > 0 ? '+' + diff180d : diff180d) + '%' : '...'" :class="diff180d > 0 ? 'text-green-500' : 'text-red-600 dark:text-red-400'">
                     </span>
                 </div>
 
-                <div class="bg-white/40 dark:bg-slate-900/40 p-2 lg:p-4 rounded-xl border border-slate-300 dark:border-slate-700 text-center shadow">
-                    <x-font.card-caption>1 {{ __('year') }}</x-font.card-caption>
+                <div class="bg-white/40 dark:bg-slate-900/40 p-2 lg:p-4 rounded-2xl border border-slate-300 dark:border-slate-700 text-center shadow">
+                    <x-font.card-name>1 {{ __('year') }}</x-font.card-name>
                     <span class="sm:text-lg lg:text-xl xl:text-2xl font-bold tracking-tight"
                         x-text="diff1y ? (diff1y > 0 ? '+' + diff1y : diff1y) + '%' : '...'" :class="diff1y > 0 ? 'text-green-500' : 'text-red-600 dark:text-red-400'">
                     </span>
@@ -163,7 +163,7 @@
                     {{ __('Online chart') }}
                 </h2>
 
-                <div class="flex bg-white/40 dark:bg-slate-900/40 rounded-lg overflow-hidden border dark:border-slate-700">
+                <div class="flex bg-white/40 dark:bg-slate-900/40 rounded-2xl overflow-hidden border dark:border-slate-700">
                     <div @click="period = '3m';window.graph_chart.xAxes.values[0].set('min', window.dateDiffs['3m'])"
                         :class="{
                             'text-indigo-500 bg-indigo-500/10': period ==

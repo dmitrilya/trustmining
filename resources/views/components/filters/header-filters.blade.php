@@ -5,7 +5,7 @@
         <x-dropdown align="right" width="48" contentClasses="bg-white/80 dark:bg-slate-900/80 border border-slate-300 dark:border-slate-700">
             <x-slot name="trigger">
                 <button
-                    class="inline-flex items-center border border-transparent text-sm leading-4 rounded-md text-slate-600 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-200 focus:outline-none transition ease-in-out duration-100">
+                    class="inline-flex items-center border border-transparent text-sm leading-4 rounded-2xl text-slate-600 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-200 focus:outline-none transition ease-in-out duration-100">
                     <span class="hidden xs:block">{{ __('Sort') }}</span>
                     <span class="xs:hidden">{{ __('Sort.') }}</span>
 

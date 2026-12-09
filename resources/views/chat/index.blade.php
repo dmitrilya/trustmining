@@ -6,7 +6,7 @@
     </x-slot>
 
     <x-block.base-container>
-        <div class="bg-white/40 dark:bg-slate-900/40 border border-slate-300 dark:border-slate-700 overflow-hidden shadow shadow-logo-color rounded-xl p-2 sm:p-4">
+        <x-block.big-card>
             @if (!$chats->count())
                 <p class="text-base text-slate-500">
                     {{ __("You don't have any open dialogues yet. Contact a company on the ad page or company profile.") }}
@@ -28,7 +28,7 @@
                         @endphp
 
                         <a href="{{ route('chat', ['chat' => $chat->id]) }}" id="chat-{{ $chat->id }}"
-                            class="rounded-lg hover:bg-slate-100 dark:hover:bg-slate-950 block p-2 xs:p-3{{ $isUnchecked ? ' bg-slate-50 dark:bg-slate-800' : '' }}">
+                            class="rounded-2xl hover:bg-slate-100 dark:hover:bg-slate-950 block p-2 xs:p-3{{ $isUnchecked ? ' bg-slate-50 dark:bg-slate-800' : '' }}">
                             <li>
                                 <div id="chat-signal-{{ $chat->id }}"
                                     class="{{ !$isUnchecked ? 'hidden ' : '' }}absolute block w-2 h-2 xs:w-3 xs:h-3 bg-red-500 border xs:border-2 border-white rounded-full top-0.5 inset-e-0.5 xs:top-1 xs:inset-e-1 dark:border-slate-950">
@@ -62,6 +62,6 @@
                     @endforeach
                 </ul>
             @endif
-        </div>
+        </x-block.big-card>
     </x-block.base-container>
 </x-app-layout>

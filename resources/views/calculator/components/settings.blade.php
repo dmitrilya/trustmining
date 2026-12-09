@@ -55,17 +55,17 @@
                                                     </svg>
                                                 </div>
 
-                                                <div x-show="open" x-transition:enter="transition ease-out duration-300"
+                                                <x-block.card x-show="open" x-transition:enter="transition ease-out duration-300"
                                                     x-transition:enter-start="opacity-0 scale-95" x-transition:enter-end="opacity-100 scale-100"
                                                     x-transition:leave="transition ease-in duration-100" x-transition:leave-start="opacity-100 scale-100"
                                                     x-transition:leave-end="opacity-0 scale-95" style="display: none"
-                                                    class="absolute w-40 top-6 right-0 p-2 sm:p-4 bg-white/40 dark:bg-slate-900/40 backdrop-blur-xl border border-slate-300 dark:border-slate-700 shadow-lg shadow-logo-color rounded-xl z-20">
+                                                    class="absolute w-40 top-6 right-0 backdrop-blur-xl z-20">
                                                     <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400">
                                                         {{ __('The commission is indicated when working on a mining pool') }} <a
                                                             href="{{ config('partners.headframe.link') }}"
                                                             class="inline font-bold text-indigo-500 hover:text-indigo-600 under" target="_blank">HeadFrame
                                                             (0.9%)</a></p>
-                                                </div>
+                                                </x-block.card>
                                             </div>
                                         </template>
                                     @endif

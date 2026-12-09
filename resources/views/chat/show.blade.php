@@ -16,7 +16,7 @@
                         @endphp
 
                         <a href="{{ route('chat', ['chat' => $chat->id]) }}" id="chat-{{ $chat->id }}"
-                            class="rounded-lg hover:bg-slate-100 dark:hover:bg-slate-950 block p-2 xs:p-3{{ $activeChat->id != $chat->id ? ($isUnchecked ? ' bg-slate-50 dark:bg-slate-800' : '') : ' border border-indigo-500' }}">
+                            class="rounded-2xl hover:bg-slate-100 dark:hover:bg-slate-950 block p-2 xs:p-3{{ $activeChat->id != $chat->id ? ($isUnchecked ? ' bg-slate-50 dark:bg-slate-800' : '') : ' border border-indigo-500' }}">
                             <li>
                                 <div id="chat-signal-{{ $chat->id }}"
                                     class="{{ !$isUnchecked ? 'hidden ' : '' }}absolute block w-2 h-2 xs:w-3 xs:h-3 bg-red-500 border xs:border-2 border-white dark:border-slate-950 rounded-full top-0.5 inset-e-0.5 xs:top-1 xs:inset-e-1">
@@ -50,7 +50,7 @@
             </div>
 
             <div
-                class="w-full bg-white/40 dark:bg-slate-900/40 border border-slate-300 dark:border-slate-700 shadow shadow-logo-color rounded-xl lg:rounded-l-none flex flex-col p-1 sm:p-4 h-full">
+                class="w-full bg-white/40 dark:bg-slate-900/40 border border-slate-300 dark:border-slate-700 shadow shadow-logo-color rounded-2xl lg:rounded-l-none flex flex-col p-1 sm:p-4 h-full">
                 @php
                     $user = $activeChat->users()->where('id', '!=', $auth->id)->first();
                 @endphp
@@ -58,7 +58,7 @@
                 <div class="flex">
                     <div class="flex items-center lg:hidden p-1 -ml-1">
                         <button @click="open = ! open"
-                            class="inline-flex items-center justify-center p-1 rounded-md text-slate-500 hover:text-slate-500 dark:hover:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-950 focus:outline-none focus:bg-slate-100 dark:focus:bg-slate-950 focus:text-slate-500 dark:focus:text-slate-400 transition duration-100 ease-in-out">
+                            class="inline-flex items-center justify-center p-1 rounded-2xl text-slate-500 hover:text-slate-500 dark:hover:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-950 focus:outline-none focus:bg-slate-100 dark:focus:bg-slate-950 focus:text-slate-500 dark:focus:text-slate-400 transition duration-100 ease-in-out">
                             <svg class="h-5 w-5" stroke="currentColor" fill="none" viewBox="0 0 24 24">
                                 <path :class="{ 'hidden': open, 'inline-flex': !open }" class="inline-flex" stroke-linecap="round" stroke-linejoin="round"
                                     stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
@@ -74,7 +74,7 @@
                     </div>
                 </div>
 
-                <div class="bg-slate-100 dark:bg-slate-950 p-1 rounded-t-md h-full overflow-hidden">
+                <div class="bg-slate-100 dark:bg-slate-950 p-1 rounded-t-2xl h-full overflow-hidden">
                     <div class="bg-slate-100 dark:bg-slate-950 p-1 sm:p-5 h-full space-y-1 overflow-x-hidden overflow-y-auto duration-100" id="chat-messages"
                         data-chat_id="{{ $activeChat->id }}" style="opacity: 0" x-init="setTimeout(() => {
                             scrollBottom($el);

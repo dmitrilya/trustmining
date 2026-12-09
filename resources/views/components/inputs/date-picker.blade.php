@@ -27,7 +27,7 @@
 
     <div class="relative w-full">
         <input type="text" id="{{ $name }}_display" {{ $disabled ? 'disabled' : '' }} readonly :value="getDisplayValue()" @click="open = !open"
-            class="py-1.5 px-10 block w-full rounded-lg shadow shadow-logo-color bg-white dark:bg-slate-950 text-slate-800 dark:text-slate-200 border-0 ring-1 ring-inset ring-slate-300 dark:ring-slate-700 focus:ring-indigo-500 dark:focus:ring-emerald-500/50 focus:outline-none disabled:opacity-25">
+            class="py-1.5 px-10 block w-full rounded-2xl shadow shadow-logo-color bg-white dark:bg-slate-950 text-slate-800 dark:text-slate-200 border-0 ring-1 ring-inset ring-slate-300 dark:ring-slate-700 focus:ring-indigo-500 dark:focus:ring-emerald-500/50 focus:outline-none disabled:opacity-25">
         <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-slate-600 dark:text-slate-400">
             <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
@@ -52,11 +52,11 @@
     @enderror
 
     <div x-show="open" x-transition x-on:click.outside="open = false"
-        class="absolute w-full max-w-xs z-50 bottom-10 bg-white/40 dark:bg-slate-900/40 border border-slate-300 dark:border-slate-700 backdrop-blur-xl rounded-xl shadow-lg shadow-logo-color p-2 sm:p-4"
+        class="absolute w-full max-w-xs z-50 bottom-10 bg-white/40 dark:bg-slate-900/40 border border-slate-300 dark:border-slate-700 backdrop-blur-xl rounded-2xl shadow-lg shadow-logo-color p-2 sm:p-4"
         style="display: none;">
         <div class="flex items-center justify-between mb-3">
             <button type="button" @click="prevMonth()"
-                class="w-8 h-8 rounded-lg hover:bg-slate-200 dark:hover:bg-slate-800 text-slate-600 dark:text-slate-400">
+                class="w-8 h-8 rounded-2xl hover:bg-slate-200 dark:hover:bg-slate-800 text-slate-600 dark:text-slate-400">
                 &lt;
             </button>
 
@@ -64,7 +64,7 @@
             </span>
 
             <button type="button" @click="nextMonth()"
-                class="w-8 h-8 rounded-lg hover:bg-slate-200 dark:hover:bg-slate-800 text-slate-600 dark:text-slate-400">
+                class="w-8 h-8 rounded-2xl hover:bg-slate-200 dark:hover:bg-slate-800 text-slate-600 dark:text-slate-400">
                 &gt;
             </button>
         </div>
@@ -85,7 +85,7 @@
             <div class="grid grid-cols-3 gap-2 text-center text-sm">
                 <template x-for="(name, index) in monthNames" :key="index">
                     <button type="button" @click="isMonthDisabled(index) ? null : selectMonth(index)" :disabled="isMonthDisabled(index)"
-                        class="p-1 rounded-lg transition overflow-hidden"
+                        class="p-1 rounded-2xl transition overflow-hidden"
                         :class="{
                             'text-slate-200 bg-indigo-600': isSelectedMonth(index),
                             'text-indigo-500 font-bold border border-indigo-600 hover:bg-slate-200 dark:hover:bg-slate-800': isCurrentMonth(index) && !
@@ -106,7 +106,7 @@
                 </template>
 
                 <template x-for="date in daysInMonth">
-                    <button type="button" @click="isDisabled(date) ? null : selectDay(date)" :disabled="isDisabled(date)" class="p-1 rounded-lg transition"
+                    <button type="button" @click="isDisabled(date) ? null : selectDay(date)" :disabled="isDisabled(date)" class="p-1 rounded-2xl transition"
                         :class="{
                             'text-slate-200 bg-indigo-600 hover:bg-indigo-700': isSelected(date),
                             'text-indigo-500 font-bold border border-indigo-600 hover:bg-slate-200 dark:hover:bg-slate-800': isToday(date) && !isSelected(
@@ -124,13 +124,13 @@
             <div class="mt-3 pt-3 border-t border-slate-300 dark:border-slate-700 flex items-center justify-center gap-2">
                 <div class="flex items-center gap-1">
                     <input type="number" min="0" max="23" x-model.number="hour" @change="updateTime()"
-                        class="w-12 text-center text-sm bg-white dark:bg-slate-950 text-slate-800 dark:text-slate-200 border border-slate-300 dark:border-slate-700 rounded-lg p-1 focus:outline-none focus:ring-1 ring-inset focus:ring-indigo-500">
+                        class="w-12 text-center text-sm bg-white dark:bg-slate-950 text-slate-800 dark:text-slate-200 border border-slate-300 dark:border-slate-700 rounded-2xl p-1 focus:outline-none focus:ring-1 ring-inset focus:ring-indigo-500">
                     <span class="text-slate-500">:</span>
                     <input type="number" min="0" max="59" x-model.number="minute" @change="updateTime()"
-                        class="w-12 text-center text-sm bg-white dark:bg-slate-950 text-slate-800 dark:text-slate-200 border border-slate-300 dark:border-slate-700 rounded-lg p-1 focus:outline-none focus:ring-1 ring-inset focus:ring-indigo-500">
+                        class="w-12 text-center text-sm bg-white dark:bg-slate-950 text-slate-800 dark:text-slate-200 border border-slate-300 dark:border-slate-700 rounded-2xl p-1 focus:outline-none focus:ring-1 ring-inset focus:ring-indigo-500">
                 </div>
                 <button type="button" @click="open = false"
-                    class="ml-auto text-xs font-bold text-indigo-500 hover:text-indigo-600 bg-indigo-500/10 border border-indigo-600 px-2.5 py-1.5 rounded-lg">OK</button>
+                    class="ml-auto text-xs font-bold text-indigo-500 hover:text-indigo-600 bg-indigo-500/10 border border-indigo-600 px-2.5 py-1.5 rounded-2xl">OK</button>
             </div>
         </template>
     </div>

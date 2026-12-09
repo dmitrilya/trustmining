@@ -37,9 +37,9 @@ axios.get('{{ route('metrics.network.get_difficulty', ['coin' => strtolower($coi
 })">
     <div class="grid grid-cols-1 md:grid-cols-5 lg:grid-cols-1 xxl:grid-cols-5 gap-2 sm:gap-4 items-stretch mb-2 sm:mb-4">
         <div
-            class="md:col-span-2 lg:col-span-1 xxl:col-span-2 flex flex-col justify-between bg-white/40 dark:bg-slate-900/40 border border-slate-300 dark:border-slate-700 rounded-xl shadow shadow-logo-color p-2 sm:p-4 lg:p-6">
+            class="md:col-span-2 lg:col-span-1 xxl:col-span-2 flex flex-col justify-between bg-white/40 dark:bg-slate-900/40 border border-slate-300 dark:border-slate-700 rounded-2xl shadow shadow-logo-color p-2 sm:p-4 lg:p-6">
             <div>
-                <x-font.card-caption>{{ __('Current difficulty') }}</x-font.card-caption>
+                <x-font.card-name>{{ __('Current difficulty') }}</x-font.card-name>
                 <span class="text-xl xs:text-2xl lg:text-3xl xxl:text-2xl font-black text-slate-800 dark:text-slate-200 break-all">
                     {{ number_format($difficultyData['lastDifficulty']->difficulty) }}
                 </span>
@@ -55,11 +55,10 @@ axios.get('{{ route('metrics.network.get_difficulty', ['coin' => strtolower($coi
         </div>
 
         @if ($difficultyData['prediction'] !== null)
-            <div
-                class="md:col-span-3 lg:col-span-1 xxl:col-span-3 flex flex-col justify-between gap-2 sm:gap-4 bg-white/40 dark:bg-slate-900/40 border border-slate-300 dark:border-slate-700 shadow shadow-logo-color rounded-xl p-2 sm:p-4 lg:p-6">
+            <x-block.big-card class="md:col-span-3 lg:col-span-1 xxl:col-span-3 flex flex-col justify-between gap-2 sm:gap-4">
                 <div class="flex justify-between gap-2 pb-2">
                     <div style="max-width: 60%">
-                        <x-font.card-caption>{{ __('Difficulty prediction') }}</x-font.card-caption>
+                        <x-font.card-name>{{ __('Difficulty prediction') }}</x-font.card-name>
                         <span
                             class="text-2xl xs:text-4xl lg:text-5xl font-black {{ $difficultyData['prediction'] > 0 ? 'text-green-500' : 'text-red-600 dark:text-red-400' }}">
                             {{ $difficultyData['prediction'] > 0 ? '+' : '' }}{{ $difficultyData['prediction'] }}%
@@ -68,7 +67,7 @@ axios.get('{{ route('metrics.network.get_difficulty', ['coin' => strtolower($coi
 
                     <div class="text-right flex-1 flex flex-col justify-between">
                         <div>
-                            <x-font.card-caption>{{ __('Blocks before recalculation') }}</x-font.card-caption>
+                            <x-font.card-name>{{ __('Blocks before recalculation') }}</x-font.card-name>
                             <div class="flex items-baseline justify-end gap-1">
                                 <span class="xs:text-lg sm:text-xl font-bold text-slate-800 dark:text-slate-200">
                                     {{ $difficultyData['lastDifficulty']->need_blocks }}
@@ -99,7 +98,7 @@ axios.get('{{ route('metrics.network.get_difficulty', ['coin' => strtolower($coi
                         <span>{{ round($progressPercent) }}%</span>
                     </div>
                 </div>
-            </div>
+            </x-block.big-card>
         @endif
     </div>
 </div>

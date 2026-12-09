@@ -1,6 +1,5 @@
 @php
     $types = [
-        ['name' => 'Blog article', 'slug' => 'blog-article'],
         ['name' => 'Article', 'slug' => 'article'],
         ['name' => 'Post', 'slug' => 'post'],
         ['name' => 'Message', 'slug' => 'message'],

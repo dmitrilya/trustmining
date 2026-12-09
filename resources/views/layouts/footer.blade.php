@@ -64,7 +64,7 @@
                             'bg-slate-100 hover:bg-slate-200 text-slate-800 dark:bg-slate-950 dark:hover:bg-slate-900 dark:text-slate-200': theme !=
                                 'light'
                         }"
-                        class="p-1.5 rounded-l-md border border-r-0 border-slate-300 dark:border-slate-700 text-xxs font-semibold"
+                        class="p-1.5 rounded-l-xl border border-r-0 border-slate-300 dark:border-slate-700 text-xxs font-semibold"
                         @click="if (theme != 'light') {
                     theme = 'light';
                     axios.get('{{ route('change-theme', ['theme' => 'light']) }}');
@@ -83,7 +83,7 @@
                             'bg-slate-100 hover:bg-slate-200 text-slate-800 dark:bg-slate-950 dark:hover:bg-slate-900 dark:text-slate-200': theme !=
                                 'dark'
                         }"
-                        class="p-1.5 rounded-r-md border border-l-0 border-slate-300 dark:border-slate-700 text-xxs font-semibold"
+                        class="p-1.5 rounded-r-xl border border-l-0 border-slate-300 dark:border-slate-700 text-xxs font-semibold"
                         @click="if (theme != 'dark') {
                     theme = 'dark';
                     axios.get('{{ route('change-theme', ['theme' => 'dark']) }}');
@@ -101,7 +101,7 @@
 
             <div class="order-1 col-span-2 grid gap-4 sm:gap-6 grid-cols-1 xs:grid-cols-2 md:grid-cols-3">
                 <div class="space-y-2 order-1">
-                    <x-font.card-caption>{{ __('To the buyer') }}</x-font.card-caption>
+                    <x-font.card-name>{{ __('To the buyer') }}</x-font.card-name>
                     {{-- <a class="block w-max under text-sm text-slate-800 dark:text-slate-200"
                     href="{{ route('companies') }}">{{ __('Companies') }}</a> --}}
                     <a class="block w-max under text-sm text-slate-800 dark:text-slate-200"
@@ -131,7 +131,7 @@
                 </div>
 
                 <div class="space-y-2 order-3 md:order-2">
-                    <x-font.card-caption>{{ __('To the seller') }}</x-font.card-caption>
+                    <x-font.card-name>{{ __('To the seller') }}</x-font.card-name>
                     <a class="block w-max under text-sm text-slate-800 dark:text-slate-200"
                         href="{{ route('support', ['tab' => 'chat']) }}">{{ __('Write to support') }}</a>
                     <a class="block w-max under text-sm text-slate-800 dark:text-slate-200" href="{{ route('api.doc') }}">{{ __('API') }}</a>
@@ -156,8 +156,6 @@
                     <a class="block w-max under text-sm text-slate-800 dark:text-slate-200" href="{{ route('metrics') }}">{{ __('Metrics') }}</a>
                     <a class="block w-max under text-sm text-slate-800 dark:text-slate-200"
                         href="{{ route('hashrate-converter') }}">{{ __('Hashrate converter') }}</a>
-                    {{-- <a class="block w-max under text-sm text-slate-800 dark:text-slate-200"
-                    href="{{ route('blog') }}">{{ __('Blog') }}</a> --}}
                     <a class="block w-max under text-sm text-slate-800 dark:text-slate-200" href="{{ route('insight.index') }}">TM
                         Insight</a>
                     <a class="block w-max under text-sm text-slate-800 dark:text-slate-200" href="{{ route('forum') }}">{{ __('Forum') }}</a>

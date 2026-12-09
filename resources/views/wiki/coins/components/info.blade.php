@@ -1,4 +1,4 @@
-<div class="border border-slate-300 dark:border-slate-700 rounded-xl shadow-lg shadow-logo-color p-2 sm:p-4 lg:p-6 mb-2 sm:mb-4">
+<div class="border border-slate-300 dark:border-slate-700 rounded-2xl shadow-lg shadow-logo-color p-2 sm:p-4 lg:p-6 mb-2 sm:mb-4">
     <div class="flex justify-between mb-2 sm:mb-4">
         <div class="flex items-center">
             <img src="{{ Storage::url('coins/64/' . $coin->abbreviation . '.webp') }}" alt="{{ $coin->name }} icon"
@@ -13,7 +13,7 @@
 
         @if ($hashrate)
             <div class="text-right">
-                <x-font.card-caption>{{ __('Current hashrate') }}</x-font.card-caption>
+                <x-font.card-name>{{ __('Current hashrate') }}</x-font.card-name>
                 <div class="text-base xs:text-lg sm:text-xl lg:text-2xl font-black text-slate-800 dark:text-slate-200">
                     {{ number_format($hashrate) }} <span class="text-xs font-medium text-slate-500">{{ $measurement }}/s</span>
                 </div>

@@ -12,7 +12,7 @@
             </div>
         @else
             <div
-                class="w-full h-full bg-white/40 dark:bg-slate-900/40 border border-slate-300 dark:border-slate-700 rounded-xl shadow-lg shadow-logo-color">
+                class="w-full h-full bg-white/40 dark:bg-slate-900/40 border border-slate-300 dark:border-slate-700 rounded-2xl shadow-lg shadow-logo-color">
                 <form action="{{ route('forum.question.store') }}" method="POST" x-data="{ theme: `{{ old('theme') }}`, text: `{{ old('text') }}`, range: null, link_text: null, link_url: null }"
                     @submit.prevent="if (theme.length > 64) return window.pushToastAlert('{{ __('The maximum theme length is 64 characters') }}', 'error');
                         if (text.length > 3000) return window.pushToastAlert('{{ __('The maximum question length is 3000 characters.') }}', 'error'); $el.submit()"
@@ -26,7 +26,7 @@
                         <x-inputs.input-error :messages="$errors->get('theme')" />
                     </div>
 
-                    <div class="px-4 py-2 mt-6 bg-white dark:bg-slate-950 rounded-t-lg">
+                    <div class="px-4 py-2 mt-6 bg-white dark:bg-slate-950 rounded-t-2xl">
                         <input type="hidden" name="text" :value="text">
                         <pre required id="text" aria-placeholder="{{ __('Your question...') }}" x-ref="question" contenteditable="true"
                             class="cursor-text whitespace-normal resize-none w-full px-0 text-slate-800 dark:text-slate-200 bg-white border-0 dark:bg-slate-950 focus:ring-0 focus-visible:ring-0 focus-visible:outline-none dark:placeholder-slate-400"
@@ -38,7 +38,7 @@
                     <div class="flex items-center justify-between px-3 py-2 border-t dark:border-slate-700" x-data="{ images: 0, files: 0 }">
                         <div class="flex ps-0 space-x-1">
                             <label for="input-file-question"
-                                class="inline-flex justify-center items-center p-2 text-slate-600 rounded-md cursor-pointer hover:text-slate-800 hover:bg-slate-100 dark:text-slate-400 dark:hover:text-slate-200 dark:hover:bg-slate-700">
+                                class="inline-flex justify-center items-center p-2 text-slate-600 rounded-2xl cursor-pointer hover:text-slate-800 hover:bg-slate-100 dark:text-slate-400 dark:hover:text-slate-200 dark:hover:bg-slate-700">
                                 <input id="input-file-question" name="files[]" class="hidden" type="file" accept=".pdf,.doc,.docx,.txt" multiple
                                     @change="if ($el.files.length > 3) {$el.value=null;return pushToastAlert('{{ __('validation.max.array', ['max' => 3]) }}', 'error')};files = $el.files.length">
                                 <svg class="w-4 h-4" aria-hidden="true" fill="none" viewBox="0 0 12 20">
@@ -49,7 +49,7 @@
                             </label>
 
                             <label for="input-image-question"
-                                class="inline-flex justify-center items-center p-2 text-slate-600 rounded-md cursor-pointer hover:text-slate-800 hover:bg-slate-100 dark:text-slate-400 dark:hover:text-slate-200 dark:hover:bg-slate-700">
+                                class="inline-flex justify-center items-center p-2 text-slate-600 rounded-2xl cursor-pointer hover:text-slate-800 hover:bg-slate-100 dark:text-slate-400 dark:hover:text-slate-200 dark:hover:bg-slate-700">
                                 <input id="input-image-question" name="images[]" class="hidden" type="file" accept=".png,.jpg,.jpeg,.webp" multiple
                                     @change="if ($el.files.length > 5) {$el.value=null;return pushToastAlert('{{ __('validation.max.array', ['max' => 5]) }}', 'error')};images = $el.files.length">
                                 <svg class="w-4 h-4" aria-hidden="true" fill="currentColor" viewBox="0 0 20 18">
@@ -61,7 +61,7 @@
 
                             <div @click="$dispatch('open-modal', 'create-question-link');link_text = prepareLink(range, $refs.question)"
                                 aria-label="Create hyperlink"
-                                class="inline-flex justify-center items-center p-1 text-slate-600 rounded-md cursor-pointer hover:text-slate-800 hover:bg-slate-100 dark:text-slate-400 dark:hover:text-slate-200 dark:hover:bg-slate-700">
+                                class="inline-flex justify-center items-center p-1 text-slate-600 rounded-2xl cursor-pointer hover:text-slate-800 hover:bg-slate-100 dark:text-slate-400 dark:hover:text-slate-200 dark:hover:bg-slate-700">
                                 <svg class="w-5 h-5" aria-hidden="true" width="24" height="24" fill="none" viewBox="0 0 24 24">
                                     <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                                         d="M13.213 9.787a3.391 3.391 0 0 0-4.795 0l-3.425 3.426a3.39 3.39 0 0 0 4.795 4.794l.321-.304m-.321-4.49a3.39 3.39 0 0 0 4.795 0l3.424-3.426a3.39 3.39 0 0 0-4.794-4.795l-1.028.961" />
@@ -106,7 +106,7 @@
                             <x-dropdown align="bottom" width="auto">
                                 <x-slot name="trigger">
                                     <button type="button" data-dropdown-placement="top"
-                                        class="inline-flex justify-center items-center p-2 text-slate-600 rounded-md cursor-pointer hover:text-slate-800 hover:bg-slate-100 dark:text-slate-400 dark:hover:text-slate-200 dark:hover:bg-slate-700">
+                                        class="inline-flex justify-center items-center p-2 text-slate-600 rounded-2xl cursor-pointer hover:text-slate-800 hover:bg-slate-100 dark:text-slate-400 dark:hover:text-slate-200 dark:hover:bg-slate-700">
                                         <span>&#128516</span>
                                         <span class="sr-only">Add emoji</span>
                                     </button>
@@ -131,7 +131,7 @@
                         </div>
 
                         <button type="submit" id="send_button" @click="$el.classList.add('hidden')"
-                            class="inline-flex items-center py-2.5 px-4 text-xs text-center text-white bg-indigo-600 rounded-lg focus:ring-2 focus:ring-indigo-200 dark:focus:ring-indigo-700 hover:bg-indigo-700">
+                            class="inline-flex items-center py-2.5 px-4 text-xs text-center text-white bg-indigo-600 rounded-2xl focus:ring-2 focus:ring-indigo-200 dark:focus:ring-indigo-700 hover:bg-indigo-700">
                             {{ __('Send') }}
                         </button>
                     </div>

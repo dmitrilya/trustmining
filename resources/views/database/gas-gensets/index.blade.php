@@ -4,8 +4,7 @@
             <x-breadcrumbs.breadcrumb position="1" :name="__('Gas generators')" />
         </x-breadcrumbs.breadcrumbs>
 
-        <div class="bg-white/40 dark:bg-slate-900/40 border border-slate-300 dark:border-slate-700 overflow-hidden shadow shadow-logo-color rounded-xl p-2 sm:p-4 md:p-6"
-            x-data="{ search: '' }">
+        <x-block.big-card x-data="{ search: '' }">
             <div class="relative z-0 sm:max-w-xs group mb-6 ml-auto">
                 <input type="text" id="gpu-brand_input" placeholder=" " @input="search = $el.value" autocomplete="off" :value="search"
                     class="block py-2.5 px-0 w-full text-sm text-slate-800 bg-transparent border-0 border-b-2 border-slate-300 appearance-none dark:text-slate-200 dark:border-slate-700 dark:focus:border-indigo-500 focus:outline-none focus:ring-0 focus:border-indigo-500 peer" />
@@ -22,7 +21,7 @@
                 @foreach ($brands as $brand)
                     <a x-data="{ name: '{{ $brand->name }}'.toLowerCase() }" x-show="name.includes(search.toLowerCase())"
                         href="{{ route('database.gas-gensets.brand', ['gpuBrand' => $brand->slug]) }}"
-                        class="flex items-center px-2 sm:px-3 py-1 sm:py-2 group hover:bg-slate-200 dark:hover:bg-slate-800 rounded-md">
+                        class="flex items-center px-2 sm:px-3 py-1 sm:py-2 group hover:bg-slate-200 dark:hover:bg-slate-800 rounded-2xl">
                         {{-- <img src="{{ Storage::url('public/brands/' . $brand->name . '.webp') }}"
                             alt="{{ $brand->name }}" class="w-5 sm:w-7 mr-2"> --}}
                         <h5
@@ -32,25 +31,24 @@
                     </a>
                 @endforeach
             </div>
-        </div>
+        </x-block.big-card>
 
-        <div class="mt-4 sm:mt-6 bg-white/40 dark:bg-slate-900/40 border border-slate-300 dark:border-slate-700 overflow-hidden shadow shadow-logo-color rounded-xl p-2 sm:p-4 md:p-6"
-            x-data="{
-                models: {{ $brands->pluck('gpuModels')->flatten() }},
-                search: null,
-                sortAsc: false,
-                sortCol: null,
-                sort(col, asc = true) {
-                    if (this.sortCol === col) this.sortAsc = !this.sortAsc;
-                    else this.sortAsc = asc;
-                    this.sortCol = col;
-                    this.models.sort((a, b) => {
-                        if (a[this.sortCol] < b[this.sortCol]) return this.sortAsc ? 1 : -1;
-                        if (a[this.sortCol] > b[this.sortCol]) return this.sortAsc ? -1 : 1;
-                        return 0;
-                    });
-                },
-            }">
+        <x-block.big-card class="mt-4 sm:mt-6" x-data="{
+            models: {{ $brands->pluck('gpuModels')->flatten() }},
+            search: null,
+            sortAsc: false,
+            sortCol: null,
+            sort(col, asc = true) {
+                if (this.sortCol === col) this.sortAsc = !this.sortAsc;
+                else this.sortAsc = asc;
+                this.sortCol = col;
+                this.models.sort((a, b) => {
+                    if (a[this.sortCol] < b[this.sortCol]) return this.sortAsc ? 1 : -1;
+                    if (a[this.sortCol] > b[this.sortCol]) return this.sortAsc ? -1 : 1;
+                    return 0;
+                });
+            },
+        }">
             <div class="relative z-0 group ml-auto my-6">
                 <input type="text" id="gpu-model_input" placeholder=" " x-model="search" autocomplete="off"
                     class="py-2.5 px-0 w-full max-w-56 text-sm text-slate-800 bg-transparent border-0 border-b-2 border-slate-300 appearance-none dark:text-slate-200 dark:border-slate-700 dark:focus:border-indigo-500 focus:outline-none focus:ring-0 focus:border-indigo-500 peer" />
@@ -104,7 +102,7 @@
 
             <template x-for="model in models" :key="model.id">
                 <a :href="'/gas-gensets/' + model.brand_slug + '/' + model.slug"
-                    class="py-1 sm:py-2 group rounded-md grid grid-cols-4 gap-1 xs:gap-2 items-center">
+                    class="py-1 sm:py-2 group rounded-2xl grid grid-cols-4 gap-1 xs:gap-2 items-center">
                     <div class="text-slate-600 dark:text-slate-400 text-xxs sm:text-xs group-hover:text-slate-800 dark:group-hover:text-slate-200"
                         x-text="model.brand_name"></div>
                     <h5 class="font-semibold text-slate-600 dark:text-slate-400 text-xxs sm:text-xs group-hover:text-slate-800 dark:group-hover:text-slate-200"
@@ -116,7 +114,7 @@
                         x-text="Math.round(model.fuel_consumption) + ' {{ __('m³/h') }}'"></div>
                 </a>
             </template>
-        </div>
+        </x-block.big-card>
 
         @foreach ($brand->gpuModels as $gpuModel)
             <a href="{{ route('database.gas-gensets.model', ['gpuBrand' => $brand->slug, 'gpuModel' => $gpuModel->slug]) }}"></a>

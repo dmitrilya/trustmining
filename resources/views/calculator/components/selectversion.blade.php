@@ -60,7 +60,7 @@
                         @input.debounce.1000ms="search = $el.value;selectedModel = null;selectedVersion = null;version = null"
                         class="block py-2.5 px-0 w-full text-sm xs:text-base text-slate-800 bg-transparent border-0 appearance-none dark:text-slate-200 focus:outline-none focus:ring-0 peer" />
 
-                    <button type="button" aria-label="Clear" class="ml-4 flex h-4 w-4 items-center justify-center rounded-md text-slate-500"
+                    <button type="button" aria-label="Clear" class="ml-4 flex h-4 w-4 items-center justify-center rounded-2xl text-slate-500"
                         @click.debounce.10ms="search = '';selectedModel = null;selectedVersion = null;version = null;$el.previousElementSibling.focus()">
                         <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true">
                             <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
@@ -76,7 +76,7 @@
 
             <template x-if="openModel">
                 <ul role="listbox"
-                    class="overflow-y-auto absolute z-10 mt-1 max-h-56 w-full overflow-auto rounded-md bg-white dark:bg-slate-900 text-base text-slate-800 dark:text-slate-200 shadow-lg shadow-logo-color ring-1 ring-slate-300 dark:ring-slate-700 focus:outline-none sm:text-sm">
+                    class="overflow-y-auto absolute z-10 mt-1 max-h-56 w-full overflow-auto rounded-2xl bg-white dark:bg-slate-900 text-base text-slate-800 dark:text-slate-200 shadow-lg shadow-logo-color ring-1 ring-slate-300 dark:ring-slate-700 focus:outline-none sm:text-sm">
                     <template x-for="asicModel in filteredModels" :key="asicModel.i">
                         <li @click.debounce.10ms="selectModel(asicModel)" role="option"
                             class="cursor-pointer relative select-none py-2 pl-3 pr-9 hover:bg-indigo-600 hover:text-slate-200">
@@ -102,7 +102,7 @@
 
                 <div class="relative mt-1" @click.away="openVersion = false">
                     <button type="button" @click="openVersion = !openVersion"
-                        class="h-9 flex items-center justify-between w-full bg-white/40 dark:bg-slate-900/40 border-0 ring-1 ring-inset ring-slate-300 dark:ring-slate-700 focus:ring-indigo-500 dark:focus:ring-emerald-500/50 focus:outline-none py-1.5 px-3 rounded-lg text-left text-slate-800 dark:text-slate-200 shadow shadow-logo-color">
+                        class="h-9 flex items-center justify-between w-full bg-white/40 dark:bg-slate-900/40 border-0 ring-1 ring-inset ring-slate-300 dark:ring-slate-700 focus:ring-indigo-500 dark:focus:ring-emerald-500/50 focus:outline-none py-1.5 px-3 rounded-2xl text-left text-slate-800 dark:text-slate-200 shadow shadow-logo-color">
                         <span class="block truncate" x-text="selectedVersion ? `${selectedVersion.h} ${selectedVersion.m}/s` : ''"></span>
 
                         <span class="absolute inset-y-0 right-0 flex items-center pr-2">
@@ -115,7 +115,7 @@
 
                     <template x-if="openVersion">
                         <ul
-                            class="absolute z-10 mt-1 max-h-56 w-full overflow-auto rounded-md bg-white dark:bg-slate-900 text-base text-slate-800 dark:text-slate-200 shadow-lg">
+                            class="absolute z-10 mt-1 max-h-56 w-full overflow-auto rounded-2xl bg-white dark:bg-slate-900 text-base text-slate-800 dark:text-slate-200 shadow-lg">
                             <template x-for="asicVersion in selectedModel.v" :key="asicVersion.i">
                                 <li @click.debounce.10ms="selectVersion(asicVersion)"
                                     class="relative select-none py-2 pl-3 pr-9 hover:bg-indigo-600 hover:text-slate-200">

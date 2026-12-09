@@ -19,7 +19,7 @@
                 image: false,
             }" @endif>
             <div @if ($isOwnReview) x-show="!isEditing" @endif
-                class="flex flex-col w-full leading-1.5 p-2 sm:p-4 border border-slate-300 dark:border-slate-700 bg-white/40 dark:bg-slate-900/40 rounded-xl">
+                class="flex flex-col w-full leading-1.5 p-2 sm:p-4 border border-slate-300 dark:border-slate-700 bg-white/40 dark:bg-slate-900/40 rounded-2xl">
                 <div class="flex justify-between mb-2">
                     <div class="text-base font-semibold text-slate-800 dark:text-slate-200">
                         {{ $review->user->name }}
@@ -57,8 +57,8 @@
                                 pushToastAlert(r.data.message, 'error');
                             }
                         }).catch(e => pushToastAlert(e.response?.data?.message || 'Error', 'error'))"
-                    class="w-full border border-slate-300 rounded-xl bg-slate-50 dark:bg-slate-900 dark:border-slate-700" enctype="multipart/form-data">
-                    <div class="px-4 py-2 bg-white rounded-t-xl dark:bg-slate-950">
+                    class="w-full border border-slate-300 rounded-2xl bg-slate-50 dark:bg-slate-900 dark:border-slate-700" enctype="multipart/form-data">
+                    <div class="px-4 py-2 bg-white rounded-t-2xl dark:bg-slate-950">
                         <label for="review-{{ $review->id }}" class="sr-only">Your review</label>
                         <textarea id="review-{{ $review->id }}" rows="4" name="review"
                             class="resize-none w-full px-0 text-sm text-slate-800 bg-white border-0 dark:bg-slate-950 focus:ring-0 dark:text-slate-200 dark:placeholder-slate-400"
@@ -68,7 +68,7 @@
                     <div class="flex items-center justify-between p-2 border-t dark:border-slate-700">
                         <div class="flex ps-0 space-x-1 items-center">
                             <label :for="'input-doc-' + {{ $review->id }}" :class="document ? 'text-indigo-500' : 'text-slate-500'"
-                                class="inline-flex justify-center items-center p-1 xs:p-2 rounded-md cursor-pointer hover:text-slate-800 hover:bg-slate-100 dark:text-slate-400 dark:hover:text-slate-200 dark:hover:bg-slate-700">
+                                class="inline-flex justify-center items-center p-1 xs:p-2 rounded-2xl cursor-pointer hover:text-slate-800 hover:bg-slate-100 dark:text-slate-400 dark:hover:text-slate-200 dark:hover:bg-slate-700">
                                 <input :id="'input-doc-' + {{ $review->id }}" name="document" class="hidden" type="file" accept=".pdf,.doc,.docx"
                                     @change="document = true">
                                 <svg class="w-4 h-4" aria-hidden="true" fill="none" viewBox="0 0 12 20">
@@ -78,7 +78,7 @@
                             </label>
 
                             <label :for="'input-img-' + {{ $review->id }}" :class="image ? 'text-indigo-500' : 'text-slate-500'"
-                                class="inline-flex justify-center items-center p-1 xs:p-2 text-slate-600 rounded-md cursor-pointer hover:text-slate-800 hover:bg-slate-100 dark:text-slate-400 dark:hover:text-slate-200 dark:hover:bg-slate-700">
+                                class="inline-flex justify-center items-center p-1 xs:p-2 text-slate-600 rounded-2xl cursor-pointer hover:text-slate-800 hover:bg-slate-100 dark:text-slate-400 dark:hover:text-slate-200 dark:hover:bg-slate-700">
                                 <input :id="'input-img-' + {{ $review->id }}" name="image" class="hidden" type="file" accept=".png,.jpg,.jpeg,.webp"
                                     @change="image = true">
                                 <svg class="w-4 h-4" aria-hidden="true" fill="currentColor" viewBox="0 0 20 18">
@@ -113,7 +113,7 @@
                             </button>
 
                             <button type="submit"
-                                class="inline-flex items-center p-1.5 xs:py-2.5 xs:px-4 text-xs text-center text-white bg-indigo-600 rounded-full xs:rounded-lg focus:ring-2 focus:ring-indigo-200 dark:focus:ring-indigo-700 hover:bg-indigo-700">
+                                class="inline-flex items-center p-1.5 xs:py-2.5 xs:px-4 text-xs text-center text-white bg-indigo-600 rounded-full xs:rounded-2xl focus:ring-2 focus:ring-indigo-200 dark:focus:ring-indigo-700 hover:bg-indigo-700">
                                 <span class="hidden xs:block">{{ __('Save') }}</span>
                                 <span class="xs:hidden">
                                     <svg xmlns="http://w3.org" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor"
@@ -135,7 +135,7 @@
                 <x-dropdown align="right" width="48">
                     <x-slot name="trigger">
                         <button type="button"
-                            class="ml-2 sm:ml-3 inline-flex self-center items-center p-2 text-sm text-center rounded-xl text-slate-800 dark:text-slate-200 bg-slate-100 dark:bg-slate-900 border border-slate-300 dark:border-slate-700 hover:bg-white dark:hover:bg-slate-950 focus:ring-2 focus:ring-slate-300 dark:focus:ring-slate-700 focus:outline-none">
+                            class="ml-2 sm:ml-3 inline-flex self-center items-center p-2 text-sm text-center rounded-2xl text-slate-800 dark:text-slate-200 bg-slate-100 dark:bg-slate-900 border border-slate-300 dark:border-slate-700 hover:bg-white dark:hover:bg-slate-950 focus:ring-2 focus:ring-slate-300 dark:focus:ring-slate-700 focus:outline-none">
                             <svg class="w-4 h-4 text-slate-600 dark:text-slate-400" aria-hidden="true" fill="currentColor" viewBox="0 0 4 15">
                                 <path
                                     d="M3.5 1.5a1.5 1.5 0 1 1-3 0 1.5 1.5 0 0 1 3 0Zm0 6.041a1.5 1.5 0 1 1-3 0 1.5 1.5 0 0 1 3 0Zm0 5.959a1.5 1.5 0 1 1-3 0 1.5 1.5 0 0 1 3 0Z" />

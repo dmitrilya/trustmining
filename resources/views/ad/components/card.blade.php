@@ -1,10 +1,9 @@
-<div class="card relative sm:max-w-md h-full bg-white/40 dark:bg-slate-900/40 border border-slate-300 dark:border-slate-700 overflow-hidden rounded-xl flex flex-col offer-card"
-    x-data="{
-        hidden: {{ $ad->hidden ? 'true' : 'false' }},
-        toggle() {
-            toggleHidden({{ $ad->id }}).then(r => this.hidden = r ? !this.hidden : this.hidden);
-        }
-    }">
+<x-block.card class="card offer-card flex flex-col p-0! h-full" x-data="{
+    hidden: {{ $ad->hidden ? 'true' : 'false' }},
+    toggle() {
+        toggleHidden({{ $ad->id }}).then(r => this.hidden = r ? !this.hidden : this.hidden);
+    }
+}">
     @php
         $preview = explode('.', $ad->preview);
         $baseName = preg_replace('/_[0-9]+$/', '', $preview[0]);
@@ -32,25 +31,25 @@
         @if ($owner)
             <div class="mt-2 absolute z-10 left-0 top-4">
                 <div x-show="hidden" style="display: none"
-                    class="w-max cursor-default items-center px-1 py-0.5 bg-slate-800 dark:bg-slate-700 opacity-50 border border-red-500 rounded-r-md text-xxs text-white uppercase">
+                    class="w-max cursor-default items-center px-1 py-0.5 bg-slate-800 dark:bg-slate-700 opacity-50 border border-red-500 rounded-r-2xl text-xxs text-white uppercase">
                     {{ __('Hidden') }}
                 </div>
 
                 @if ($ad->last_moderation_status == 1)
                     <div
-                        class="mt-1.5 w-max cursor-default items-center px-1 py-0.5 bg-slate-800 dark:bg-slate-700 opacity-50 border border-red-500 rounded-r-md text-xxs text-white uppercase">
+                        class="mt-1.5 w-max cursor-default items-center px-1 py-0.5 bg-slate-800 dark:bg-slate-700 opacity-50 border border-red-500 rounded-r-2xl text-xxs text-white uppercase">
                         {{ __('Is under moderation') }}
                     </div>
                 @elseif ($ad->last_moderation_status == 3)
                     <div
-                        class="mt-1.5 w-max cursor-default items-center px-1 py-0.5 bg-red-500/10 border border-red-500 rounded-r-md text-xxs text-white uppercase">
+                        class="mt-1.5 w-max cursor-default items-center px-1 py-0.5 bg-red-500/10 border border-red-500 rounded-r-2xl text-xxs text-white uppercase">
                         {{ __('Rejected') }}
                     </div>
                 @endif
             </div>
         @endif
 
-        <div class="w-full aspect-4/3 overflow-hidden rounded-xl flex justify-center items-center">
+        <div class="w-full aspect-4/3 overflow-hidden rounded-2xl flex justify-center items-center">
             <a class="block w-full h-full" draggable="false" href="{{ $href }}" x-data="{ shown: false }" x-intersect.once.margin.300px="shown = true"
                 aria-label="{{ $ad->asic_model_name . ' ' . $ad->asic_version_hashrate . $ad->asic_version_measurement }} offer">
                 <template x-if="shown">
@@ -128,7 +127,7 @@
                                     <div class="flex flex-wrap gap-0.5 sm:gap-1 mt-2">
                                         @foreach ($value as $item)
                                             <div
-                                                class="cursor-pointer px-1 py-0.5 xs:px-2 xs:py-1 rounded-md bg-indigo-600 hover:bg-indigo-500 dark:hover:bg-slate-800 text-white text-xxs xs:text-xs">
+                                                class="cursor-pointer px-1 py-0.5 xs:px-2 xs:py-1 rounded-2xl bg-indigo-600 hover:bg-indigo-500 dark:hover:bg-slate-800 text-white text-xxs xs:text-xs">
                                                 {{ $item }}
                                             </div>
                                         @endforeach
@@ -168,4 +167,4 @@
             </div>
         </div>
     </div>
-</div>
+</x-block.card>

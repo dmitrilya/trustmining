@@ -1,7 +1,7 @@
 @auth
     @if (!auth()->user()->tg_id)
         <div x-data="tgAuth('{{ config('services.tgbot.id') }}')" class="relative min-h-10 flex justify-center">
-            <div x-show="tgTimeout && !tgWidgetLoaded" x-transition class="text-center p-3 bg-amber-500/10 border border-amber-500/30 rounded-xl max-w-xs" x-cloak>
+            <div x-show="tgTimeout && !tgWidgetLoaded" x-transition class="text-center p-3 bg-amber-500/10 border border-amber-500/30 rounded-2xl max-w-xs" x-cloak>
                 <p class="text-xs text-amber-600 dark:text-amber-400">
                     ⚠️ <strong>{{ __('Attention') }}:</strong>
                     {{ __('To authorize via Telegram in the Russian Federation, you must enable') }}

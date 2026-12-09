@@ -29,7 +29,7 @@
                 <span class="text-xxs mb-2 w-max font-bold text-slate-600 dark:text-slate-400 uppercase">{{ __('Average price') }}</span>
                 <div class="w-0.5 h-2 bg-slate-300"></div>
                 <div class="absolute bottom-full mb-2 left-1/2 -translate-x-1/2 hidden group-hover:block z-10">
-                    <div class="bg-slate-800 text-white text-xs rounded-md py-1 px-2 whitespace-nowrap">
+                    <div class="bg-slate-800 text-white text-xs rounded-2xl py-1 px-2 whitespace-nowrap">
                         <span x-text="avg.toLocaleString()"></span>
                     </div>
                 </div>
@@ -40,7 +40,7 @@
             <div class="group relative cursor-pointer">
                 <div class="w-0.5 h-2 bg-red-500"></div>
                 <div class="absolute bottom-full mb-2 left-1/2 -translate-x-1/2 hidden group-hover:block z-10">
-                    <div class="bg-slate-800 text-white text-xs rounded-md py-1 px-2 whitespace-nowrap">
+                    <div class="bg-slate-800 text-white text-xs rounded-2xl py-1 px-2 whitespace-nowrap">
                         <span x-text="lower_bound.toLocaleString()"></span>
                     </div>
                 </div>
@@ -51,7 +51,7 @@
             <div class="group relative cursor-pointer">
                 <div class="w-0.5 h-2 bg-red-500"></div>
                 <div class="absolute bottom-full mb-2 left-1/2 -translate-x-1/2 hidden group-hover:block z-10">
-                    <div class="bg-slate-800 text-white text-xs rounded-md py-1 px-2 whitespace-nowrap">
+                    <div class="bg-slate-800 text-white text-xs rounded-2xl py-1 px-2 whitespace-nowrap">
                         <span x-text="upper_bound.toLocaleString()"></span>
                     </div>
                 </div>
@@ -64,7 +64,7 @@
                     :class="price > upper_bound || price < lower_bound ? 'bg-red-500' : 'bg-transparent'">
                 </div>
                 <div class="absolute bottom-full mb-2 left-1/2 -translate-x-1/2 hidden group-hover:block z-10">
-                    <div class="bg-slate-800 text-white text-xs rounded-md py-1 px-2 whitespace-nowrap">
+                    <div class="bg-slate-800 text-white text-xs rounded-2xl py-1 px-2 whitespace-nowrap">
                         <span x-text="price.toLocaleString()"></span>
                     </div>
                 </div>

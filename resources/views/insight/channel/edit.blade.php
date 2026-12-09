@@ -1,5 +1,5 @@
 <x-insight-layout :title="__('meta.insight.channel.edit.title')" :description="__('meta.insight.channel.edit.description')" :header="__('meta.insight.channel.edit.header')" noindex="true">
-    <div class="p-2 sm:p-4 lg:p-6 bg-white/40 dark:bg-slate-900/40 border border-slate-300 dark:border-slate-700 shadow shadow-logo-color rounded-xl">
+    <x-block.big-card>
         <form method="POST" class="flex flex-col gap-2 sm:gap-4 lg:gap-6" enctype=multipart/form-data x-data="{ validation: [], loading: false }"
             action="{{ route('insight.channel.update', ['channel' => $channel->slug]) }}"
             @submit.prevent="if (Object.keys(validation).length > 0) {
@@ -73,5 +73,5 @@
 
             <x-buttons.primary-button class="block ml-auto" ::disabled="loading" ::class="loading ? 'opacity-50 cursor-progress' : ''">{{ __('Save') }}</x-buttons.primary-button>
         </form>
-    </div>
+    </x-block.big-card>
 </x-insight-layout>

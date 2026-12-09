@@ -1,19 +1,18 @@
 <x-app-layout noindex="true" :title='__("errors.default.$code.title")'>
     <x-block.base-container>
-        <div
-            class="bg-white/40 dark:bg-slate-900/40 border border-slate-300 dark:border-slate-700 overflow-hidden shadow shadow-logo-color rounded-xl p-2 sm:p-4 md:p-6 lg:p-14">
-            <div class="mx-auto md:grid md:grid-cols-12 md:grid-rows-[auto,auto,1fr] md:gap-x-8 offer-card">
-                <div class="md:col-span-5">
+        <x-block.big-card>
+            <div class="mx-auto md:grid md:grid-cols-12 md:grid-rows-[auto,auto,1fr] md:gap-x-4 lg:gap-x-6 offer-card">
+                <div class="md:col-span-5 md:border-r border-slate-300 dark:border-slate-700 md:pr-4 lg:pr-6">
                     <div class="h-full flex flex-col justify-between">
                         <div class="flex gap-2" x-data="{ active: 0 }">
                             <div class="min-w-16 w-16 flex flex-col gap-2">
-                                <div class="w-full aspect-4/3 rounded-lg cursor-pointer transition ring-2 ring-indigo-500">
+                                <div class="w-full aspect-4/3 rounded-2xl cursor-pointer transition ring-2 ring-indigo-500">
                                     <img src="/img/errors/{{ $code }}.webp" alt="error {{ $code }}"
-                                        class="w-full h-full rounded-lg object-cover">
+                                        class="w-full h-full rounded-2xl object-cover">
                                 </div>
                             </div>
 
-                            <div class="relative w-full aspect-4/3 rounded-lg overflow-hidden bg-slate-100">
+                            <div class="relative w-full aspect-4/3 rounded-2xl overflow-hidden bg-slate-100">
                                 <div class="absolute inset-0">
                                     <img src="/img/errors/{{ $code }}.webp" alt="error {{ $code }}" class="w-full h-full object-cover">
                                 </div>
@@ -31,7 +30,7 @@
                     </div>
                 </div>
 
-                <div class="mt-4 sm:mt-8 md:mt-0 md:col-span-7 md:border-l border-slate-300 dark:border-slate-700 md:pl-8">
+                <div class="mt-4 sm:mt-8 md:mt-0 md:col-span-7">
                     <div class="flex items-start justify-between">
                         <h1 itemprop="name" class="text-xl font-bold tracking-tight text-slate-800 dark:text-slate-200 sm:text-2xl md:text-3xl">
                             {{ __("errors.default.$code.name") }}
@@ -70,7 +69,7 @@
                     class="mb-6 sm:mb-8 lg:mb-10 text-xs sm:text-sm text-center text-slate-600 border-b border-slate-300 dark:text-slate-400 dark:border-slate-700">
                     <ul class="flex flex-wrap -mb-px">
                         <li class="mr-0.5 sm:mr-2">
-                            <button class="inline-block p-1 xs:p-2 sm:p-3 lg:p-4 border-b-2 rounded-t-lg" @click="selectedTab = 'description'"
+                            <button class="inline-block p-1 xs:p-2 sm:p-3 lg:p-4 border-b-2 rounded-t-2xl" @click="selectedTab = 'description'"
                                 :class="{
                                     'border-transparent hover:text-slate-800 dark:hover:text-slate-200 hover:border-slate-400 dark:hover:border-slate-600': 'description' !=
                                         selectedTab,
@@ -81,7 +80,7 @@
                             </button>
                         </li>
                         <li class="mr-0.5 sm:mr-2 md:hidden">
-                            <button class="inline-block p-1 xs:p-2 sm:p-3 lg:p-4 border-b-2 rounded-t-lg" @click="selectedTab = 'characteristics'"
+                            <button class="inline-block p-1 xs:p-2 sm:p-3 lg:p-4 border-b-2 rounded-t-2xl" @click="selectedTab = 'characteristics'"
                                 :class="{
                                     'border-transparent hover:text-slate-800 dark:hover:text-slate-200 hover:border-slate-400 dark:hover:border-slate-600': 'characteristics' !=
                                         selectedTab,
@@ -109,7 +108,6 @@
                             @endif
                         </div>
                     </div>
-
                 </div>
 
                 <div x-show="selectedTab == 'characteristics'" style="display: none">
@@ -121,6 +119,6 @@
                     </x-characteristics.characteristics>
                 </div>
             </div>
-        </div>
+        </x-block.big-card>
     </x-block.base-container>
 </x-app-layout>

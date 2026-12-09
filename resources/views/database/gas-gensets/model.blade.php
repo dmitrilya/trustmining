@@ -9,7 +9,7 @@
         </x-breadcrumbs.breadcrumbs>
 
         @if (session('from_deleted_ad'))
-            <div class="bg-amber-500/10 border-l-4 border-amber-500/30 p-4 rounded-r-md mb-2 sm:mb-4">
+            <div class="bg-amber-500/10 border-l-4 border-amber-500/30 p-4 rounded-r-2xl mb-2 sm:mb-4">
                 <div class="flex">
                     <div class="shrink-0">⚠️</div>
                     <div class="ml-3">
@@ -22,15 +22,14 @@
             </div>
         @endif
 
-        <div
-            class="bg-white/40 dark:bg-slate-900/40 border border-slate-300 dark:border-slate-700 overflow-hidden shadow shadow-logo-color rounded-xl p-2 sm:p-4 md:p-6 lg:p-14">
+        <x-block.big-card>
             <div class="mb-6 md:mb-12">
                 @include('database.components.gpu-model-images')
             </div>
 
-            <div itemscope itemtype="https://schema.org/Product" class="mx-auto md:grid md:grid-cols-3 md:grid-rows-[auto,auto,1fr] md:gap-x-8" x-data={}
-                x-init="addView('gpu-model', {{ $model->id }})">
-                <div class="md:col-span-2 md:border-r border-slate-300 dark:border-slate-700 md:pr-8">
+            <div itemscope itemtype="https://schema.org/Product" class="mx-auto md:grid md:grid-cols-3 md:grid-rows-[auto,auto,1fr] md:gap-x-4 lg:gap-x-6"
+                x-data={} x-init="addView('gpu-model', {{ $model->id }})">
+                <div class="md:col-span-2 md:border-r border-slate-300 dark:border-slate-700 md:pr-4 lg:pr-6">
                     <h1 itemprop="name"
                         class="text-xl font-bold tracking-tight text-slate-800 dark:text-slate-200 sm:text-2xl md:text-3xl mb-4 sm:mb-6 lg:mb-8">
                         {{ $model->name }}</h1>
@@ -182,19 +181,13 @@
             <div class="mt-4 sm:mt-8">
                 @include('database.gas-gensets.description')
             </div>
-        </div>
+        </x-block.big-card>
 
-        <section class="mt-4 sm:mt-6 lg:mt-8">
-            <div class="flex items-center justify-between px-4 py-1.5 lg:px-5 lg:py-2 gap-4 mb-2 sm:mb-3">
-                <h2 class="font-extrabold text-xl sm:text-2xl text-slate-800 dark:text-slate-200">
-                    {{ __('Offers') }} {{ $brand->name }} {{ $model->name }}
-                </h2>
-            </div>
-
+        <x-block.titled-section title="{{ __('Offers') }} {{ $brand->name }} {{ $model->name }}">
             <div class="grid gap-2 grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5" id="infinite-loader" x-data="{}"
                 x-init="new InfiniteLoader({ endpoint: '{{ route('database.gas-gensets.model.get-ads', ['gpuBrand' => $brand->slug, 'gpuModel' => $model->slug]) }}', page: {{ $ads->currentPage() }}, lastPage: {{ $ads->lastPage() }} });">
                 @include('ad.components.list', ['owner' => false])
             </div>
-        </section>
+        </x-block.titled-section>
     </x-block.base-container>
 </x-app-layout>
