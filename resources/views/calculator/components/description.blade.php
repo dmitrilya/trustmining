@@ -13,11 +13,12 @@
             $BASE_UPTIME = 99.7;
             $COEF = ['day' => 1, 'month' => 30, 'year' => 365];
             $BRACKETS = [[50000000, 0.22, 9402000], [20000000, 0.2, 3402000], [5000000, 0.18, 702000], [2400000, 0.15, 312000], [0, 0.13, 0]];
+            
             $taxEnabled = true;
             $taxType = 'ip';
             $isCompany = $taxType === 'ip' || $taxType === 'legal';
-            $haveProfits = count($algorithms[$selModel['a']]['p']);
-            $algoProfit = $haveProfits ? $algorithms[$selModel['a']]['p'][0]['p'] : 0;
+            $haveProfits = count($algorithm['p']);
+            $algoProfit = $haveProfits ? $algorithm['p'][0]['p'] : 0;
             $hashrate = $selVersion['h'];
             $efficiency = $selVersion['e'];
             $firmwareFee = 0;
@@ -246,12 +247,12 @@
                 'coins' => $coins,
                 'comission' => $haveProfits ? $fee : 0,
                 'uptime' => $BASE_UPTIME,
-                'algorithm' => $algorithm,
+                'algorithm' => $algorithm['n'],
             ]) }}
         </p><br>
 
         <p>
-            {{ __('descriptions.calculator.summary', ['model' => $selModel['n'], 'algorithm' => $algorithm, 'profit' => round($profitAfterTaxU, 2)]) }}
+            {{ __('descriptions.calculator.summary', ['model' => $selModel['n'], 'algorithm' => $algorithm['n'], 'profit' => round($profitAfterTaxU, 2)]) }}
         </p>
     </div>
 

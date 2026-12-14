@@ -149,17 +149,9 @@
         </div>
     </div>
 
-    <section class="mt-4 sm:mt-6 lg:mt-8">
-        <div class="flex items-center justify-between px-4 py-1.5 lg:px-5 lg:py-2 gap-4 mb-2 sm:mb-3">
-            <h2 class="font-extrabold text-xl sm:text-2xl text-slate-800 dark:text-slate-200">
-                {{ __('Miners for') }} {{ $coin->abbreviation }}
-            </h2>
-        </div>
-
-        <div>
-            <x-carousel.carousel :items="$ads" blade="ad.components.card" model="ad" :big="true" />
-        </div>
-    </section>
+    <x-block.titled-section :title="__('Miners for') . ' ' . $coin->abbreviation">
+        <x-carousel.carousel :items="$ads" blade="ad.components.card" model="ad" :big="true" />
+    </x-block.titled-section>
 
     @include('metrics.network.hashrate.components.faq')
 </x-metrics-layout>

@@ -18,8 +18,8 @@ const BASE_CURRENCY = 'RUB';
 
 const round2 = value => Math.round(value * 100) / 100;
 
-export var calculatorAlpine = (isWidjet, algorithms, firmwares, tariffs, selVersion, selModel, fee, taxEnabled, rModel, rub, l) => ({
-    algorithms: algorithms,
+export var calculatorAlpine = (isWidjet, algorithm, firmwares, tariffs, selVersion, selModel, fee, taxEnabled, rModel, rub, l) => ({
+    algorithms: {[algorithm.i]: algorithm},
     firmwares: firmwares,
     tariffs: [...tariffs, { t: BASE_TARIFF, u: BASE_UPTIME }],
 

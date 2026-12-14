@@ -68,17 +68,9 @@
 
                     @if ($ad->adCategory->name == 'miners')
                         @if (isset($ads))
-                            <section class="mt-4 sm:mt-6 lg:mt-8">
-                                <div class="flex items-center justify-between px-4 py-1.5 lg:px-5 lg:py-2 gap-4 mb-2 sm:mb-3">
-                                    <h2 class="font-extrabold text-xl sm:text-2xl text-slate-800 dark:text-slate-200">
-                                        {{ __('Other offers') }} {{ $ad->asicVersion->asicModel->name }}
-                                    </h2>
-                                </div>
-
-                                <div>
-                                    <x-carousel.carousel :items="$ads" blade="ad.components.card" model="ad" :big="true" />
-                                </div>
-                            </section>
+                            <x-block.titled-section :title="__('Other offers') . ' ' . $ad->asicVersion->asicModel->name">
+                                <x-carousel.carousel :items="$ads" blade="ad.components.card" model="ad" :big="true" />
+                            </x-block.titled-section>
                         @endif
 
                         @include('ad.components.faq')
@@ -86,12 +78,12 @@
                 @endif
             </div>
 
-            <div x-data="{ isXL: window.matchMedia('(min-width: 1280px)').matches }" x-init="if (!isXL) window.initLazyComponent($data, '1280px')" class="hidden xl:flex flex-col gap-4 w-xs max-w-xs">
-                <template x-if="isXL">
+            <div x-data="{ showSidebar: window.matchMedia('(min-width: 1280px)').matches }" x-init="if (!showSidebar) window.initLazyComponent($data, '1280px')" class="hidden xl:flex flex-col gap-4 w-xs max-w-xs">
+                <template x-if="showSidebar">
                     <div class="flex flex-col gap-4 w-full">
                         @if ($ad->adCategory->name == 'miners')
                             <x-block.card>
-                                <script src="https://trustmining.ru/build/assets/calculator-widjet.js" data-theme="dark" data-blocks="additional-params,currency,coins"
+                                <script src="{{ env('APP_URL') }}/build/assets/calculator-widjet.js" data-theme="dark" data-blocks="additional-params,currency,coins"
                                     data-model="{{ $ad->asicVersion->asicModel->slug }}" data-version="{{ $ad->asicVersion->hashrate }}"></script>
                             </x-block.card>
                         @endif

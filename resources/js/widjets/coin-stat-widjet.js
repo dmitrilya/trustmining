@@ -23,8 +23,9 @@
     const blocks = me.getAttribute('data-blocks') || 'difficulty-prediction,difficulty,hashrate';
     const coin = me.getAttribute('data-coin') || 'bitcoin';
     const parentUrl = window.location.href;
+    const appUrl = import.meta.env.VITE_APP_URL;
 
-    const widgetUrl = `https://trustmining.ru/api/coin-stat-widjet/${coin.toLowerCase()}?blocks=${encodeURIComponent(blocks)}&theme=${theme}&lang=${lang}&parent_url=${encodeURIComponent(parentUrl)}`;
+    const widgetUrl = `${appUrl}/api/coin-stat-widjet/${coin.toLowerCase()}?blocks=${encodeURIComponent(blocks)}&theme=${theme}&lang=${lang}&parent_url=${encodeURIComponent(parentUrl)}`;
 
     const iframe = document.createElement('iframe');
     iframe.title = 'Trust Mining Coin Stat';

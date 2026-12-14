@@ -82,7 +82,7 @@ window.pluralize = function (count, trans) {
 window.initLazyComponent = function (componentContext, breakpoint = '1024px') {
     const checkScreen = () => {
         if (window.matchMedia(`(min-width: ${breakpoint})`).matches) {
-            componentContext.isXL = true;
+            componentContext.showSidebar = true;
 
             window.removeEventListener('resize', checkScreen);
         }

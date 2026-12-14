@@ -108,7 +108,7 @@
                         <h2
                             class="scroll-mt-135 xl:scroll-mt-36 text-xl sm:text-2xl lg:text-3xl font-bold text-slate-800 dark:text-slate-200 sm:flex items-center gap-3">
                             <span
-                                class="inline-flex mr-1 xs:mr-2 sm:mr-0 items-center justify-center min-w-8 h-8 rounded-2xl bg-white/40 dark:bg-slate-900/40 text-slate-600 dark:text-slate-400 font-mono text-base border border-slate-300 dark:border-slate-700">01</span>
+                                class="inline-flex mr-1 xs:mr-2 sm:mr-0 items-center justify-center min-w-8 h-8 rounded-xl bg-white/40 dark:bg-slate-900/40 text-slate-600 dark:text-slate-400 font-mono text-base border border-slate-300 dark:border-slate-700">01</span>
                             Правовой статус и легализация майнинга в РФ
                         </h2>
                     </div>
@@ -255,7 +255,7 @@
                         <h2
                             class="scroll-mt-135 xl:scroll-mt-36 text-xl sm:text-2xl lg:text-3xl font-bold text-slate-800 dark:text-slate-200 sm:flex items-center gap-3">
                             <span
-                                class="inline-flex mr-1 xs:mr-2 sm:mr-0 items-center justify-center min-w-8 h-8 rounded-2xl bg-white/40 dark:bg-slate-900/40 text-slate-600 dark:text-slate-400 font-mono text-base border border-slate-300 dark:border-slate-700">02</span>
+                                class="inline-flex mr-1 xs:mr-2 sm:mr-0 items-center justify-center min-w-8 h-8 rounded-xl bg-white/40 dark:bg-slate-900/40 text-slate-600 dark:text-slate-400 font-mono text-base border border-slate-300 dark:border-slate-700">02</span>
                             Двухэтапная концепция налогообложения
                         </h2>
                     </div>
@@ -376,7 +376,7 @@
                         <h2
                             class="scroll-mt-135 xl:scroll-mt-36 text-xl sm:text-2xl lg:text-3xl font-bold text-slate-800 dark:text-slate-200 sm:flex items-center gap-3">
                             <span
-                                class="inline-flex mr-1 xs:mr-2 sm:mr-0 items-center justify-center min-w-8 h-8 rounded-2xl bg-white/40 dark:bg-slate-900/40 text-slate-600 dark:text-slate-400 font-mono text-base border border-slate-300 dark:border-slate-700">03</span>
+                                class="inline-flex mr-1 xs:mr-2 sm:mr-0 items-center justify-center min-w-8 h-8 rounded-xl bg-white/40 dark:bg-slate-900/40 text-slate-600 dark:text-slate-400 font-mono text-base border border-slate-300 dark:border-slate-700">03</span>
                             Майнинг для физических лиц (без статуса ИП)
                         </h2>
                     </div>
@@ -556,7 +556,7 @@
                         <h2
                             class="scroll-mt-135 xl:scroll-mt-36 text-xl sm:text-2xl lg:text-3xl font-bold text-slate-800 dark:text-slate-200 sm:flex items-center gap-3">
                             <span
-                                class="inline-flex mr-1 xs:mr-2 sm:mr-0 items-center justify-center min-w-8 h-8 rounded-2xl bg-white/40 dark:bg-slate-900/40 text-slate-600 dark:text-slate-400 font-mono text-base border border-slate-300 dark:border-slate-700">04</span>
+                                class="inline-flex mr-1 xs:mr-2 sm:mr-0 items-center justify-center min-w-8 h-8 rounded-xl bg-white/40 dark:bg-slate-900/40 text-slate-600 dark:text-slate-400 font-mono text-base border border-slate-300 dark:border-slate-700">04</span>
                             Практические кейсы расчетов для физических лиц
                         </h2>
                     </div>
@@ -707,7 +707,7 @@
                         <h2
                             class="scroll-mt-135 xl:scroll-mt-36 text-xl sm:text-2xl lg:text-3xl font-bold text-slate-800 dark:text-slate-200 sm:flex items-center gap-3">
                             <span
-                                class="inline-flex mr-1 xs:mr-2 sm:mr-0 items-center justify-center min-w-8 h-8 rounded-2xl bg-white/40 dark:bg-slate-900/40 text-slate-600 dark:text-slate-400 font-mono text-base border border-slate-300 dark:border-slate-700">05</span>
+                                class="inline-flex mr-1 xs:mr-2 sm:mr-0 items-center justify-center min-w-8 h-8 rounded-xl bg-white/40 dark:bg-slate-900/40 text-slate-600 dark:text-slate-400 font-mono text-base border border-slate-300 dark:border-slate-700">05</span>
                             Индивидуальные предприниматели (ИП) на ОСНО
                         </h2>
                     </div>
@@ -857,7 +857,7 @@
                         <h2
                             class="scroll-mt-135 xl:scroll-mt-36 text-xl sm:text-2xl lg:text-3xl font-bold text-slate-800 dark:text-slate-200 sm:flex items-center gap-3">
                             <span
-                                class="inline-flex mr-1 xs:mr-2 sm:mr-0 items-center justify-center min-w-8 h-8 rounded-2xl bg-white/40 dark:bg-slate-900/40 text-slate-600 dark:text-slate-400 font-mono text-base border border-slate-300 dark:border-slate-700">06</span>
+                                class="inline-flex mr-1 xs:mr-2 sm:mr-0 items-center justify-center min-w-8 h-8 rounded-xl bg-white/40 dark:bg-slate-900/40 text-slate-600 dark:text-slate-400 font-mono text-base border border-slate-300 dark:border-slate-700">06</span>
                             Юридические лица (ОСНО) - Налог на прибыль и НДС
                         </h2>
                     </div>
@@ -1083,7 +1083,7 @@
                         <h2
                             class="scroll-mt-135 xl:scroll-mt-36 text-xl sm:text-2xl lg:text-3xl font-bold text-slate-800 dark:text-slate-200 sm:flex items-center gap-3">
                             <span
-                                class="inline-flex mr-1 xs:mr-2 sm:mr-0 items-center justify-center min-w-8 h-8 rounded-2xl bg-white/40 dark:bg-slate-900/40 text-slate-600 dark:text-slate-400 font-mono text-base border border-slate-300 dark:border-slate-700">07</span>
+                                class="inline-flex mr-1 xs:mr-2 sm:mr-0 items-center justify-center min-w-8 h-8 rounded-xl bg-white/40 dark:bg-slate-900/40 text-slate-600 dark:text-slate-400 font-mono text-base border border-slate-300 dark:border-slate-700">07</span>
                             Продажа и списание оборудования
                         </h2>
                     </div>
@@ -1204,7 +1204,7 @@
                         <h2
                             class="scroll-mt-135 xl:scroll-mt-36 text-xl sm:text-2xl lg:text-3xl font-bold text-slate-800 dark:text-slate-200 sm:flex items-center gap-3">
                             <span
-                                class="inline-flex mr-1 xs:mr-2 sm:mr-0 items-center justify-center w-8 h-8 rounded-2xl bg-white/40 dark:bg-slate-900/40 text-slate-600 dark:text-slate-400 font-mono text-base border border-slate-300 dark:border-slate-700">08</span>
+                                class="inline-flex mr-1 xs:mr-2 sm:mr-0 items-center justify-center min-w-8 h-8 rounded-xl bg-white/40 dark:bg-slate-900/40 text-slate-600 dark:text-slate-400 font-mono text-base border border-slate-300 dark:border-slate-700">08</span>
                             Первичные документы и чек-лист проверки ФНС
                         </h2>
                     </div>

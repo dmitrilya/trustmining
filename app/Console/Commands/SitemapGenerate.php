@@ -36,7 +36,16 @@ class SitemapGenerate extends Command
      */
     protected $description = 'Generate actual sitemap XML file';
 
-    protected $host = 'https://trustmining.ru/';
+    /**
+     * @var string
+     */
+    protected $host;
+
+    public function __construct()
+    {
+        parent::__construct();
+        $this->host = url('/') . '/';
+    }
 
     /**
      * Execute the console command.
@@ -45,6 +54,7 @@ class SitemapGenerate extends Command
      */
     public function handle()
     {
+        dd($this->host);
         $out = '<?xml version="1.0" encoding="UTF-8"?>';
         $out .= "\n" . '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">';
 

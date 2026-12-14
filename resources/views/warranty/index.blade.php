@@ -86,7 +86,12 @@
                 href="https://www.jasminer.com/#/support/searchsn">{{ __('Check on the official website') }}</a>
         </x-block.big-card>
 
-        @include('warranty.components.faq')
+        <x-faqs.faqs>
+            <x-faqs.faq i="1" :question="__('faq.warranty.question_1')" :answer="__('faq.warranty.answer_1')" />
+            <x-faqs.faq i="2" :question="__('faq.warranty.question_2')" :answer="__('faq.warranty.answer_2')" />
+            <x-faqs.faq i="3" :question="__('faq.warranty.question_3')" :answer="__('faq.warranty.answer_3')" />
+            <x-faqs.faq i="4" :question="__('faq.warranty.question_4')" :answer="__('faq.warranty.answer_4')" />
+        </x-faqs.faqs>
     </x-block.base-container>
 
     {{-- 

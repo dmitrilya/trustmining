@@ -1,0 +1,38 @@
+<x-app-layout :title="$attributes->get('title')" :description="$attributes->get('description')" :canonical="$attributes->get('canonical')">
+    <x-slot name="header">
+        <h1 class="font-bold text-xl text-slate-800 dark:text-slate-200 leading-tight">
+            {{ __('Mining calculator') }} @if ($attributes->get('model'))
+                <span class="hidden xs:inline">{{ $attributes->get('model') }}</span>
+            @endif
+        </h1>
+    </x-slot>
+
+    <x-block.base-container>
+        <div class="xl:flex items-start gap-4">
+            <div class="flex-1 min-w-0 xl:max-w-[calc(100%-400px)]">
+                {{ $slot }}
+            </div>
+
+            <div x-data="{ showSidebar: window.matchMedia('(min-width: 1280px)').matches }" x-init="if (!showSidebar) window.initLazyComponent($data, '1280px')" class="hidden xl:flex flex-col gap-4 w-sm max-w-sm">
+                <template x-if="showSidebar">
+                    <div class="flex flex-col gap-4 w-full">
+                        <x-block.card style="min-height: 435px">
+                            <script src="{{ url('/') }}/build/assets/difficulty-widjet.js" data-theme="dark" data-blocks="prediction,history"></script>
+                        </x-block.card>
+
+                        <x-ai-kodex targetWidth="1280" />
+
+                        @include('layouts.components.solutions-blurb1')
+
+                        @if ($article = App\Models\Insight\Content\Article::find(10000004))
+                            @include('insight.article.components.card', [
+                                'channel' => $article->channel->slug,
+                                'article' => $article,
+                            ])
+                        @endif
+                    </div>
+                </template>
+            </div>
+        </div>
+    </x-block.base-container>
+</x-app-layout>

@@ -22,8 +22,9 @@
     const lang = getParentLang();
     const blocks = me.getAttribute('data-blocks') || 'period,graph,prediction,history';
     const parentUrl = window.location.href;
+    const appUrl = import.meta.env.VITE_APP_URL;
 
-    const widgetUrl = `https://trustmining.ru/api/difficulty-widjet/bitcoin?blocks=${encodeURIComponent(blocks)}&theme=${theme}&lang=${lang}&parent_url=${encodeURIComponent(parentUrl)}`;
+    const widgetUrl = `${appUrl}/api/difficulty-widjet/bitcoin?blocks=${encodeURIComponent(blocks)}&theme=${theme}&lang=${lang}&parent_url=${encodeURIComponent(parentUrl)}`;
 
     const iframe = document.createElement('iframe');
     iframe.title = 'Trust Mining Difficulty';

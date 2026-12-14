@@ -54,7 +54,9 @@ export var tgAuth = (botId) => ({
         TelegramLogin.auth({ bot_id: this.botId, request_access: true }, (data) => {
             if (data) {
                 let query = Object.keys(data).map(key => key + '=' + encodeURIComponent(data[key])).join('&');
-                window.location.href = 'https://trustmining.ru/tg/auth?' + query;
+                const appUrl = import.meta.env.VITE_APP_URL;
+
+                window.location.href = appUrl + '/tg/auth?' + query;
             } else {
                 console.error('Telegram auth failed or closed');
             }

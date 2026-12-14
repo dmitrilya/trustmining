@@ -1,5 +1,9 @@
-<x-app-layout :noindex="$noindex" :title="__('meta.database.asic.compare.title', ['modelA' => $modelA->data->name, 'modelB' => $modelB->data->name])"
-    :description="__('meta.database.asic.compare.title', ['brandA' => $modelA->data->asicBrand->name, 'modelA' => $modelA->data->name, 'brandB' => $modelB->data->asicBrand->name, 'modelB' => $modelB->data->name])">
+<x-app-layout :noindex="$noindex" :title="__('meta.database.asic.compare.title', ['modelA' => $modelA->data->name, 'modelB' => $modelB->data->name])" :description="__('meta.database.asic.compare.title', [
+    'brandA' => $modelA->data->asicBrand->name,
+    'modelA' => $modelA->data->name,
+    'brandB' => $modelB->data->asicBrand->name,
+    'modelB' => $modelB->data->name,
+])">
     <x-slot name="header">
         <h1 class="font-bold text-xl text-slate-800 dark:text-slate-200 leading-tight">
             {{ $modelA->data->name }} vs {{ $modelB->data->name }}
@@ -29,26 +33,18 @@
             @include('compare.components.model-data', ['model' => $modelB])
         </div>
 
-        <div class="flex items-center justify-between px-4 lg:px-5 gap-4 my-2 sm:mb-3 sm:mt-4 lg:mt-6">
-            <h2 class="font-extrabold text-xl sm:text-2xl text-slate-800 dark:text-slate-200">
-                {{ __('Conclusion') }}
-            </h2>
-        </div>
+        <x-block.titled-section :title="__('Conclusion')">
+            @inject('textGenerator', 'App\Services\ComparisonTextService')
 
-        @inject('textGenerator', 'App\Services\ComparisonTextService')
+            <div class="border border-slate-300 dark:border-slate-700 shadow-lg shadow-logo-color rounded-2xl p-2 sm:p-4 lg:p-6">
+                <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 whitespace-pre-line">{{ $textGenerator->generate($modelA, $modelB, $ads) }}</p>
+            </div>
+        </x-block.titled-section>
 
-        <div class="border border-slate-300 dark:border-slate-700 shadow-lg shadow-logo-color rounded-2xl p-2 sm:p-4 lg:p-6">
-            <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 whitespace-pre-line">{{ $textGenerator->generate($modelA, $modelB, $ads) }}</p>
-        </div>
-
-        <div class="flex items-center justify-between px-4 lg:px-5 gap-4 my-2 sm:mb-3 sm:mt-4 lg:mt-6">
-            <h2 class="font-extrabold text-xl sm:text-2xl text-slate-800 dark:text-slate-200">
-                {{ __('Offers') }}
-            </h2>
-        </div>
-
-        <div class="grid gap-2 grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5">
-            @include('ad.components.list', ['owner' => false])
-        </div>
+        <x-block.titled-section :title="__('Offers')">
+            <div class="grid gap-2 grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5">
+                @include('ad.components.list', ['owner' => false])
+            </div>
+        </x-block.titled-section>
     </x-block.base-container>
 </x-app-layout>

@@ -22,13 +22,7 @@
         </button>
     </x-block.big-card>
 
-    <section class="mt-4 sm:mt-6 lg:mt-8">
-        <div class="flex items-center justify-between px-4 py-1.5 lg:px-5 lg:py-2 gap-4 mb-2 sm:mb-3">
-            <h2 class="font-extrabold text-xl sm:text-2xl text-slate-800 dark:text-slate-200">
-                {{ __('Which coins can be mined using') }} {{ $algorithm->name }}?
-            </h2>
-        </div>
-
+    <x-block.titled-section title="{{ __('Which coins can be mined using') }} {{ $algorithm->name }}?">
         <div class="grid gap-2 sm:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2 xxxl:grid-cols-3">
             @foreach ($algorithm->coins as $coin)
                 <x-block.big-card class="flex flex-col justify-between">
@@ -65,27 +59,13 @@
                 </x-block.big-card>
             @endforeach
         </div>
-    </section>
+    </x-block.titled-section>
 
-    <section class="mt-4 sm:mt-6 lg:mt-8">
-        <div class="flex items-center justify-between px-4 py-1.5 lg:px-5 lg:py-2 gap-4 mb-2 sm:mb-3">
-            <h2 class="font-extrabold text-xl sm:text-2xl text-slate-800 dark:text-slate-200">
-                {{ __('Hashrate calculator') }}
-            </h2>
-        </div>
-
+    <x-block.titled-section :title="__('Hashrate calculator')">
         @include('instruments.algo-profit')
-    </section>
+    </x-block.titled-section>
 
-    <section class="mt-4 sm:mt-6 lg:mt-8">
-        <div class="flex items-center justify-between px-4 py-1.5 lg:px-5 lg:py-2 gap-4 mb-2 sm:mb-3">
-            <h2 class="font-extrabold text-xl sm:text-2xl text-slate-800 dark:text-slate-200">
-                {{ $algorithm->name }} {{ __('Miners') }}
-            </h2>
-        </div>
-
-        <div>
-            <x-carousel.carousel :items="$ads" blade="ad.components.card" model="ad" />
-        </div>
-    </section>
+    <x-block.titled-section :title="$algorithm->name . ' ' . __('Miners')">
+        <x-carousel.carousel :items="$ads" blade="ad.components.card" model="ad" />
+    </x-block.titled-section>
 </x-home-layout>

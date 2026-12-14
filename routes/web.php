@@ -318,7 +318,8 @@ $webRoutes = function () {
         });
 
         Route::group(['prefix' => 'banner'], function () {
-            Route::get('/', [BannerController::class, 'show'])->name('banner');
+            Route::get('/', [BannerController::class, 'index'])->name('banner.index');
+            Route::get('/preview/{template}', [BannerController::class, 'preview'])->name('banner.preview');
             Route::post('/store', [BannerController::class, 'store'])->name('banner.store');
             Route::post('/{banner}/extend', [BannerController::class, 'extend'])->name('banner.extend');
         });

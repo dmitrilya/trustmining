@@ -1,9 +1,5 @@
-<section class="mb-4 sm:mb-6 lg:mb-8" x-data="{ tab: 'new' }">
-    <div class="flex items-center justify-between px-4 py-1.5 lg:px-5 lg:py-2 gap-4 mb-2 sm:mb-3">
-        <h2 class="font-extrabold text-xl sm:text-2xl text-slate-800 dark:text-slate-200">
-            {{ __($title) }}
-        </h2>
-
+<x-block.titled-section x-data="{ tab: 'new' }" :title="__($title)">
+    <x-slot:head>
         <div class="flex text-xs s m:text-sm">
             <button @click="tab = 'new'"
                 :class="tab === 'new' ?
@@ -20,7 +16,7 @@
                 {{ __('Popular') }}
             </button>
         </div>
-    </div>
+    </x-slot:head>
 
     <div itemprop="itemListElement" itemscope itemtype="https://schema.org/ItemList" x-show="tab === 'new'"
         x-transition:enter.duration.400ms>
@@ -45,4 +41,4 @@
             'endpoint' => route($route, array_merge($routeData, ['type' => $model, 'order' => 'popular'])),
         ])
     </div>
-</section>
+</x-block.titled-section>

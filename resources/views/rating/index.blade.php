@@ -1,11 +1,7 @@
-<x-home-layout :data="$__data" :title="__('meta.rating.title', ['year' => now()->year])" :description="__('meta.rating.description')">
+<x-home-layout :data="$__data" :title="__('meta.rating.title', ['year' => now()->year])" :description="__('meta.rating.description')" :header="__('meta.rating.header')">
     <x-breadcrumbs.breadcrumbs>
         <x-breadcrumbs.breadcrumb position="1" :name="__('meta.rating.breadcrumb')" />
     </x-breadcrumbs.breadcrumbs>
-
-    <h1 class="font-extrabold text-2xl sm:text-3xl text-slate-800 dark:text-slate-200 mb-4">
-        {{ __('meta.rating.header') }}
-    </h1>
 
     <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
         <a href="{{ route('rating.hostings.show', ['type' => 'best']) }}"

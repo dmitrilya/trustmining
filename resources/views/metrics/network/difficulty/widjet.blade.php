@@ -140,12 +140,3 @@ $watch('currentTheme', value => {
 </body>
 
 </html>
-
-{{-- 
-<script 
-    src="https://trustmining.ru/build/assets/calculator-widjet.js" 
-    data-theme="dark" 
-    data-blocks="additional-params,coins,currency,characteristics">
-</script>
-                            
-http://localhost:8000/api/calculator-widjet?blocks=[]=additional-params&blocks[]=coins&blocks[]=characteristics&blocks[]=currency&theme=light --}}

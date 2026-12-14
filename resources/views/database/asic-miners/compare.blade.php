@@ -1,9 +1,5 @@
-<section class="mt-4 sm:mt-6 lg:mt-8" x-data="{ tab: 'simmilar' }">
-    <div class="flex items-center justify-between px-4 py-1.5 lg:px-5 lg:py-2 gap-4 mb-2 sm:mb-3">
-        <h2 class="font-extrabold text-xl sm:text-2xl text-slate-800 dark:text-slate-200">
-            {{ __('Compare with') }}
-        </h2>
-
+<x-block.titled-section x-data="{ tab: 'simmilar' }" :title="__('Compare with')">
+    <x-slot:head>
         <div class="flex text-xs s m:text-sm">
             <button @click="tab = 'simmilar'"
                 :class="tab === 'simmilar' ?
@@ -20,7 +16,7 @@
                 {{ __('Popular') }}
             </button>
         </div>
-    </div>
+    </x-slot:head>
 
     <div itemscope itemtype="https://schema.org/ItemList" x-show="tab === 'simmilar'" x-transition:enter.duration.400ms>
         <meta itemprop="name" content="{{ __('Comparing with') . ' ' . __('Similar') }}" />
@@ -37,8 +33,7 @@
         ])
     </div>
 
-    <div itemscope itemtype="https://schema.org/ItemList" x-show="tab === 'popular'" x-cloak
-        x-transition:enter.duration.400ms>
+    <div itemscope itemtype="https://schema.org/ItemList" x-show="tab === 'popular'" x-cloak x-transition:enter.duration.400ms>
         <meta itemprop="name" content="{{ __('Comparing with') . ' ' . __('Popular') }}" />
         <meta itemprop="itemListOrder" content="https://schema.org/ItemListOrderDescending" />
 
@@ -52,4 +47,4 @@
             ],
         ])
     </div>
-</section>
+</x-block.titled-section>

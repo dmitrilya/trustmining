@@ -37,7 +37,14 @@
 
         @include('database.asic-miners.model-info')
         @include('database.asic-miners.compare')
-        @include('database.asic-miners.ads')
+
+        <x-block.titled-section :title="__('Offers') . ' ' . $brand->name . ' ' . $model->name">
+            <div class="grid gap-2 grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5" id="infinite-loader" x-data="{}"
+                x-init="new InfiniteLoader({ endpoint: '{{ route('database.asic-miners.model.get-ads', ['asicBrand' => $brand->slug, 'asicModel' => $model->slug]) }}', page: {{ $ads->currentPage() }}, lastPage: {{ $ads->lastPage() }} });">
+                @include('ad.components.list', ['owner' => false])
+            </div>
+        </x-block.titled-section>
+
         @include('database.asic-miners.faq')
     </x-block.base-container>
 </x-app-layout>

@@ -226,7 +226,7 @@
         <div
             class="min-h-119.75 sm:min-h-140.75 bg-white/40 dark:bg-slate-900/40 border border-slate-300 dark:border-slate-700 rounded-2xl shadow-lg shadow-logo-color p-2 sm:p-4 lg:p-6 relative divide-y divide-slate-300 dark:divide-slate-700">
             <div
-                class="py-2 xs:pb-3 sm:pb-4 group rounded-2xl grid grid-cols-5 sm:grid-cols-6 md:grid-cols-7 lg:grid-cols-8 xl:grid-cols-10 xxl:grid-cols-11 gap-1 xs:gap-2 items-center font-bold text-slate-500 text-xxs xxs:text-xs">
+                class="py-2 xs:pb-3 sm:pb-4 group grid grid-cols-5 sm:grid-cols-6 md:grid-cols-7 lg:grid-cols-8 xl:grid-cols-10 xxl:grid-cols-11 gap-1 xs:gap-2 items-center font-bold text-slate-500 text-xxs xxs:text-xs">
                 <p class="col-span-2">{{ __('Model') }}</p>
                 <p class="hidden xl:block">{{ __('Power') }}</p>
                 <p class="hidden xl:block">{{ __('Algorithm') }}</p>
@@ -240,7 +240,7 @@
             </div>
             <template x-for="(model, index) in sortedModels" :key="model.i">
                 <a :href="`/asic-miners/${model.bs}/${model.s}`"
-                    class="py-2 group rounded-2xl grid grid-cols-5 sm:grid-cols-6 md:grid-cols-7 lg:grid-cols-8 xl:grid-cols-10 xxl:grid-cols-11 gap-1 xs:gap-2 items-center">
+                    class="py-2 group grid grid-cols-5 sm:grid-cols-6 md:grid-cols-7 lg:grid-cols-8 xl:grid-cols-10 xxl:grid-cols-11 gap-1 xs:gap-2 items-center">
                     <h2
                         class="relative font-bold text-slate-600 dark:text-slate-400 text-xxs xxs:text-xs group-hover:text-slate-800 dark:group-hover:text-slate-200 col-span-2">
                         <div x-show="index < 3"
@@ -285,17 +285,9 @@
             @include('rating.asics.components.filters')
         </section>
 
-        <section class="mt-4 sm:mt-6 lg:mt-8">
-            <div class="flex items-center justify-between px-4 py-1.5 lg:px-5 lg:py-2 gap-4 mb-2 sm:mb-3">
-                <h2 class="font-extrabold text-xl sm:text-2xl text-slate-800 dark:text-slate-200">
-                    {{ __('Offers') }}
-                </h2>
-            </div>
-
-            <div>
-                <x-carousel.carousel :items="$ads" blade="ad.components.card" model="ad" :big="true" />
-            </div>
-        </section>
+        <x-block.titled-section :title="__('Offers')">
+            <x-carousel.carousel :items="$ads" blade="ad.components.card" model="ad" :big="true" />
+        </x-block.titled-section>
 
         {{-- @include('profitable.components.faq') --}}
     </x-block.base-container>

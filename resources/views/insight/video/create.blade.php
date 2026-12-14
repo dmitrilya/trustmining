@@ -60,8 +60,4 @@
             </div>
         </form>
     </x-block.big-card>
-
-    <x-slot name="rightSidebar">
-        <x-ai-kodex targetWidth="0" />
-    </x-slot>
 </x-insight-layout>

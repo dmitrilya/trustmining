@@ -47,8 +47,8 @@
     @endif
 
     <x-block.base-container>
-        <div class="lg:grid grid-cols-12 gap-4 items-start relative" x-data="{ isLg: window.matchMedia('(min-width: 1024px)').matches }" x-init="if (!isLg) window.initLazyComponent($data, '1024px')">
-            <template x-if="isLg">
+        <div class="lg:grid grid-cols-12 gap-4 items-start relative" x-data="{ showSidebar: window.matchMedia('(min-width: 1024px)').matches }" x-init="if (!showSidebar) window.initLazyComponent($data, '1024px')">
+            <template x-if="showSidebar">
                 <div class="hidden lg:flex flex-col lg:col-span-3 xl:col-span-2 gap-4">
                     @include('insight.components.menu', ['channel' => $attributes->get('channel')])
 
@@ -64,10 +64,12 @@
                 {{ $slot }}
             </div>
 
-            <template x-if="isLg">
+            <template x-if="showSidebar">
                 <div class="hidden lg:flex flex-col h-full lg:col-span-3 gap-4">
                     @include('insight.components.top-channels')
 
+                    <x-ai-kodex targetWidth="0" />
+                    
                     @if (isset($rightSidebar))
                         {{ $rightSidebar }}
                     @endif

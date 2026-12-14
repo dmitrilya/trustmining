@@ -6,7 +6,7 @@
 
     <button type="button" @click="active !== {{ $i }} ? active = {{ $i }} : active = null"
         class="flex justify-between items-center w-full p-4 text-left font-semibold text-sm sm:text-base text-slate-800 dark:text-slate-200 transition-all">
-        <span itemprop="name">{!! $question !!}</span>
+        <h3 itemprop="name">{!! $question !!}</h3>
         <svg class="ml-2 sm:ml-3 w-5 h-5 transition-all duration-300" :class="active === {{ $i }} ? 'rotate-180' : ''" fill="none"
             stroke="currentColor" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>

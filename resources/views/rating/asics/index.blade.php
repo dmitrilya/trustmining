@@ -1,14 +1,11 @@
-<x-home-layout :data="$data" :title="__('meta.rating.asics.title', ['year' => now()->year])" :description="__('meta.rating.asics.description')">
+<x-home-layout :data="$data" :title="__('meta.rating.asics.title', ['year' => now()->year])" :description="__('meta.rating.asics.description')" :header="__('meta.rating.asics.header')">
     <x-breadcrumbs.breadcrumbs>
         <x-breadcrumbs.breadcrumb position="1" :href="route('ratings')" :name="__('meta.rating.breadcrumb')" />
         <x-breadcrumbs.breadcrumb position="2" :name="__('meta.rating.asics.breadcrumb')" />
     </x-breadcrumbs.breadcrumbs>
 
-    <section class="mb-6 sm:mb-8 lg:mb-10">
+    <div>
         <div class="mb-4">
-            <h1 class="font-extrabold text-2xl sm:text-3xl text-slate-800 dark:text-slate-200">
-                {{ __('meta.rating.asics.header') }}
-            </h1>
             <p class="text-sm text-slate-500 dark:text-slate-400 mt-1">
                 {{ __('Select a base metric to compare miners or use quick filters by parameters below.') }}
             </p>
@@ -55,15 +52,9 @@
                 </div>
             </a>
         </div>
-    </section>
+    </div>
 
-    <section class="mb-4 sm:mb-6 lg:mb-8">
-        <div class="flex items-center justify-between px-4 py-1.5 lg:px-5 lg:py-2 gap-4 mb-2 sm:mb-3">
-            <h2 class="font-extrabold text-xl sm:text-2xl text-slate-800 dark:text-slate-200">
-                {{ __('Tops by category') }}
-            </h2>
-        </div>
-
+    <x-block.titled-section :title="__('Tops by category')">
         @include('rating.asics.components.filters')
-    </section>
+    </x-block.titled-section>
 </x-home-layout>

@@ -64,7 +64,7 @@
         </div>
         <div class="w-full lg:w-md max-w-md mx-auto">
             <div class="h-full flex items-start group border p-2 sm:p-4 border-slate-300 dark:border-slate-700 rounded-2xl">
-                <div class="break-all text-slate-800 dark:text-slate-200" x-text='`<script src="https://trustmining.ru/build/assets/difficulty-widjet.js" data-theme="${theme}" data-blocks="${blocks.join(",")}"></script>`'></div>
+                <div class="break-all text-slate-800 dark:text-slate-200" x-text='`<script src="{{ url('/') }}/build/assets/difficulty-widjet.js" data-theme="${theme}" data-blocks="${blocks.join(",")}"></script>`'></div>
 
                 <svg @click="navigator.clipboard.writeText($el.previousElementSibling.innerText)
                             .then(() => pushToastAlert('{{ __('Code successfully copied') }}', 'success'))"
@@ -82,7 +82,7 @@
 
     <div itemscope itemtype="https://schema.org/ViewAction" class="mt-4 sm:mt-6 lg:mt-8 flex">
         <iframe id="diff-widjet_preview" class="mx-auto max-w-full rounded-2xl overflow-hidden"
-            :src="`https://trustmining.ru/api/difficulty-widjet/bitcoin?blocks=${blocks.join(',')}&theme=${theme}`" frameborder="0"
+            :src="`{{ url('/') }}/api/difficulty-widjet/bitcoin?blocks=${blocks.join(',')}&theme=${theme}`" frameborder="0"
             :style="`min-width: ${screen}px; width: ${screen}px; overflow: hidden; border: none; display: block; transform: scale(${scale});transform-origin: top left`"></iframe>
 
         <script>

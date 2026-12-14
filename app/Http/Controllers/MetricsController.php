@@ -22,17 +22,29 @@ class MetricsController extends Controller
 
     public function index()
     {
-        return view('metrics.index', Cache::get('home_page_data'));
+        return view('metrics.index', [
+            'data' => Cache::get('home_page_data'),
+            'difficultyCoins' => Coin::has('networkDifficulties')->select(['name', 'abbreviation'])->get(),
+            'hashrateCoins' => Coin::has('networkHashrates')->select(['name', 'abbreviation'])->get(),
+            'rateCoins' => Coin::has('coinRates')->select(['name', 'abbreviation'])->get()
+        ]);
     }
 
     public function network()
     {
-        return view('metrics.network.index', Cache::get('home_page_data'));
+        return view('metrics.network.index', [
+            'data' => Cache::get('home_page_data'),
+            'difficultyCoins' => Coin::has('networkDifficulties')->select(['name', 'abbreviation'])->get(),
+            'hashrateCoins' => Coin::has('networkHashrates')->select(['name', 'abbreviation'])->get()
+        ]);
     }
 
     public function coin()
     {
-        return view('metrics.coin.index', Cache::get('home_page_data'));
+        return view('metrics.coin.index', [
+            'data' => Cache::get('home_page_data'),
+            'rateCoins' => Coin::has('coinRates')->select(['name', 'abbreviation'])->get()
+        ]);
     }
 
     public function hashrate(Request $request, Coin $coin)

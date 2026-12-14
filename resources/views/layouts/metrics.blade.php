@@ -11,8 +11,8 @@
                 {{ $slot }}
             </div>
 
-            <div x-data="{ isLg: window.matchMedia('(min-width: 1024px)').matches }" x-init="if (!isLg) window.initLazyComponent($data, '1024px')" class="hidden lg:flex flex-col gap-4 w-xs max-w-xs">
-                <template x-if="isLg">
+            <div x-data="{ showSidebar: window.matchMedia('(min-width: 1024px)').matches }" x-init="if (!showSidebar) window.initLazyComponent($data, '1024px')" class="hidden lg:flex flex-col gap-4 w-xs max-w-xs">
+                <template x-if="showSidebar">
                     <div class="flex flex-col gap-4 w-full">
                         @php
                             $coin = $attributes->get('coin');
@@ -30,7 +30,7 @@
                         @if ($model)
                             <div
                                 class="bg-white/40 dark:bg-slate-900/40 border border-slate-300 dark:border-slate-700 overflow-hidden shadow shadow-logo-color rounded-2xl p-2 sm:p-3">
-                                <script src="https://trustmining.ru/build/assets/calculator-widjet.js" data-theme="dark" data-blocks="currency" data-model="{{ $model->slug }}"
+                                <script src="{{ url('/') }}/build/assets/calculator-widjet.js" data-theme="dark" data-blocks="currency" data-model="{{ $model->slug }}"
                                     data-version="{{ $model->asicVersions()->value('hashrate') }}"></script>
                             </div>
                         @endif
