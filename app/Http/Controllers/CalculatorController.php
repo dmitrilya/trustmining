@@ -33,7 +33,7 @@ class CalculatorController extends Controller
         $asicVersion = $request->version ? $asicModel?->asicVersions()->where('hashrate', $request->version)->first() : null;
         $data = $calculatorService->getCalculatorData($asicModel, $asicVersion, false);
 
-        return view('calculator.index', array_merge($data, [
+        return view('calculator.widjet', array_merge($data, [
             'blocks' => explode(',', $request->blocks),
             'tariffs' => json_decode($request->tariffs),
             'theme' => $request->theme,
