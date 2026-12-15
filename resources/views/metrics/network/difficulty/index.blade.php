@@ -36,9 +36,9 @@
         }
         items = difficulties.slice(0, difficulties.length - 1).filter((difficulty, i) => difficulty.value != difficulties[i + 1].value);
     })" class="space-y-2 sm:space-y-4">
-        <x-block-big-card>
+        <x-block.big-card>
             @include('metrics.network.difficulty.components.difficulty')
-        </x-block-big-card>
+        </x-block.big-card>
 
         @include('metrics.network.difficulty.components.history')
     </div>
