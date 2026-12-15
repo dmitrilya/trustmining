@@ -20,15 +20,30 @@
                             <script src="{{ url('/') }}/build/assets/difficulty-widjet.js" data-theme="dark" data-blocks="prediction,history"></script>
                         </x-block.card>
 
-                        <x-ai-kodex targetWidth="1280" />
+                        @if ($attributes->has('preview'))
+                            @include('banner.components.preview', ['size' => 'md'])
+                            @include('banner.components.preview', ['size' => 'md'])
+                        @endif
 
-                        @include('layouts.components.solutions-blurb1')
+                        <x-ai-kodex targetWidth="1280" />
 
                         @if ($article = App\Models\Insight\Content\Article::find(10000004))
                             @include('insight.article.components.card', [
                                 'channel' => $article->channel->slug,
                                 'article' => $article,
                             ])
+                        @endif
+
+                        @if ($attributes->has('preview'))
+                            <div class="flex justify-center gap-2 sm:gap-4">
+                                @include('banner.components.preview', ['size' => 'sm'])
+                                @include('banner.components.preview', ['size' => 'sm'])
+                            </div>
+                        @endif
+
+                        @if ($attributes->has('preview'))
+                            @include('banner.components.preview', ['size' => 'md'])
+                            @include('banner.components.preview', ['size' => 'md'])
                         @endif
                     </div>
                 </template>

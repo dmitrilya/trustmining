@@ -139,6 +139,7 @@
                     {{-- <a class="block w-max under text-sm text-slate-800 dark:text-slate-200" href="{{ route('roadmap') }}">Roadmap</a> --}}
                     <a class="block w-max under text-sm text-slate-800 dark:text-slate-200" href="{{ route('tariffs') }}">{{ __('Tariffs') }}</a>
                     <a class="block w-max under text-sm text-slate-800 dark:text-slate-200" href="{{ route('support') }}">FAQ</a>
+                    <a class="block w-max under text-sm text-slate-800 dark:text-slate-200" href="{{ route('banner.index') }}">{{ __('Advertising on the site') }}</a>
                 </div>
 
                 <div class="space-y-2 order-2 md:order-3">

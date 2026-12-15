@@ -26,21 +26,42 @@
                 return 900 * this.scale;
             },
         
-            selectBannerGroup(event) {
-                if (event.origin !== window.location.origin) return;
-                if (event.source !== this.$refs.preview.contentWindow) return;
-                if (event.data?.type !== 'banner-group-select') return;
-        
-                this.selectedBannerGroup = Number(event.data.groupId);
+            get activePreview() {
+                return [...this.$refs.container.querySelectorAll('iframe')]
+                    .find(iframe => iframe.dataset.template === this.template);
             },
         
             syncBannerGroup() {
-                if (this.selectedBannerGroup === null) return;
+                if (!this.selectedBannerGroup || !this.activePreview) return;
         
-                this.$refs.preview.contentWindow.postMessage({
+                this.activePreview.contentWindow.postMessage({
                     type: 'select-banner-group',
                     groupId: this.selectedBannerGroup
                 }, window.location.origin);
+            },
+        
+            selectBannerGroup(event) {
+                if (event.origin !== window.location.origin) return;
+        
+                const iframe = [...this.$refs.container.querySelectorAll('iframe')]
+                    .find(iframe => iframe.contentWindow === event.source);
+        
+                if (!iframe) return;
+        
+                if (event.data?.type === 'banner-group-ready') {
+                    if (this.selectedBannerGroup !== null) {
+                        iframe.contentWindow.postMessage({
+                            type: 'select-banner-group',
+                            groupId: this.selectedBannerGroup
+                        }, window.location.origin);
+                    }
+        
+                    return;
+                }
+        
+                if (event.data?.type !== 'banner-group-select') return;
+        
+                this.selectedBannerGroup = Number(event.data.groupId);
             },
         
             init() {
@@ -52,7 +73,7 @@
             <div class="max-w-xl mx-auto">
                 <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
                     <template x-for="(item, key) in templates" :key="key">
-                        <button type="button" @click="template = key"
+                        <button type="button" @click="template = key; $nextTick(() => syncBannerGroup())"
                             class="px-2 py-2 sm:py-3 text-xs sm:text-sm font-bold rounded-2xl border transition duration-300"
                             :class="template === key ?
                                 'text-indigo-500 bg-indigo-500/10 border-indigo-500/30' :
@@ -81,23 +102,32 @@
                 </div>
             </div>
 
-            <div class="mt-4 sm:mt-6">
-                <div x-ref="container" class="w-full overflow-hidden flex justify-center">
+            <div class="mt-4 sm:mt-6 grid grid-cols-1 lg:grid-cols-5 gap-2 sm:gap-4">
+                <div x-ref="container" class="w-full overflow-hidden flex justify-center lg:col-span-4">
                     <div class="relative"
                         :style="{
                             width: (screen * scale) + 'px',
                             height: previewHeight + 'px'
                         }">
-                        <iframe :src="previewUrl" class="absolute top-0 left-0 border border-slate-300 dark:border-slate-700 rounded-2xl"
-                            :style="{
-                                width: screen + 'px',
-                                height: '900px',
-                                transform: 'scale(' + scale + ')',
-                                transformOrigin: 'top left'
-                            }"
-                            @load="syncBannerGroup()" x-ref="preview" frameborder="0"></iframe>
+                        <template x-for="(item, key) in templates" :key="key">
+                            <iframe :src="previewBase.replace('__template__', key)"
+                                class="absolute top-0 left-0 border border-slate-300 dark:border-slate-700 rounded-2xl"
+                                :class="template === key ? 'visible' : 'invisible'"
+                                :style="{
+                                    width: screen + 'px',
+                                    height: '900px',
+                                    transform: 'scale(' + scale + ')',
+                                    transformOrigin: 'top left'
+                                }"
+                                :data-template="key" frameborder="0">
+                            </iframe>
+                        </template>
                     </div>
                 </div>
+                <x-block.card title="Payment for advertising"
+                    caption="Select an advertising space, specify the desired placement period and upload the material">
+
+                </x-block.card>
             </div>
         </div>
     </x-block.base-container>

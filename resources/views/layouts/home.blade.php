@@ -16,8 +16,8 @@
                     @include('insight.components.popular-article')
 
                     @if ($attributes->has('preview'))
-                        @include('banner.components.preview', ['size' => 'sm', 'aspect' => '3/2'])
-                        @include('banner.components.preview', ['size' => 'sm', 'aspect' => '3/2'])
+                        @include('banner.components.preview', ['size' => 'sm'])
+                        @include('banner.components.preview', ['size' => 'sm'])
                     @endif
 
                     @include('home.components.top-channels')
@@ -37,8 +37,8 @@
                     @endif
 
                     @if ($attributes->has('preview'))
-                        @include('banner.components.preview', ['size' => 'md', 'aspect' => '2/1'])
-                        @include('banner.components.preview', ['size' => 'md', 'aspect' => '2/1'])
+                        @include('banner.components.preview', ['size' => 'md'])
+                        @include('banner.components.preview', ['size' => 'md'])
                     @endif
 
                     <x-block.card>
@@ -49,8 +49,8 @@
                     <x-ai-kodex targetWidth="1024" />
 
                     @if ($attributes->has('preview'))
-                        @include('banner.components.preview', ['size' => 'md', 'aspect' => '2/1'])
-                        @include('banner.components.preview', ['size' => 'md', 'aspect' => '2/1'])
+                        @include('banner.components.preview', ['size' => 'md'])
+                        @include('banner.components.preview', ['size' => 'md'])
                     @endif
 
                     @include('home.components.asic-brands')

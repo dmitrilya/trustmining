@@ -9,8 +9,8 @@
             <path d="M0 100 C 20 80, 40 90, 50 60 C 60 30, 80 40, 100 0 V 100 H 0 Z" fill="url(#grad)" />
             <defs>
                 <linearGradient id="grad" x1="0%" y1="0%" x2="0%" y2="100%">
-                    <stop offset="0%" style="stop-color:rgb(16, 185, 129);stop-opacity:1" />
-                    <stop offset="100%" style="stop-color:rgb(16, 185, 129);stop-opacity:0" />
+                    <stop offset="0%" style="stop-color:#4f39f6;stop-opacity:1" />
+                    <stop offset="100%" style="stop-color:#4f39f6;stop-opacity:0" />
                 </linearGradient>
             </defs>
         </svg>

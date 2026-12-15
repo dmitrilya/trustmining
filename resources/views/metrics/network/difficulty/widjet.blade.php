@@ -76,8 +76,8 @@ $watch('currentTheme', value => {
                 .then(r => r.json())
                 .then(data => {
                     @if (in_array('graph', $blocks)) window.buildGraph(data.difficulties, period, 'graph', 'value'); @endif
-            difficulties=data.difficulties.reverse().slice(0, 76); items=difficulties.slice(0, 75).filter((difficulty, i)=> difficulty.value != difficulties[i +
-            1].value);
+            difficulties=data.difficulties.reverse().slice(0, 76); items=difficulties.slice(0, difficulties.length - 1).filter((difficulty, i)=>
+            difficulty.value != difficulties[i + 1].value);
             })"
             @endif>
             <a href="{{ route('metrics.network.difficulty', ['coin' => strtolower($coin->name)]) }}" target="_blank"

@@ -1,7 +1,10 @@
 <script>
     function highlightBannerGroup(groupId) {
         document.querySelectorAll('[data-banner-group]').forEach(element => {
-            element.classList.toggle('ring-2', element.dataset.bannerGroup === String(groupId));
+            element.classList.toggle(
+                'ring-2',
+                groupId !== null && element.dataset.bannerGroup === String(groupId)
+            );
         });
     }
 
@@ -26,4 +29,34 @@
             groupId
         }, window.location.origin);
     });
+
+    // Сообщаем родительской странице, что обработчик готов.
+    window.parent.postMessage({
+        type: 'banner-group-ready'
+    }, window.location.origin);
+
+    document.addEventListener('DOMContentLoaded', () => {
+        document.body.addEventListener('click', e => {
+            const link = e.target.closest('a');
+            if (link) {
+                e.preventDefault();
+                e.stopPropagation();
+            }
+        }, true);
+
+        document.body.addEventListener('submit', e => {
+            e.preventDefault();
+        }, true);
+    });
 </script>
+
+<style>
+    a {
+        pointer-events: none !important;
+        cursor: default !important;
+    }
+
+    a * {
+        pointer-events: none !important;
+    }
+</style>

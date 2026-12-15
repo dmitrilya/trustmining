@@ -43,13 +43,14 @@ class UpdateNetworkData extends Command
         // BTC
         $coin = Coin::where('abbreviation', 'BTC')->with('latestNetworkDifficulty')->first();
         try {
-            $data = json_decode(file_get_contents('https://api.blockchain.info/stats'));
-            $coin->networkHashrates()->create(['hashrate' => $data->hash_rate * 1000000000]);
-            $coin->networkDifficulties()->create(['difficulty' => $data->difficulty, 'need_blocks' => $data->nextretarget - $data->n_blocks_total]);
+            $difficultyData = json_decode(file_get_contents('https://mempool.space/api/v1/difficulty-adjustment'));
+            $networkData = json_decode(file_get_contents('https://mempool.space/api/v1/mining/hashrate/1d'));
+            $coin->networkHashrates()->create(['hashrate' => $networkData->currentHashrate]);
+            $coin->networkDifficulties()->create(['difficulty' => $networkData->currentDifficulty, 'need_blocks' => $difficultyData->remainingBlocks]);
 
             Cache::put('calculator_difficulty_data', [
                 'coin' => $coin->name,
-                'difficulty' => number_format($data->difficulty),
+                'difficulty' => number_format($networkData->currentDifficulty),
                 'article' => [
                     'id' => 10000001,
                     'slug' => 'sloznost-kriptoseti-rascet-i-vliianie',
@@ -57,9 +58,9 @@ class UpdateNetworkData extends Command
                 ]
             ]);
 
-            if ($coin->latestNetworkDifficulty->need_blocks < $data->nextretarget - $data->n_blocks_total) $changed->push($coin);
+            if ($coin->latestNetworkDifficulty->need_blocks < $difficultyData->remainingBlocks) $changed->push($coin);
         } catch (Exception $e) {
-            Log::channel('integration-errors')->info("[blockchain.info] {$e->getMessage()}");
+            Log::channel('integration-errors')->info("[mempool.space] {$e->getMessage()}");
         }
 
         // LTC

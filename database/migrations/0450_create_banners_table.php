@@ -55,15 +55,6 @@ return new class extends Migration
 
             $table->unique(['banner_id', 'device']);
         });
-
-        Schema::create('clicks', function (Blueprint $table) {
-            $table->id();
-            $table->morphs('clickable');
-            $table->unsignedInteger('count')->default(0);
-            $table->ipAddress('ip');
-            $table->json('meta');
-            $table->timestamps();
-        });
     }
 
     /**
