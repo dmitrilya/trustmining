@@ -12,7 +12,7 @@
 
     <div class="mt-4 sm:mt-6 grid grid-cols-1 xs:grid-cols-2 md:grid-cols-3 lg:grid-cols-2 xl:grid-cols-3 gap-2 sm:gap-4" x-data="votingWidget('{{ route('voting.vote', $category->slug()) }}', {{ collect(['Vote' => __('Vote'), 'Growth' => __('Growth'), 'Depreciation' => __('Depreciation'), 'Vote counted' => __('Vote counted'), 'Network error. Please try again' => __('Network error. Please try again')]) }})">
         @foreach ($candidates as $candidate)
-            <x-block-card class="flex flex-col justify-between">
+            <x-block.card class="flex flex-col justify-between">
                 <div class="flex xs:flex-col items-center">
                     <a class="min-w-16 w-16 h-16 sm:min-w-20 sm:w-20 sm:h-20 rounded-full overflow-hidden hover:ring ring-indigo-600 mr-2 xs:mr-0 xs:mb-3"
                         href="{{ $candidate['href'] }}">
@@ -33,7 +33,7 @@
                         <span x-text="getButtonText('{{ $category->morphClass() }}', {{ $candidate['id'] }})">{{ __('Vote') }}</span>
                     </x-buttons.primary-button>
                 </div>
-            </x-block-card>
+            </x-block.card>
         @endforeach
     </div>
 </x-home-layout>
