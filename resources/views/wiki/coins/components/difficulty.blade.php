@@ -25,7 +25,7 @@
         diff1y = d365 ? calculateDiff(current, d365.value) : null;
     }
 });
-axios.get('{{ route('metrics.network.get_difficulty', ['coin' => strtolower($coin->name)]) }}').then(r => {
+axios.get('{{ route('metrics.network.get_difficulty', ['coin' => $coin->slug]) }}').then(r => {
     window.buildGraph(r.data.difficulties, period, 'graph', 'value');
     difficulties = [];
     const targetDate = new Date(Date.now() - 372 * 24 * 60 * 60 * 1000);
@@ -48,7 +48,7 @@ axios.get('{{ route('metrics.network.get_difficulty', ['coin' => strtolower($coi
                     {{ __('Current value for today') }}
                 </div>
             </div>
-            <a href="{{ route('metrics.network.difficulty', strtolower($coin->name)) }}"
+            <a href="{{ route('metrics.network.difficulty', $coin->slug) }}"
                 class="mt-2 sm:mt-3 block w-fit ml-auto text-xs xs:text-sm text-indigo-500 hover:text-indigo-600">
                 {{ __('Graph and history of changes') }}
             </a>

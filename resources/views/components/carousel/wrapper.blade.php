@@ -3,9 +3,8 @@
 <x-carousel.list :adCategory="$adCategory ?? null" :items="$items" :blade="$blade" :model="$model" :big="$big" :sm="$sm" />
 
 <div draggable="false"
-    class="shrink-0 snap-start mr-2 sm:mr-4 w-[calc(100%-1.4rem)] xs:w-[calc(50%-1rem)] sm:w-[calc(50%-1.6rem)] md:w-[calc(33.333%-1.5rem)] {{ !$big ? 'lg:w-[calc(50%-1.7rem)] xl:w-[calc(33.333%-1.5rem)]' : 'xl:w-[calc(25%-1.5rem)]' }}">
-    <div
-        class="card relative sm:max-w-md h-full bg-white/40 dark:bg-slate-900/40 border border-slate-300 dark:border-slate-700 overflow-hidden rounded-2xl flex flex-col offer-card">
+    class="flex shrink-0 snap-start mr-2 sm:mr-4 w-[calc(100%-1.4rem)] xs:w-[calc(50%-1rem)] sm:w-[calc(50%-1.6rem)] md:w-[calc(33.333%-1.5rem)] {{ !$big ? 'lg:w-[calc(50%-1.7rem)] xl:w-[calc(33.333%-1.5rem)]' : 'xl:w-[calc(25%-1.5rem)]' }}">
+    <x-block.card class="card p-0!">
         @switch($model)
             @case('ad')
                 <div class="w-full aspect-4/3 overflow-hidden rounded-2xl flex justify-center items-center">
@@ -31,8 +30,7 @@
 
                     <div class="mt-2 md:mt-3">
                         <a class="block w-full" href="{{ route('ads', ['adCategory' => 'miners']) }}">
-                            <x-buttons.primary-button
-                                class="w-full justify-center">{{ __('Open') }}</x-buttons.primary-button>
+                            <x-buttons.primary-button class="w-full justify-center">{{ __('Open') }}</x-buttons.primary-button>
                         </a>
                     </div>
                 </div>
@@ -61,8 +59,7 @@
 
                     <div class="mt-2 md:mt-3">
                         <a class="block w-full" href="{{ route('hostings') }}">
-                            <x-buttons.primary-button
-                                class="w-full justify-center">{{ __('Open') }}</x-buttons.primary-button>
+                            <x-buttons.primary-button class="w-full justify-center">{{ __('Open') }}</x-buttons.primary-button>
                         </a>
                     </div>
                 </div>
@@ -81,8 +78,7 @@
 
                 <div class="flex flex-col grow justify-between p-2 sm:p-3">
                     <div>
-                        <p
-                            class="text-xs xs:text-sm md:text-base text-slate-800 dark:text-slate-200 font-bold">
+                        <p class="text-xs xs:text-sm md:text-base text-slate-800 dark:text-slate-200 font-bold">
                             {{ __('Media platform') }}<br>TM Insight
                         </p>
 
@@ -93,8 +89,7 @@
 
                     <div class="mt-2 md:mt-3">
                         <a class="block w-full" href="{{ route('insight.index') }}">
-                            <x-buttons.primary-button
-                                class="w-full justify-center">{{ __('Details') }}</x-buttons.primary-button>
+                            <x-buttons.primary-button class="w-full justify-center">{{ __('Details') }}</x-buttons.primary-button>
                         </a>
                     </div>
                 </div>
@@ -113,8 +108,7 @@
 
                 <div class="flex flex-col grow justify-between p-2 sm:p-3">
                     <div>
-                        <p
-                            class="text-xs xs:text-sm md:text-base text-slate-800 dark:text-slate-200 font-bold">
+                        <p class="text-xs xs:text-sm md:text-base text-slate-800 dark:text-slate-200 font-bold">
                             {{ __('Full catalog of GPU') }}
                         </p>
 
@@ -125,12 +119,11 @@
 
                     <div class="mt-2 md:mt-3">
                         <a class="block w-full" href="{{ route('ads', ['adCategory' => 'gpus']) }}">
-                            <x-buttons.primary-button
-                                class="w-full justify-center">{{ __('Open') }}</x-buttons.primary-button>
+                            <x-buttons.primary-button class="w-full justify-center">{{ __('Open') }}</x-buttons.primary-button>
                         </a>
                     </div>
                 </div>
             @break
         @endswitch
-    </div>
+    </x-block.card>
 </div>

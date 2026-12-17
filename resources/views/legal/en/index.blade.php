@@ -40,7 +40,7 @@
                 <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
 
                     <div
-                        class="bg-slate-50 dark:bg-slate-800/40 border border-slate-300 dark:border-slate-700 p-5 rounded-2xl flex flex-col justify-between hover:border-indigo-500/50 transition group">
+                        class="bg-slate-50 dark:bg-slate-900/40 border border-slate-300 dark:border-slate-700 p-5 rounded-2xl flex flex-col justify-between hover:border-indigo-500/50 transition group">
                         <div class="space-y-3">
                             <div class="w-10 h-10 bg-indigo-500/10 border border-indigo-500/30 rounded-2xl flex items-center justify-center text-xl shadow">
                                 📋</div>
@@ -54,7 +54,7 @@
                     </div>
 
                     <div
-                        class="bg-slate-50 dark:bg-slate-800/40 border border-slate-300 dark:border-slate-700 p-5 rounded-2xl flex flex-col justify-between hover:border-emerald-500/50 transition group">
+                        class="bg-slate-50 dark:bg-slate-900/40 border border-slate-300 dark:border-slate-700 p-5 rounded-2xl flex flex-col justify-between hover:border-emerald-500/50 transition group">
                         <div class="space-y-3">
                             <div class="w-10 h-10 bg-emerald-500/10 border border-emerald-500/30 rounded-2xl flex items-center justify-center text-xl shadow">
                                 💸</div>
@@ -68,7 +68,7 @@
                     </div>
 
                     <div
-                        class="bg-slate-50 dark:bg-slate-800/40 border border-slate-300 dark:border-slate-700 p-5 rounded-2xl flex flex-col justify-between hover:border-indigo-500/50 transition group">
+                        class="bg-slate-50 dark:bg-slate-900/40 border border-slate-300 dark:border-slate-700 p-5 rounded-2xl flex flex-col justify-between hover:border-indigo-500/50 transition group">
                         <div class="space-y-3">
                             <div class="w-10 h-10 bg-indigo-500/10 border border-indigo-500/30 rounded-2xl flex items-center justify-center text-xl shadow">
                                 ⚡</div>
@@ -82,7 +82,7 @@
                     </div>
 
                     <div
-                        class="bg-slate-50 dark:bg-slate-800/40 border border-slate-300 dark:border-slate-700 p-5 rounded-2xl flex flex-col justify-between hover:border-emerald-500/50 transition group">
+                        class="bg-slate-50 dark:bg-slate-900/40 border border-slate-300 dark:border-slate-700 p-5 rounded-2xl flex flex-col justify-between hover:border-emerald-500/50 transition group">
                         <div class="space-y-3">
                             <div class="w-10 h-10 bg-emerald-500/10 border border-emerald-500/30 rounded-2xl flex items-center justify-center text-xl shadow">
                                 📦</div>
@@ -96,7 +96,7 @@
                     </div>
 
                     <div
-                        class="bg-slate-50 dark:bg-slate-800/40 border border-slate-300 dark:border-slate-700 p-5 rounded-2xl flex flex-col justify-between hover:border-indigo-500/50 transition group">
+                        class="bg-slate-50 dark:bg-slate-900/40 border border-slate-300 dark:border-slate-700 p-5 rounded-2xl flex flex-col justify-between hover:border-indigo-500/50 transition group">
                         <div class="space-y-3">
                             <div class="w-10 h-10 bg-indigo-500/10 border border-indigo-500/30 rounded-2xl flex items-center justify-center text-xl shadow">
                                 🏗️</div>
@@ -110,7 +110,7 @@
                     </div>
 
                     <div
-                        class="bg-slate-50 dark:bg-slate-800/40 border border-slate-300 dark:border-slate-700 p-5 rounded-2xl flex flex-col justify-between hover:border-rose-500/50 transition group">
+                        class="bg-slate-50 dark:bg-slate-900/40 border border-slate-300 dark:border-slate-700 p-5 rounded-2xl flex flex-col justify-between hover:border-rose-500/50 transition group">
                         <div class="space-y-3">
                             <div class="w-10 h-10 bg-rose-500/10 border border-rose-500/30 rounded-2xl flex items-center justify-center text-xl shadow">
                                 🚨</div>

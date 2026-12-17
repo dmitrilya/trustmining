@@ -72,7 +72,7 @@ $watch('currentTheme', value => {
         }">
     <main>
         <div x-data="{ period: '1y', items: [] }"
-            @if (in_array('graph', $blocks) || in_array('history', $blocks)) x-init="fetch('{{ route('metrics.network.get_difficulty', ['coin' => strtolower($coin->name), 'period' => in_array('graph', $blocks) ? 372 : 76]) }}')
+            @if (in_array('graph', $blocks) || in_array('history', $blocks)) x-init="fetch('{{ route('metrics.network.get_difficulty', ['coin' => $coin->slug, 'period' => in_array('graph', $blocks) ? 372 : 76]) }}')
                 .then(r => r.json())
                 .then(data => {
                     @if (in_array('graph', $blocks)) window.buildGraph(data.difficulties, period, 'graph', 'value'); @endif
@@ -80,7 +80,7 @@ $watch('currentTheme', value => {
             difficulty.value != difficulties[i + 1].value);
             })"
             @endif>
-            <a href="{{ route('metrics.network.difficulty', ['coin' => strtolower($coin->name)]) }}" target="_blank"
+            <a href="{{ route('metrics.network.difficulty', ['coin' => $coin->slug]) }}" target="_blank"
                 class="flex items-center mb-4 md:px-6 lg:px-9 xl:px-12">
                 <x-application-logo lang="en" />
                 <h1 class="ml-1.5 text-[0.9rem] font-bold text-slate-800 dark:text-slate-200">

@@ -14,35 +14,37 @@
 
             @include('calculator.components.description')
 
-            <div class="mt-4 sm:mt-6 md:px-2 lg:px-4 md:pb-2 lg:pb-4">
+            <div class="mt-4 sm:mt-6">
                 @include('calculator.components.liked')
             </div>
         </x-block.big-card>
 
         @include('banner.components.preview-responsive')
-        <div class="xl:hidden flex justify-center gap-2 sm:gap-4">
-            @include('banner.components.preview', ['size' => 'md'])
-            @include('banner.components.preview', ['size' => 'md'])
-        </div>
 
         <x-block.titled-section :title="__('Best value offers') . ' ' . $selModel['n']">
             <x-carousel.carousel :items="$ads" blade="ad.components.card" model="ad" :big="true" />
         </x-block.titled-section>
 
-        @include('banner.components.preview-responsive')
-        <div class="flex justify-center gap-2 sm:gap-4">
-            @include('banner.components.preview', ['size' => 'sm'])
-            @include('banner.components.preview', ['size' => 'sm'])
-        </div>
-
-        @include('calculator.components.why-tm')
-        
         <div class="xl:hidden flex justify-center gap-2 sm:gap-4">
             @include('banner.components.preview', ['size' => 'md'])
             @include('banner.components.preview', ['size' => 'md'])
         </div>
 
+        @include('calculator.components.why-tm')
+
+        @include('banner.components.preview-responsive')
+        <div class="xl:hidden flex justify-center gap-2 sm:gap-4">
+            @include('banner.components.preview', ['size' => 'sm'])
+            @include('banner.components.preview', ['size' => 'sm'])
+        </div>
+
         @include('calculator.components.faq')
+
+        @include('banner.components.preview-responsive')
+        <div class="xl:hidden flex justify-center gap-2 sm:gap-4">
+            @include('banner.components.preview', ['size' => 'md'])
+            @include('banner.components.preview', ['size' => 'md'])
+        </div>
     </div>
 
     @include('banner.components.template-script')

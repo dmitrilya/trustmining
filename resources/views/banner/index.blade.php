@@ -74,10 +74,10 @@
                 <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
                     <template x-for="(item, key) in templates" :key="key">
                         <button type="button" @click="template = key; $nextTick(() => syncBannerGroup())"
-                            class="px-2 py-2 sm:py-3 text-xs sm:text-sm font-bold rounded-2xl border transition duration-300"
+                            class="px-2 py-2 sm:py-3 text-xs sm:text-sm rounded-2xl border transition duration-300"
                             :class="template === key ?
                                 'text-indigo-500 bg-indigo-500/10 border-indigo-500/30' :
-                                'bg-white dark:bg-slate-800 border-slate-300 dark:border-slate-700 text-slate-600 dark:text-slate-400 opacity-60'">
+                                'bg-white/40 dark:bg-slate-900/40 border-slate-300 dark:border-slate-700 text-slate-800 dark:text-slate-200'">
                             <span x-text="item.name"></span>
                         </button>
                     </template>

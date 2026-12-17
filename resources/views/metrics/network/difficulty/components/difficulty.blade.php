@@ -14,13 +14,13 @@
 
         <div class="flex justify-end space-x-2 xs:space-x-3 sm:space-x-4">
             <x-inputs.select name="coin_id" :key="$coin->id" :items="\App\Models\Database\Coin::has('networkDifficulties')
-                ->select(['id', 'abbreviation', 'name'])
+                ->select(['id', 'name', 'slug', 'abbreviation'])
                 ->get()
                 ->map(
                     fn($coin) => [
                         'key' => $coin->id,
                         'value' => $coin->abbreviation,
-                        'href' => route('metrics.network.difficulty', ['coin' => strtolower($coin->name)]),
+                        'href' => route('metrics.network.difficulty', ['coin' => $coin->slug]),
                     ],
                 )
                 ->keyBy('key')" :icon="['type' => 'value', 'path' => '/storage/coins/']" />

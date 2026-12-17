@@ -88,7 +88,8 @@
         </div>
         <div class="w-full lg:w-md max-w-md mx-auto">
             <div class="h-full flex items-start group border p-2 sm:p-4 border-slate-300 dark:border-slate-700 rounded-2xl">
-                <div class="break-all text-slate-800 dark:text-slate-200" x-text='`<script src="{{ url('/') }}/build/assets/coin-stat-widjet.js" data-coin="${selectedCoin.toLowerCase()}" data-theme="${theme}" data-blocks="${blocks.join(",")}"></script>`'></div>
+                <div class="break-all text-slate-800 dark:text-slate-200" x-text='`<script src="{{ url('/') }}/build/assets/coin-stat-widjet.js" data-coin="${selectedCoin.toLowerCase()}" data-theme="${theme}" data-blocks="${blocks.join("
+                    ,")}"></script>`'></div>
 
                 <svg @click="navigator.clipboard.writeText($el.previousElementSibling.innerText)
                             .then(() => pushToastAlert('{{ __('Code successfully copied') }}', 'success'))"

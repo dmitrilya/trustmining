@@ -46,15 +46,18 @@
         </x-slot>
     @endif
 
-    <x-block.base-container>
+    <x-block.base-container :class="$attributes->has('preview') ? 'banners-preview' : ''">
         <div class="lg:grid grid-cols-12 gap-4 items-start relative" x-data="{ showSidebar: window.matchMedia('(min-width: 1024px)').matches }" x-init="if (!showSidebar) window.initLazyComponent($data, '1024px')">
             <template x-if="showSidebar">
                 <div class="hidden lg:flex flex-col lg:col-span-3 xl:col-span-2 gap-4">
                     @include('insight.components.menu', ['channel' => $attributes->get('channel')])
 
-                    @if (isset($leftSidebar))
-                        {{ $leftSidebar }}
+                    @if ($attributes->has('preview'))
+                        @include('banner.components.preview', ['size' => 'sm'])
+                        @include('banner.components.preview', ['size' => 'sm'])
                     @endif
+
+                    {{ $leftSidebar ?? null }}
 
                     @include('insight.components.popular-article')
                 </div>
@@ -65,16 +68,26 @@
             </div>
 
             <template x-if="showSidebar">
-                <div class="hidden lg:flex flex-col h-full lg:col-span-3 gap-4">
+                <div class="hidden lg:flex flex-col lg:col-span-3 gap-4">
                     @include('insight.components.top-channels')
 
-                    <x-ai-kodex targetWidth="0" />
-                    
-                    @if (isset($rightSidebar))
-                        {{ $rightSidebar }}
+                    @if ($attributes->has('preview'))
+                        @include('banner.components.preview', ['size' => 'md'])
+                        @include('banner.components.preview', ['size' => 'md'])
                     @endif
 
-                    <div id="toc-lg-container"></div>
+                    {{ $rightSidebar ?? null }}
+
+                    @if ($btc = App\Models\Database\Coin::where('abbreviation', 'btc')->first())
+                        <x-widjets.voting :category="\App\Enums\VotingCategory::coin_rate_prediction" :candidate="$btc" type="widjet" />
+                    @endif
+
+                    @if ($attributes->has('preview'))
+                        @include('banner.components.preview', ['size' => 'md'])
+                        @include('banner.components.preview', ['size' => 'md'])
+                    @endif
+
+                    <x-ai-kodex targetWidth="0" />
                 </div>
             </template>
         </div>

@@ -1,7 +1,7 @@
 <x-app-layout noindex="true" :title='__("errors.default.$code.title")'>
     <x-block.base-container>
         <x-block.big-card>
-            <div class="mx-auto md:grid md:grid-cols-12 md:grid-rows-[auto,auto,1fr] md:gap-x-4 lg:gap-x-6 offer-card">
+            <div class="mx-auto md:grid md:grid-cols-12 md:grid-rows-[auto,auto,1fr] md:gap-x-4 lg:gap-x-6">
                 <div class="md:col-span-5 md:border-r border-slate-300 dark:border-slate-700 md:pr-4 lg:pr-6">
                     <div class="h-full flex flex-col justify-between">
                         <div class="flex gap-2" x-data="{ active: 0 }">

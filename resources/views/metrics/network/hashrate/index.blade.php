@@ -9,7 +9,7 @@
 
     <div class="flex flex-wrap gap-2 sm:gap-3 mb-4 sm:mb-6">
         @if ($coin->networkDifficulties()->exists())
-            <a href="{{ route('metrics.network.difficulty', ['coin' => strtolower(request()->route()->coin->name)]) }}"
+            <a href="{{ route('metrics.network.difficulty', ['coin' => $coin->slug]) }}"
                 class="flex items-center cursor-pointer px-2 py-1 xs:px-2 md:px-3 md:py-2 font-semibold text-xs lg:text-sm border rounded-2xl border-slate-300 dark:border-slate-700 hover:border-indigo-500 dark:hover:border-indigo-700 text-slate-600 dark:text-slate-400 group-hover:text-indigo-600 dark:group-hover:text-slate-200">
                 {{ __('Difficulty') }}
             </a>
@@ -19,14 +19,14 @@
             {{ __('Hashrate') }}
         </a>
         @if ($coin->coinRates()->exists())
-            <a href="{{ route('metrics.coin.rate', ['coin' => strtolower(request()->route()->coin->name)]) }}"
+            <a href="{{ route('metrics.coin.rate', ['coin' => $coin->slug]) }}"
                 class="flex items-center cursor-pointer px-2 py-1 xs:px-2 md:px-3 md:py-2 font-semibold text-xs lg:text-sm border rounded-2xl border-slate-300 dark:border-slate-700 hover:border-indigo-500 dark:hover:border-indigo-700 text-slate-600 dark:text-slate-400 group-hover:text-indigo-600 dark:group-hover:text-slate-200">
                 {{ __('Rate') }}
             </a>
         @endif
     </div>
 
-    <div x-data="{ period: '3m', items: [] }" x-init="axios.get('{{ route('metrics.network.get_hashrate', ['coin' => strtolower($coin->name)]) }}').then(r => {
+    <div x-data="{ period: '3m', items: [] }" x-init="axios.get('{{ route('metrics.network.get_hashrate', ['coin' => $coin->slug]) }}').then(r => {
         window.buildGraph(r.data.hashrates, period, 'graph', 'value');
         items = r.data.hashrates.reverse().splice(0, 91);
     })">
@@ -82,13 +82,13 @@
                 </div>
 
                 <x-inputs.select name="coin_id" :key="$coin->id" :items="\App\Models\Database\Coin::has('networkHashrates')
-                    ->select(['id', 'abbreviation', 'name'])
+                    ->select(['id', 'name', 'slug', 'abbreviation'])
                     ->get()
                     ->map(
                         fn($coin) => [
                             'key' => $coin->id,
                             'value' => $coin->abbreviation,
-                            'href' => route('metrics.network.hashrate', ['coin' => strtolower($coin->name)]),
+                            'href' => route('metrics.network.hashrate', ['coin' => $coin->slug]),
                         ],
                     )
                     ->keyBy('key')" :icon="['type' => 'value', 'path' => '/storage/coins/']" />

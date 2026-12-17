@@ -1,11 +1,8 @@
-<div
-    class="card sm:max-w-md h-full bg-white/40 dark:bg-slate-900/40 border border-slate-300 dark:border-slate-700 overflow-hidden rounded-2xl flex flex-col">
+<x-block.card class="card p-0!">
     @if (count($gpu->images))
         <div class="w-full aspect-4/3 overflow-hidden rounded-2xl justify-center items-center">
-            <a class="block w-full" draggable="false"
-                href="{{ route('ads', ['adCategory' => 'gpus', 'gpu_model' => $gpu->slug]) }}" x-data="{ shown: false }"
-                x-intersect.once.margin.300px="shown = true"
-                aria-label="{{ $gpu->gpuBrand->name . ' ' . $gpu->name }} offers">
+            <a class="block w-full" draggable="false" href="{{ route('ads', ['adCategory' => 'gpus', 'gpu_model' => $gpu->slug]) }}" x-data="{ shown: false }"
+                x-intersect.once.margin.300px="shown = true" aria-label="{{ $gpu->gpuBrand->name . ' ' . $gpu->name }} offers">
                 @php
                     $preview = explode('.', $gpu->images[0]);
                     $previewxs = 'gpus/' . $preview[0] . '_224' . '.' . $preview[1];
@@ -35,13 +32,10 @@
             </p>
         </div>
 
-        <div class="mt-2 sm:mt-3">
-            <div class="relative flex mt-2 items-center">
-                <a class="block w-full" draggable="false"
-                    href="{{ route('ads', ['adCategory' => 'gpus', 'gpu_model' => $gpu->slug]) }}">
-                    <x-buttons.primary-button class="w-full justify-center">{{ __('Buy') }}</x-buttons.primary-button>
-                </a>
-            </div>
+        <div class="relative flex mt-2 items-center">
+            <a class="block w-full" draggable="false" href="{{ route('ads', ['adCategory' => 'gpus', 'gpu_model' => $gpu->slug]) }}">
+                <x-buttons.primary-button class="w-full justify-center">{{ __('Buy') }}</x-buttons.primary-button>
+            </a>
         </div>
     </div>
-</div>
+</x-block.card>

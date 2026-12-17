@@ -127,7 +127,7 @@ class SendEmailNotifications implements ShouldQueue
                         $body .= __('Blocks before recalculation') . ': ' . $difficultyData['needBlocksTime'] . "\n";
                         $body .= __('Next difficulty prediction') . ': ' . ($difficultyData['prediction'] >= 0 ? '+' : '') . $difficultyData['prediction'] . '%';
                     }
-                    $link = route('metrics.network.difficulty', ['coin' => strtolower($this->n->name)]);
+                    $link = route('metrics.network.difficulty', ['coin' => $this->n->slug]);
                 }
                 break;
 

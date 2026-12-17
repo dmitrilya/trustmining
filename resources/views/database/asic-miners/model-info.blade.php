@@ -1,5 +1,5 @@
 <x-block.big-card itemscope itemtype="https://schema.org/Product" x-data={} x-init="addView('asic-model', {{ $model->id }})">
-    <div class="mx-auto md:grid md:grid-cols-3 md:grid-rows-[auto,auto,1fr] md:gap-x-4 lg:gap-x-6">
+    <div class="md:grid md:grid-cols-3 md:grid-rows-[auto,auto,1fr] md:gap-x-4 lg:gap-x-6">
         <div class="md:col-span-2 md:border-r border-slate-300 dark:border-slate-700 md:pr-4 lg:pr-6">
             <meta itemprop="brand" content="{{ $brand->name }}" />
             <div class="flex justify-between">

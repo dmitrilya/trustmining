@@ -18,7 +18,7 @@
 
         <x-tg-auth />
 
-        <form method="POST" action="{{ route('difficulty-subscribe', ['coin' => strtolower($coin->name)]) }}"
+        <form method="POST" action="{{ route('difficulty-subscribe', ['coin' => $coin->slug]) }}"
             @submit.prevent="axios.post($el.action, new FormData($el)).then(r => {
                 if (!r.data.success) pushToastAlert(r.data.message, 'error');
                 else {

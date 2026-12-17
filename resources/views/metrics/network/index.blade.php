@@ -9,7 +9,7 @@
             <x-block.big-card :title="'⚙️ ' . __('Network difficulty')">
                 <div class="grid grid-cols-2 xs:grid-cols-3 lg:grid-cols-2 xl:grid-cols-3 gap-1">
                     @foreach ($difficultyCoins as $coin)
-                        <a href="{{ route('metrics.network.difficulty', strtolower($coin->name)) }}"
+                        <a href="{{ route('metrics.network.difficulty', $coin->slug) }}"
                             class="flex items-center gap-2 p-2 rounded-2xl bg-white/40 dark:bg-slate-900/40 border border-slate-300 dark:border-slate-700 hover:border-indigo-500 dark:hover:border-indigo-500">
                             <img src="{{ Storage::url('public/coins/' . $coin->abbreviation . '.webp') }}" alt="{{ $coin->name }} icon" class="w-5 h-5">
                             <div class="text-xs text-slate-600 dark:text-slate-400 truncate">{{ $coin->name }}</div>
@@ -21,7 +21,7 @@
             <x-block.big-card :title="'⚡ ' . __('Network hashrate')">
                 <div class="grid grid-cols-2 xs:grid-cols-3 lg:grid-cols-2 xl:grid-cols-3 gap-1">
                     @foreach ($hashrateCoins as $coin)
-                        <a href="{{ route('metrics.network.hashrate', strtolower($coin->name)) }}"
+                        <a href="{{ route('metrics.network.hashrate', $coin->slug) }}"
                             class="flex items-center gap-2 p-2 rounded-2xl bg-white/40 dark:bg-slate-900/40 border border-slate-300 dark:border-slate-700 hover:border-indigo-500 dark:hover:border-indigo-500">
                             <img src="{{ Storage::url('public/coins/' . $coin->abbreviation . '.webp') }}" alt="{{ $coin->name }} icon" class="w-5 h-5">
                             <div class="text-xs text-slate-600 dark:text-slate-400 truncate">{{ $coin->name }}</div>

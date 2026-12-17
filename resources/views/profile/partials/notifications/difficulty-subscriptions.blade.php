@@ -4,8 +4,7 @@
         $notification = \App\Models\User\NotificationType::where('name', 'Difficulty changing')->first();
         $settings = collect($user->settings->notifications);
         $coins = \App\Models\Database\Coin::whereHas('networkDifficulties')
-            ->select(['id', 'name', 'abbreviation'])
-            ->get();
+            ->select(['id', 'name', 'abbreviation'])->get();
     @endphp
 
     <form x-data="{ coins: {{ $coins->whereIn('id', $settings[$notification->id]['c'])->values() }} }" x-init="$watch('coins', coins => settings[{{ $notification->id }}]['c'] = coins.map(coin => coin.id))"

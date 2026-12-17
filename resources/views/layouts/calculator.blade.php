@@ -7,7 +7,7 @@
         </h1>
     </x-slot>
 
-    <x-block.base-container>
+    <x-block.base-container :class="$attributes->has('preview') ? 'banners-preview' : ''">
         <div class="xl:flex items-start gap-4">
             <div class="flex-1 min-w-0 xl:max-w-[calc(100%-400px)]">
                 {{ $slot }}
@@ -25,13 +25,8 @@
                             @include('banner.components.preview', ['size' => 'md'])
                         @endif
 
-                        <x-ai-kodex targetWidth="1280" />
-
-                        @if ($article = App\Models\Insight\Content\Article::find(10000004))
-                            @include('insight.article.components.card', [
-                                'channel' => $article->channel->slug,
-                                'article' => $article,
-                            ])
+                        @if ($btc = App\Models\Database\Coin::where('abbreviation', 'btc')->first())
+                            <x-widjets.voting :category="\App\Enums\VotingCategory::coin_rate_prediction" :candidate="$btc" type="widjet" />
                         @endif
 
                         @if ($attributes->has('preview'))
@@ -40,6 +35,15 @@
                                 @include('banner.components.preview', ['size' => 'sm'])
                             </div>
                         @endif
+
+                        <x-ai-kodex targetWidth="1280" />
+
+                        {{-- @if ($article = App\Models\Insight\Content\Article::find(10000004))
+                            @include('insight.article.components.card', [
+                                'channel' => $article->channel->slug,
+                                'article' => $article,
+                            ])
+                        @endif --}}
 
                         @if ($attributes->has('preview'))
                             @include('banner.components.preview', ['size' => 'md'])

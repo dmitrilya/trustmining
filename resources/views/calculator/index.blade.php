@@ -12,7 +12,7 @@
 
             @include('calculator.components.description')
 
-            <div class="mt-4 sm:mt-6 md:px-2 lg:px-4 md:pb-2 lg:pb-4">
+            <div class="mt-4 sm:mt-6">
                 @include('calculator.components.liked')
             </div>
         </x-block.big-card>

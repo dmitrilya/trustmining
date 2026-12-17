@@ -172,7 +172,7 @@ $webRoutes = function () {
         Route::get('/', [MetricsController::class, 'index'])->name('metrics');
         Route::group(['prefix' => 'network'], function () {
             Route::get('/', [MetricsController::class, 'network'])->name('metrics.network');
-            Route::group(['prefix' => '{coin:name}'], function () {
+            Route::group(['prefix' => '{coin:slug}'], function () {
                 Route::get('/hashrate', [MetricsController::class, 'hashrate'])->name('metrics.network.hashrate');
                 Route::get('/get-hashrate', [MetricsController::class, 'getHashrate'])->name('metrics.network.get_hashrate');
                 Route::get('/difficulty', [MetricsController::class, 'difficulty'])->name('metrics.network.difficulty');
@@ -181,7 +181,7 @@ $webRoutes = function () {
         Route::group(['prefix' => 'coin'], function () {
             Route::get('/', [MetricsController::class, 'coin'])->name('metrics.coin');
             Route::get('/rates', [MetricsController::class, 'coinRates'])->name('metrics.coin.rates');
-            Route::group(['prefix' => '{coin:name}'], function () {
+            Route::group(['prefix' => '{coin:slug}'], function () {
                 Route::get('/rate', [MetricsController::class, 'coinRate'])->name('metrics.coin.rate');
                 Route::get('/get-rate', [MetricsController::class, 'getCoinRate'])->name('metrics.coin.get_rate');
             });
@@ -266,7 +266,7 @@ $webRoutes = function () {
             Route::patch('/dont-ask', [Controller::class, 'tgDontAsk']);
         });
 
-        Route::group(['prefix' => 'metrics/network/{coin:name}/difficulty'], function () {
+        Route::group(['prefix' => 'metrics/network/{coin:slug}/difficulty'], function () {
             Route::post('/subscribe', [MetricsController::class, 'difficultySubscribe'])->name('difficulty-subscribe');
             Route::post('/unsubscribe', [MetricsController::class, 'difficultyUnsubscribe'])->name('difficulty-unsubscribe');
         });

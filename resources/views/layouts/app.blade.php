@@ -179,9 +179,10 @@
         <meta itemprop="name" content="{{ $attributes->get('itemname') }}" />
     @endif
 
-    <div class="min-h-screen{{ request()->routeIs('insight.*') ? ' pb-17 lg:pb-0' : '' }}" x-data="{ filter: false }">
+    <div class="min-h-screen{{ request()->routeIs('insight.*') || (request()->routeIs('banner.preview') && request()->route('template') === 'insight') ? ' pb-17 lg:pb-0' : '' }}"
+        x-data="{ filter: false }">
         @include('layouts.header')
-        
+
         <main>
             {{ $slot }}
 

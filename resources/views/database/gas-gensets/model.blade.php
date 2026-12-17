@@ -27,7 +27,7 @@
                 @include('database.components.gpu-model-images')
             </div>
 
-            <div itemscope itemtype="https://schema.org/Product" class="mx-auto md:grid md:grid-cols-3 md:grid-rows-[auto,auto,1fr] md:gap-x-4 lg:gap-x-6"
+            <div itemscope itemtype="https://schema.org/Product" class="md:grid md:grid-cols-3 md:grid-rows-[auto,auto,1fr] md:gap-x-4 lg:gap-x-6"
                 x-data={} x-init="addView('gpu-model', {{ $model->id }})">
                 <div class="md:col-span-2 md:border-r border-slate-300 dark:border-slate-700 md:pr-4 lg:pr-6">
                     <h1 itemprop="name"

@@ -4,12 +4,20 @@ namespace App\Http\Controllers\Banner;
 
 use App\Http\Controllers\Controller;
 use Illuminate\Support\Facades\Cache;
+
 use App\Http\Requests\Banner\ExtendBannerRequest;
 use App\Http\Requests\Banner\StoreBannerRequest;
+
 use App\Services\BannerService;
-use App\Models\Banner\Banner;
-use App\Models\Insight\Content\Article;
 use App\Services\CalculatorService;
+use App\Services\MetricsService;
+
+use App\Models\Banner\Banner;
+use App\Models\Database\Coin;
+use App\Models\Insight\Channel;
+use App\Models\Insight\Content\Article;
+use App\Models\Insight\Content\Post;
+use App\Models\Insight\Content\Video;
 
 class BannerController extends Controller
 {
@@ -36,10 +44,27 @@ class BannerController extends Controller
                 $data['articles'] = Article::published()->orderByDesc('published_at')->limit(9)->get();
                 break;
             case 'insight':
-                # code...
+                $now = now();
+                $threeMonthsAgo = now()->subMonths(3);
+
+                $data = array_merge($data, [
+                    'topChannels' => Channel::orderByDesc('active_subscribers_count')->limit(10)->get(),
+                    'newArticles' => Article::published($now)->orderByDesc('published_at')->paginate(4),
+                    'popularArticles' => Article::published($now)
+                        ->withCount(['views as recent_views_count' => fn($q) => $q->where('created_at', '>=', $threeMonthsAgo)])
+                        ->orderByDesc('recent_views_count')->paginate(4),
+                    'newPosts' => Post::published($now)->orderByDesc('published_at')->paginate(4),
+                    'popularPosts' => Post::published($now)
+                        ->withCount(['views as recent_views_count' => fn($q) => $q->where('created_at', '>=', $threeMonthsAgo)])
+                        ->orderByDesc('recent_views_count')->paginate(4),
+                    'newVideos' => Video::published($now)->orderByDesc('published_at')->paginate(4),
+                    'popularVideos' => Video::published($now)
+                        ->withCount(['views as recent_views_count' => fn($q) => $q->where('created_at', '>=', $threeMonthsAgo)])
+                        ->orderByDesc('recent_views_count')->paginate(4)
+                ]);
                 break;
             case 'metrics':
-                # code...
+                $data = array_merge($data, (new MetricsService())->getdifficultyData(Coin::where('name', 'bitcoin')->first()));
                 break;
         }
 

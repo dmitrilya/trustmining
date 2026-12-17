@@ -5,13 +5,15 @@
 
     <x-block.big-card :transparent="true">
         <div class="flex items-start justify-between mb-1 sm:mb-2">
-            @include('insight.components.channel', [
-                'name' => $channel->name,
-                'slug' => $channel->slug,
-                'logo' => $channel->logo,
-                'subscribers' => $channel->active_subscribers_count,
-                'sm' => true,
-            ])
+            <div class="mb-2 sm:mb-4">
+                @include('insight.components.channel', [
+                    'name' => $channel->name,
+                    'slug' => $channel->slug,
+                    'logo' => $channel->logo,
+                    'subscribers' => $channel->active_subscribers_count,
+                    'sm' => true,
+                ])
+            </div>
 
             @if (!auth()->check())
                 <x-buttons.primary-button @click="$dispatch('open-modal', 'login')">

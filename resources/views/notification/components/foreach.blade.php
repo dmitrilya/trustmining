@@ -49,7 +49,7 @@
                         }
                     @endphp
 
-                    <x-notifications.notification :href="route('metrics.network.difficulty', ['coin' => strtolower($n->name)])" :type="$ntName" :date="$notification->created_at" :pretext="$n->name" :text="$text"></x-notifications.notification>
+                    <x-notifications.notification :href="route('metrics.network.difficulty', ['coin' => $n->slug])" :type="$ntName" :date="$notification->created_at" :pretext="$n->name" :text="$text"></x-notifications.notification>
                 @break
             @endswitch
         @break

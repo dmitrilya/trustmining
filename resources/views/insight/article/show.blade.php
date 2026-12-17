@@ -77,7 +77,7 @@
                 @endif
             </div>
 
-            <div itemprop="articleBody" class="ql-editor mt-6 sm:mt-8 lg:mt-10 text-xs xs:text-sm sm:text-base" x-init="toc($el, '{{ __('TOC') }}')">
+            <div itemprop="articleBody" class="ql-editor mt-6 sm:mt-8 lg:mt-10 text-xs xs:text-sm sm:text-base" x-init="$nextTick(() => toc($el, '{{ __('TOC') }}'))">
                 @if (isset($moderation) && isset($moderation->data['content']))
                     {!! $moderation->data['content'] !!}
                 @else
@@ -98,6 +98,10 @@
     @if (!isset($moderation))
         @include('insight.components.comments.comments', ['modelType' => 'article', 'model' => $article])
     @endif
+
+    <x-slot name="rightSidebar">
+        <div id="toc-lg-container"></div>
+    </x-slot>
 
     <x-modal name="delete-modal" focusable>
         <form method="post" class="p-6" action="{{ route('insight.article.destroy', ['channel' => $article->channel->slug, 'article' => $article->id]) }}">

@@ -133,7 +133,7 @@ class SendTGNotifications implements ShouldQueue
                             $text .= __('Next difficulty prediction') . ': ' . ($difficultyData['prediction'] >= 0 ? '+' : '') . $difficultyData['prediction'] . '%';
                         }
 
-                        $keyboard = [[['text' => __('View on the website'), 'url' => route('metrics.network.difficulty', ['coin' => strtolower($this->n->name)])]]];
+                        $keyboard = [[['text' => __('View on the website'), 'url' => route('metrics.network.difficulty', ['coin' => $this->n->slug])]]];
                         break;
                 }
                 break;

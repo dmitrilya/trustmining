@@ -1,8 +1,7 @@
-<div
-    class="card sm:max-w-md h-full bg-white/40 dark:bg-slate-900/40 border border-slate-300 dark:border-slate-700 overflow-hidden rounded-2xl flex flex-col">
+<x-block.card class="card p-0!">
     <div class="w-full overflow-hidden rounded-2xl justify-center items-center">
-        <a class="block w-full" draggable="false" href="{{ $href }}" x-data="{ shown: false }"
-            x-intersect.once.margin.300px="shown = true" aria-label="{{ $model->name }}">
+        <a class="block w-full" draggable="false" href="{{ $href }}" x-data="{ shown: false }" x-intersect.once.margin.300px="shown = true"
+            aria-label="{{ $model->name }}">
             @php
                 $previewxs = 'asic-miners/' . $model->slug . '_224' . '.webp';
                 $previewsm = 'asic-miners/' . $model->slug . '_380' . '.webp';
@@ -27,22 +26,17 @@
             <x-characteristics.characteristics class="mt-1 xs:mt-2">
                 @foreach (array_merge($characteristics, [['name' => __('Algorithm'), 'value' => $model->algorithm->name]]) as $characteristic)
                     @php
-                        $val =
-                            $characteristic['value'] instanceof \Closure
-                                ? $characteristic['value']($model)
-                                : $characteristic['value'];
+                        $val = $characteristic['value'] instanceof \Closure ? $characteristic['value']($model) : $characteristic['value'];
                     @endphp
                     <x-characteristics.characteristic :name="$characteristic['name']" :value="$val" />
                 @endforeach
             </x-characteristics.characteristics>
         </div>
 
-        <div class="mt-2 sm:mt-3">
-            <div class="relative flex mt-2 items-center">
-                <a class="block w-full" draggable="false" href="{{ $href }}">
-                    <x-buttons.primary-button class="w-full justify-center">{{ $buttonText }}</x-buttons.primary-button>
-                </a>
-            </div>
+        <div class="relative flex mt-2 items-center">
+            <a class="block w-full" draggable="false" href="{{ $href }}">
+                <x-buttons.primary-button class="w-full justify-center">{{ $buttonText }}</x-buttons.primary-button>
+            </a>
         </div>
     </div>
-</div>
+</x-block.card>

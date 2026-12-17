@@ -127,7 +127,7 @@ class SendWebNotifications implements ShouldQueue
                             $body .= __('Next difficulty prediction') . ': ' . ($difficultyData['prediction'] >= 0 ? '+' : '') . $difficultyData['prediction'] . '%';
                         }
 
-                        $link = route('metrics.network.difficulty', ['coin' => strtolower($this->n->name)]);
+                        $link = route('metrics.network.difficulty', ['coin' => $this->n->slug]);
                         break;
                     default:
                         $body = __('New notification');

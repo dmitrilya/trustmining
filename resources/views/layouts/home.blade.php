@@ -7,7 +7,7 @@
         </x-slot>
     @endif
 
-    <x-block.base-container>
+    <x-block.base-container :class="$attributes->has('preview') ? 'banners-preview' : ''">
         <div class="lg:grid grid-cols-12 gap-4 items-start relative" x-data="{ showSidebar: window.matchMedia('(min-width: 1024px)').matches }" x-init="if (!showSidebar) window.initLazyComponent($data, '1024px')">
             <template x-if="showSidebar">
                 <div class="hidden lg:flex flex-col lg:col-span-3 xl:col-span-2 gap-4">

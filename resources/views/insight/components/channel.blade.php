@@ -1,7 +1,7 @@
 @if (isset($clickable))
     <a href="{{ route('insight.channel.show', ['channel' => $slug]) }}" class="hover:opacity-80">
 @endif
-<div class="mb-2 sm:mb-4{{ isset($sm) ? '' : ' lg:mb-6' }} flex items-center">
+<div class="flex items-center">
     <div
         class="{{ isset($sm) ? 'min-w-12 w-12 h-12 sm:min-w-14 sm:w-14 sm:h-14' : 'min-w-16 w-16 h-16 sm:min-w-20 sm:w-20 sm:h-20 lg:min-w-28 lg:w-28 lg:h-28 lg:mr-4' }} mr-2 sm:mr-3 rounded-full border border-indigo-500 p-0.5">
         <img itemprop="logo" src="{{ Storage::url($logo) }}" alt="{{ $name }}" class="w-full rounded-full">
@@ -17,8 +17,7 @@
                 pushToastAlert('{{ __('Link successfully copied') }}', 'success');
             })" @endif>
             {{ '@' . $slug }}</div>
-        <div itemprop="interactionStatistic" itemscope itemtype="https://schema.org/InteractionCounter"
-            class="flex items-center">
+        <div itemprop="interactionStatistic" itemscope itemtype="https://schema.org/InteractionCounter" class="flex items-center">
             <svg class="{{ isset($sm) ? 'w-3 h-3 sm:w-4 sm:h-4' : 'w-4 h-4 sm:w-5 sm:h-5' }} text-slate-500" aria-hidden="true"
                 xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24">
                 <path stroke="currentColor" stroke-linecap="round" stroke-width="1.5"
@@ -26,13 +25,11 @@
             </svg>
 
             <meta itemprop="interactionType" content="https://schema.org/SubscribeAction" />
-            <div itemprop="userInteractionCount"
-                class="ml-1 sm:ml-2 text-xxs xs:text-xs{{ isset($sm) ? '' : ' lg:text-sm' }} text-slate-500">
+            <div itemprop="userInteractionCount" class="ml-1 sm:ml-2 text-xxs xs:text-xs{{ isset($sm) ? '' : ' lg:text-sm' }} text-slate-500">
                 {{ $subscribers }}</div>
         </div>
         @if (!isset($sm))
-            <p
-                class="mt-0.5 sm:mt-1 text-xs xs:text-sm{{ isset($sm) ? '' : ' lg:text-base' }} text-slate-600 dark:text-slate-400">
+            <p class="mt-0.5 sm:mt-1 text-xs xs:text-sm{{ isset($sm) ? '' : ' lg:text-base' }} text-slate-600 dark:text-slate-400">
                 {{ $description }}</p>
         @endif
     </div>

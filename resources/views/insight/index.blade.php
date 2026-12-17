@@ -2,28 +2,30 @@
     <div itemprop="mainEntity" itemscope itemtype="https://schema.org/ItemList">
         <meta itemprop="itemListOrder" content="https://schema.org/ItemListOrderDescending" />
 
-        @include('insight.components.content', [
-            'title' => 'Articles',
-            'model' => 'article',
-            'items' => [$newArticles, $popularArticles],
-            'route' => 'insight.content.get',
-            'routeData' => [],
-        ])
+        <div class="space-y-2 sm:space-y-4">
+            @include('insight.components.content', [
+                'title' => 'Articles',
+                'model' => 'article',
+                'items' => [$newArticles, $popularArticles],
+                'route' => 'insight.content.get',
+                'routeData' => [],
+            ])
 
-        @include('insight.components.content', [
-            'title' => 'Posts',
-            'model' => 'post',
-            'items' => [$newPosts, $popularPosts],
-            'route' => 'insight.content.get',
-            'routeData' => [],
-        ])
+            @include('insight.components.content', [
+                'title' => 'Posts',
+                'model' => 'post',
+                'items' => [$newPosts, $popularPosts],
+                'route' => 'insight.content.get',
+                'routeData' => [],
+            ])
 
-        @include('insight.components.content', [
-            'title' => 'Videos',
-            'model' => 'video',
-            'items' => [$newVideos, $popularVideos],
-            'route' => 'insight.content.get',
-            'routeData' => [],
-        ])
+            @include('insight.components.content', [
+                'title' => 'Videos',
+                'model' => 'video',
+                'items' => [$newVideos, $popularVideos],
+                'route' => 'insight.content.get',
+                'routeData' => [],
+            ])
+        </div>
     </div>
 </x-insight-layout>

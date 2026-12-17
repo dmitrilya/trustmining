@@ -63,12 +63,12 @@ window.toc = (article, name, needExpand = true, space = 'space-y-2') => {
         link.href = `#${id}`;
 
         if (heading.tagName.toLowerCase() === 'h3') {
-            listItem.classList.add('ml-2', 'list-none', 'text-slate-600', 'dark:text-slate-400', 'group-hover:text-slate-800', 'dark:group-hover:text-slate-200', 'marker:text-[1px]', 'text-xs', 'group', 'cursor-pointer', 'relative', 'pl-1.5', 'sm:pl-2', 'before:content-[""]', 'before:absolute', 'before:left-0', 'before:top-2', 'before:h-0.5', 'before:w-0.5', 'before:bg-current', 'before:rounded-full');
+            listItem.classList.add('ml-2', 'list-none', 'marker:text-[1px]', 'text-xs', 'group', 'cursor-pointer', 'relative', 'pl-1.5', 'sm:pl-2', 'before:content-[""]', 'before:absolute', 'before:left-0', 'before:top-2', 'before:h-0.5', 'before:w-0.5', 'before:bg-current', 'before:rounded-full');
         } else {
             listItem.classList.add('list-none', 'text-xs', 'group', 'cursor-pointer');
         }
 
-        link.classList.add('text-slate-600', 'dark:text-slate-400', 'group-hover:text-slate-800', 'dark:group-hover:text-slate-200');
+        link.classList.add('text-slate-800', 'dark:text-slate-200', 'hover:text-indigo-600', 'dark:hover:text-emerald-400');
 
         link.addEventListener('click', (e) => {
             e.preventDefault();
@@ -82,13 +82,13 @@ window.toc = (article, name, needExpand = true, space = 'space-y-2') => {
 
     const tocLgContainer = document.getElementById('toc-lg-container');
     const tocContainer = document.getElementById('toc-container');
-    tocLgContainer.classList.add('sticky', 'p-4', 'bg-white/40', 'dark:bg-slate-900/40', 'border', 'border-slate-300', 'dark:border-slate-700', 'shadow', 'shadow-logo-color', 'rounded-2xl');
+    tocLgContainer.classList.add('p-4', 'bg-white/40', 'dark:bg-slate-900/40', 'border', 'border-slate-300', 'dark:border-slate-700', 'shadow', 'shadow-logo-color', 'rounded-2xl');
     tocLgContainer.style.top = document.getElementById('head')?.offsetHeight + 16 + 'px';
     tocContainer.classList.add('min-h-[129px]');
 
     const blockName = document.createElement('p');
     blockName.textContent = name;
-    blockName.classList.add('mb-4', 'text-base', 'text-slate-600', 'dark:text-slate-400', 'font-bold');
+    blockName.classList.add('text-xxs', 'text-slate-500', 'uppercase', 'tracking-widest', 'sm:text-xs', 'mb-2', 'sm:mb-3');
 
     tocLgContainer.appendChild(blockName);
     tocLgContainer.appendChild(tocList);

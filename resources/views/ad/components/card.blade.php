@@ -1,4 +1,4 @@
-<x-block.card class="card offer-card flex flex-col p-0! h-full" x-data="{
+<x-block.card class="card offer-card p-0!" x-data="{
     hidden: {{ $ad->hidden ? 'true' : 'false' }},
     toggle() {
         toggleHidden({{ $ad->id }}).then(r => this.hidden = r ? !this.hidden : this.hidden);
