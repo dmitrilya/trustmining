@@ -1,5 +1,5 @@
 <nav>
-    <div class="flex justify-between h-12 lg:h-14">
+    <div class="flex justify-between h-10 lg:h-12 pt-1 lg:pt-2">
         <div class="w-full flex">
             <div class="shrink-0 flex items-center">
                 <a href="{{ route('home') }}">

@@ -40,7 +40,7 @@ class CacheHomePageData extends Command
     public function handle()
     {
         $location = session('user_location');
-        $miners = $this->getAds(AdCategory::where('name', 'miners')->value('id'));
+        $miners = $this->getAds(AdCategory::where('name', 'miners')->value('id'))->where('ads.moderation', false)->where('ads.hidden', false);
         $monthAgo = now()->subMonth();
 
         if ($location && $location['source'] == 'geo') $miners->orderByRaw("CASE WHEN cities.name = ? THEN 1 ELSE 0 END DESC", [$location['city']]);
@@ -56,7 +56,7 @@ class CacheHomePageData extends Command
             'gpuModels' => GPUModel::select(['id', 'name', 'slug', 'images', 'max_power', 'gpu_brand_id'])->with(['gpuBrand:id,name,slug'])
                 ->withCount('ads')->orderByDesc('ads_count')->limit(9)->get(),
             'miners' => $miners->orderByDesc('ads.ordering_id')->limit(9)->get(),
-            'hostings' => $this->getHostings(null)->inRandomOrder()->limit(9)->get(),
+            'hostings' => $this->getHostings(null)->where('moderation', false)->inRandomOrder()->limit(9)->get(),
             'forumQuestions' => ForumQuestion::where('published', true)->select(['id', 'forum_subcategory_id', 'theme', 'created_at'])
                 ->with(['forumSubcategory:id,name,slug,forum_category_id', 'forumSubcategory.forumCategory:id,name,slug'])
                 ->withCount('moderatedForumAnswers')->withCount('views')->latest()->limit(3)->get(),

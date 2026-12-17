@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="{{ str_replace('_', '-', app()->getLocale()) }}">
+<html lang="{{ str_replace('_', '-', app()->getLocale()) }}" class="{{ $theme ?? 'light' }} bg-white dark:bg-slate-900">
 
 <head>
     <link rel="canonical" href="{{ $attributes->get('canonical') ?? url()->current() }}">
@@ -54,6 +54,7 @@
 
     <meta name="should-ask-location" content="{{ $shouldAskLocation ? 'true' : 'false' }}">
     <meta name="color-scheme" content="light dark">
+    <meta id="theme-color-meta" name="theme-color" content="{{ ($theme ?? 'light') === 'dark' ? '#0f172a' : '#ffffff' }}">
 
     @auth
         <meta name="user-id" content="{{ ($user = Auth::user())->id }}">
@@ -162,7 +163,7 @@
     </script>
 </head>
 
-<body class="font-sans antialiased overflow-x-hidden {{ $theme ?? 'light' }}" x-data="{ theme: '{{ $theme ?? 'light' }}' }"
+<body class="bg-white dark:bg-slate-900 font-sans antialiased overflow-x-hidden {{ $theme ?? 'light' }}" x-data="{ theme: '{{ $theme ?? 'light' }}' }"
     @if (!$theme) x-init="if (window.matchMedia('(prefers-color-scheme: dark)').matches) {
                 document.body.classList.add('dark');
                 document.body.classList.remove('light');
