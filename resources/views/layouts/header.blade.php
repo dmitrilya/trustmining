@@ -1,5 +1,5 @@
 <div id="head"
-    class="sticky top-0 left-0 z-50 {{ !isset($header) ? 'h-10 lg:h-12' : 'h-[calc(4.75rem+var(--header-extra,0px))] sm:h-[calc(5.25rem+var(--header-extra,0px))] lg:h-[calc(5.75rem+var(--header-extra,0px))]' }}"
+    class="sticky top-0 left-0 z-50 {{ !isset($header) ? 'h-11 lg:h-13' : 'h-[calc(5.25rem+var(--header-extra,0px))] sm:h-[calc(5.75rem+var(--header-extra,0px))] lg:h-[calc(6.25rem+var(--header-extra,0px))]' }}"
     x-data="{
         open: false,
         openAds: false,
@@ -73,7 +73,7 @@
             @include('layouts.navigation')
 
             @if (isset($header))
-                <header x-ref="pageHeader" class="min-h-9 sm:min-h-11 py-1 flex items-center [--header-base:36px] sm:[--header-base:44px]">
+                <header x-ref="pageHeader" class="min-h-10 sm:min-h-12 py-1 flex items-center [--header-base:40px] sm:[--header-base:48px]">
                     <div class="w-full min-w-0">
                         {{ $header }}
                     </div>
