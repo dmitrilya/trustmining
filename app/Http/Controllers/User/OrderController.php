@@ -7,29 +7,32 @@ use Illuminate\Support\Facades\Auth;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\StoreOrderRequest;
 
-use App\Models\User\Order;
 use App\Services\Payment\OrderService;
+use App\Enums\PaymentMethod;
 
 class OrderController extends Controller
 {
     public function create()
     {
-        return view('order.create', ['user' => Auth::user()]);
+        return view('order.create', [
+            'user' => Auth::user(),
+            'payments' => PaymentMethod::cases(),
+        ]);
     }
 
-    public function store(StoreOrderRequest $request, OrderService $orders)
+    public function store(StoreOrderRequest $request, OrderService $orderService)
     {
-        return $orders->createBalanceOrder($request->user(), (int) $request->amount, $request->method);
+        return $orderService->createBalanceOrder($request->user(), (int) $request->amount, PaymentMethod::from((int) $request->method_id));
     }
 
-    public function webhook(Request $request, OrderService $orders)
+    public function webhook(Request $request, OrderService $orderService)
     {
-        $orders->handleAcquiringWebhook($request->all());
+        $orderService->handleAcquiringWebhook($request->all());
 
         return response('OK');
     }
 
-    public function invoiceWebhook(Request $request, OrderService $orders)
+    public function invoiceWebhook(Request $request, OrderService $orderService)
     {
         $secret = config('services.tinkoff.invoice_webhook_token');
 
@@ -37,7 +40,7 @@ class OrderController extends Controller
 
         if (!$request->filled('invoiceId')) return response('Bad Request', 400);
 
-        $orders->handleInvoiceWebhook((string) $request->invoiceId);
+        $orderService->handleInvoiceWebhook((string) $request->invoiceId);
 
         return response('OK');
     }

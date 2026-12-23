@@ -3,6 +3,7 @@
 namespace Database\Seeders;
 
 use Illuminate\Database\Seeder;
+use Illuminate\Support\Facades\DB;
 
 class TariffSeeder extends Seeder
 {
@@ -13,7 +14,7 @@ class TariffSeeder extends Seeder
      */
     public function run()
     {
-        \DB::table('tariffs')->insert([
+        DB::table('tariffs')->insert([
             [
                 'name' => 'Resale',
                 'description' => 'For small points of sale',

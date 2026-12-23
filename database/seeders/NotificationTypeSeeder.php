@@ -3,6 +3,7 @@
 namespace Database\Seeders;
 
 use Illuminate\Database\Seeder;
+use Illuminate\Support\Facades\DB;
 
 class NotificationTypeSeeder extends Seeder
 {
@@ -13,7 +14,7 @@ class NotificationTypeSeeder extends Seeder
      */
     public function run()
     {
-        \DB::table('notification_types')->insert([
+        DB::table('notification_types')->insert([
             [
                 'name' => 'Price change',
                 'settings' => ["c" => ["d", "c"]]

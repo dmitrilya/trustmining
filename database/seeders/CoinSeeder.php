@@ -4,6 +4,7 @@ namespace Database\Seeders;
 
 use Illuminate\Database\Seeder;
 use App\Models\Database\Algorithm;
+use Illuminate\Support\Facades\DB;
 
 class CoinSeeder extends Seeder
 {
@@ -16,7 +17,7 @@ class CoinSeeder extends Seeder
     {
         $algos = Algorithm::all();
 
-        \DB::table('coins')->insert([
+        DB::table('coins')->insert([
             ["name" => "USDT", "abbreviation" => "USDT", "algorithm_id" => null, "paymentable" => true, "merged_group" => null],
             ["name" => "Ruble", "abbreviation" => "RUB", "algorithm_id" => null, "paymentable" => true, "merged_group" => null],
             ["name" => "Renminbi", "abbreviation" => "CNY", "algorithm_id" => null, "paymentable" => true, "merged_group" => null],

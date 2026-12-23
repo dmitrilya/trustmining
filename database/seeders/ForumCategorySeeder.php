@@ -3,6 +3,7 @@
 namespace Database\Seeders;
 
 use Illuminate\Database\Seeder;
+use Illuminate\Support\Facades\DB;
 
 class ForumCategorySeeder extends Seeder
 {
@@ -13,7 +14,7 @@ class ForumCategorySeeder extends Seeder
      */
     public function run()
     {
-        \DB::table('forum_categories')->insert([
+        DB::table('forum_categories')->insert([
             ['name' => 'News'],
             ['name' => 'Cryptocurrency'],
             ['name' => 'ASIC miners and video cards'],

@@ -17,7 +17,7 @@ return new class extends Migration
             $table->id()->startingValue(10000000);
             $table->foreignId('user_id')->constrained()->cascadeOnUpdate();
             $table->nullableMorphs('orderable');
-            $table->string('method');
+            $table->unsignedTinyInteger('method_id');
             $table->unsignedInteger('amount');
             $table->string('invoice_id')->nullable();
             $table->string('invoice_url')->nullable();

@@ -3,6 +3,7 @@
 namespace Database\Seeders;
 
 use Illuminate\Database\Seeder;
+use Illuminate\Support\Facades\DB;
 
 class AsicBrandSeeder extends Seeder
 {
@@ -13,7 +14,7 @@ class AsicBrandSeeder extends Seeder
      */
     public function run()
     {
-        \DB::table('asic_brands')->insert([
+        DB::table('asic_brands')->insert([
             ["name" => "Aisen"],
             ["name" => "Auradine"],
             ["name" => "BW"],

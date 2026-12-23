@@ -2,8 +2,8 @@
 
 namespace Database\Seeders;
 
-use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
+use Illuminate\Support\Facades\DB;
 
 class DictionaryCategorySeeder extends Seeder
 {
@@ -14,7 +14,7 @@ class DictionaryCategorySeeder extends Seeder
      */
     public function run()
     {
-        \DB::table('dictionary_categories')->insert([
+        DB::table('dictionary_categories')->insert([
             ['name' => 'mining'],
             ['name' => 'mining-equipment'],
             ['name' => 'equipment-specifications'],

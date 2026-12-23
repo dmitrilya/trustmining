@@ -48,7 +48,7 @@ class CompanyController extends Controller
      * @param  \App\Http\Requests\StoreCompanyRequest  $request
      * @return \Illuminate\Http\Response
      */
-    public function store(StoreCompanyRequest $request, OrderService $orders)
+    public function store(StoreCompanyRequest $request, OrderService $orderService)
     {
         $user = $request->user();
 
@@ -71,7 +71,7 @@ class CompanyController extends Controller
         //$company->documents = $this->saveFilesWithName($request->file('documents'), 'companies', 'doc', $company->id);
         //$company->save();
 
-        $orders->createVerificationOrder($user, $company);
+        $orderService->createVerificationOrder($user, $company);
 
         //CheckInvoice::dispatch($order)->delay(now()->addMinutes(15));
 

@@ -3,6 +3,7 @@
 namespace Database\Seeders;
 
 use Illuminate\Database\Seeder;
+use Illuminate\Support\Facades\DB;
 
 class AlgorithmSeeder extends Seeder
 {
@@ -13,7 +14,7 @@ class AlgorithmSeeder extends Seeder
      */
     public function run()
     {
-        \DB::table('algorithms')->insert([
+        DB::table('algorithms')->insert([
             ["name" => "SHA-256", "measurement" => "Th"],
             ["name" => "Scrypt", "measurement" => "Gh"],
             ["name" => "RandomX", "measurement" => "kh"],

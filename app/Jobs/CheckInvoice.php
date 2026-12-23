@@ -2,13 +2,15 @@
 
 namespace App\Jobs;
 
-use App\Models\User\Order;
-use App\Services\Payment\OrderService;
 use Illuminate\Bus\Queueable;
 use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Foundation\Bus\Dispatchable;
 use Illuminate\Queue\InteractsWithQueue;
 use Illuminate\Queue\SerializesModels;
+
+use App\Services\Payment\OrderService;
+use App\Enums\PaymentMethod;
+use App\Models\User\Order;
 
 class CheckInvoice implements ShouldQueue
 {
@@ -18,13 +20,13 @@ class CheckInvoice implements ShouldQueue
 
     public function __construct(public int $orderId) {}
 
-    public function handle(OrderService $orders): void
+    public function handle(OrderService $orderService): void
     {
         $order = Order::find($this->orderId);
 
-        if (!$order || $order->paid_at || $order->status === 'CONFIRMED' || $order->method !== 'invoice') return;
+        if (!$order || $order->paid_at || $order->status === 'CONFIRMED' || $order->method_id !== PaymentMethod::INVOICE) return;
 
-        $orders->checkInvoice($order);
+        $orderService->checkInvoice($order);
 
         $order->refresh();
 

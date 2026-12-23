@@ -19,7 +19,7 @@ class Order extends Model
         'orderable_type',
         'orderable_id',
         'amount',
-        'method',
+        'method_id',
         'months',
         'status',
         'paid_at'
@@ -38,6 +38,7 @@ class Order extends Model
     {
         return [
             'paid_at' => 'datetime',
+            'method_id' => \App\Enums\PaymentMethod::class,
         ];
     }
 

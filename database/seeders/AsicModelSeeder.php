@@ -3,6 +3,7 @@
 namespace Database\Seeders;
 
 use Illuminate\Database\Seeder;
+use Illuminate\Support\Facades\DB;
 
 class AsicModelSeeder extends Seeder
 {
@@ -13,7 +14,7 @@ class AsicModelSeeder extends Seeder
      */
     public function run()
     {
-        \DB::table('asic_models')->insert([
+        DB::table('asic_models')->insert([
             ["id" => "10", "name" => "A1 Pro", "release" => "2021-05-01 00:00:00", "characteristics" => "[]", "images" => "[]", "asic_brand_id" => 1, "algorithm_id" => 1],
             ["id" => "15", "name" => "A10 ETHMaster", "release" => "2019-09-01 00:00:00", "characteristics" => "[]", "images" => "[]", "asic_brand_id" => 30, "algorithm_id" => 39],
             ["id" => "20", "name" => "A10 Pro", "release" => "2020-05-01 00:00:00", "characteristics" => "[]", "images" => "[]", "asic_brand_id" => 30, "algorithm_id" => 39],

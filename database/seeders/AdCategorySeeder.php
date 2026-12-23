@@ -3,6 +3,7 @@
 namespace Database\Seeders;
 
 use Illuminate\Database\Seeder;
+use Illuminate\Support\Facades\DB;
 
 class AdCategorySeeder extends Seeder
 {
@@ -13,7 +14,7 @@ class AdCategorySeeder extends Seeder
      */
     public function run()
     {
-        \DB::table('ad_categories')->insert([
+        DB::table('ad_categories')->insert([
             [
                 'name' => 'miners',
                 'title' => 'Купить оборудование для майнинга',

@@ -3,6 +3,9 @@
 namespace App\Http\Requests;
 
 use Illuminate\Foundation\Http\FormRequest;
+use Illuminate\Validation\Rule;
+
+use App\Enums\PaymentMethod;
 
 class StoreOrderRequest extends FormRequest
 {
@@ -21,11 +24,11 @@ class StoreOrderRequest extends FormRequest
      *
      * @return array<string, mixed>
      */
-    public function rules()
+    public function rules(): array
     {
-        return [            
-            'amount' => 'required|numeric|min:100',
-            'method' => 'required|string|in:card,qr,invoice',
+        return [
+            'amount' => ['required', 'integer', 'min:100'],
+            'method_id' => ['required', 'integer', Rule::enum(PaymentMethod::class)],
         ];
     }
 }

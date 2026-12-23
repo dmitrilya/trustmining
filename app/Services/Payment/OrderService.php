@@ -9,25 +9,26 @@ use Illuminate\Validation\ValidationException;
 use RuntimeException;
 use Throwable;
 
+use App\Services\Payment\TinkoffService;
+use App\Enums\PaymentMethod;
 use App\Models\User\Order;
 use App\Models\User\Tariff;
 use App\Models\User\User;
 use App\Models\User\Company;
 use App\Models\Banner\Banner;
-use App\Services\Payment\TinkoffService;
 
 class OrderService
 {
     public function __construct(private readonly TinkoffService $tinkoff) {}
 
-    public function createBalanceOrder(User $user, int $amount, string $method)
+    public function createBalanceOrder(User $user, int $amount, PaymentMethod $method)
     {
         $order = $this->createOrder($user, null, $amount, $method);
 
         return $this->initializePayment($order);
     }
 
-    public function createTariffOrder(User $user, Tariff $tariff, string $method)
+    public function createTariffOrder(User $user, Tariff $tariff, PaymentMethod $method)
     {
         $order = $this->createOrder($user, $tariff, (int) $tariff->price * 30, $method);
 
@@ -38,20 +39,18 @@ class OrderService
     {
         if ((int) $company->user_id !== (int) $user->id) abort(403);
 
-        $order = $this->createOrder($user, $company, 10, 'invoice');
+        $order = $this->createOrder($user, $company, 10, PaymentMethod::INVOICE);
 
         return $this->initializePayment($order);
     }
 
-    public function createOrder(User $user, Tariff|Company|Banner|null $orderable, int $amount, string $method, ?int $months = null): Order
+    public function createOrder(User $user, Tariff|Company|Banner|null $orderable, int $amount, PaymentMethod $method, ?int $months = null): Order
     {
         if ($amount <= 0) throw ValidationException::withMessages([
             'forbidden' => __('Incorrect payment amount'),
         ]);
 
-        $this->validateMethod($method);
-
-        if ($method === 'invoice' && !$user->company) throw ValidationException::withMessages([
+        if ($method === PaymentMethod::INVOICE && !$user->company) throw ValidationException::withMessages([
             'forbidden' => __('To pay by invoice you must have a company'),
         ]);
 
@@ -62,7 +61,7 @@ class OrderService
             $order = new Order([
                 'user_id' => $user->id,
                 'amount' => $amount,
-                'method' => $method,
+                'method_id' => $method,
                 'status' => 'INIT',
                 'months' => $months,
             ]);
@@ -75,13 +74,6 @@ class OrderService
         });
     }
 
-    private function validateMethod(string $method): void
-    {
-        if (!in_array($method, ['card', 'qr', 'invoice'], true)) throw ValidationException::withMessages([
-            'forbidden' => __('Unsupported payment method'),
-        ]);
-    }
-
     public function initializePayment(Order $order)
     {
         $order->loadMissing(['user.company', 'orderable',]);
@@ -89,7 +81,7 @@ class OrderService
         $description = $this->getDescription($order);
 
         try {
-            if ($order->method === 'invoice') {
+            if ($order->method === PaymentMethod::INVOICE) {
                 $response = $this->tinkoff->sendInvoice($order, $description);
                 if (empty($response->invoiceId)) throw new RuntimeException('В ответе банка отсутствует invoiceId.');
 
@@ -130,13 +122,13 @@ class OrderService
                 'status' => $response->Status ?? 'NEW',
             ]);
 
-            if ($order->method === 'card') {
+            if ($order->method === PaymentMethod::CARD) {
                 if (empty($response->PaymentURL)) throw new RuntimeException('В ответе банка отсутствует PaymentURL.');
 
                 return redirect()->away($response->PaymentURL);
             }
 
-            if ($order->method === 'qr') {
+            if ($order->method === PaymentMethod::QR) {
                 if (empty($response->PaymentId)) throw new RuntimeException('В ответе банка отсутствует PaymentId.');
 
                 $qr = $this->tinkoff->getQr($response->PaymentId);
@@ -307,14 +299,6 @@ class OrderService
             return;
         }
 
-        if (!in_array($order->method, ['card', 'qr'], true)) {
-            Log::warning('Unexpected acquiring payment method', [
-                'order_id' => $order->id,
-                'method' => $order->method,
-            ]);
-            return;
-        }
-
         $this->confirmPayment($order);
     }
 
@@ -328,11 +312,6 @@ class OrderService
         }
 
         if ($order->paid_at || $order->status === 'CONFIRMED') return;
-
-        if ($order->method !== 'invoice') {
-            Log::warning('Invoice webhook for non-invoice order', ['order_id' => $order->id]);
-            return;
-        }
 
         $this->verifyInvoicePayment($order);
     }
@@ -372,7 +351,7 @@ class OrderService
 
     public function checkInvoice(Order $order): void
     {
-        if (!$order->invoice_id || $order->paid_at || $order->method !== 'invoice') return;
+        if (!$order->invoice_id || $order->paid_at || $order->method !== PaymentMethod::INVOICE) return;
 
         $invoice = $this->tinkoff->getInvoice($order->invoice_id);
         if (($invoice->status ?? null) !== 'EXECUTED') return;

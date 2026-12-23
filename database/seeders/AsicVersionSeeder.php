@@ -5,6 +5,7 @@ namespace Database\Seeders;
 use Illuminate\Database\Seeder;
 
 use App\Models\Database\AsicModel;
+use Illuminate\Support\Facades\DB;
 
 class AsicVersionSeeder extends Seeder
 {
@@ -17,7 +18,7 @@ class AsicVersionSeeder extends Seeder
     {
         $models = AsicModel::all();
 
-        \DB::table('asic_versions')->insert([
+        DB::table('asic_versions')->insert([
             ["id" => "20", "hashrate" => "23", "measurement" => "Th", "efficiency" => 95.7, "asic_model_id" => $models->where("name", "A1 Pro")->first()->id],
             ["id" => "30", "hashrate" => "500", "measurement" => "Mh", "efficiency" => 1.5, "asic_model_id" => $models->where("name", "A10 ETHMaster")->first()->id],
             ["id" => "40", "hashrate" => "500", "measurement" => "Mh", "efficiency" => 1.9, "asic_model_id" => $models->where("name", "A10 Pro")->first()->id],

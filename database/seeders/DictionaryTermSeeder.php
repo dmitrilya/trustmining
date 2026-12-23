@@ -2,8 +2,8 @@
 
 namespace Database\Seeders;
 
-use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
+use Illuminate\Support\Facades\DB;
 
 class DictionaryTermSeeder extends Seeder
 {
@@ -14,7 +14,7 @@ class DictionaryTermSeeder extends Seeder
      */
     public function run()
     {
-        \DB::table('dictionary_terms')->insert([
+        DB::table('dictionary_terms')->insert([
             ['name' => 'mining', 'dictionary_category_id' => 1],
             ['name' => 'miner', 'dictionary_category_id' => 1],
             ['name' => 'proof-of-work', 'dictionary_category_id' => 1],
