@@ -1,4 +1,4 @@
-<div class="border border-slate-300 dark:border-slate-700 rounded-2xl shadow-lg shadow-logo-color p-2 sm:p-4 lg:p-6 mb-2 sm:mb-4">
+<x-block.big-card :transparent="true">
     <div class="flex justify-between mb-2 sm:mb-4">
         <div class="flex items-center">
             <img src="{{ Storage::url('coins/64/' . $coin->abbreviation . '.webp') }}" alt="{{ $coin->name }} icon"
@@ -31,4 +31,4 @@
             </span>
         @endif
     </div>
-</div>
+</x-block.card>

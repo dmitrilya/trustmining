@@ -1,21 +1,13 @@
-<x-app-layout :title="__('meta.rating.companies.title')" :description="__('meta.rating.companies.description')">
-    <x-slot name="header">
-        <h1 class="font-bold text-xl text-slate-800 dark:text-slate-200 leading-tight">
-            {{ __('meta.rating.companies.header') }}
-        </h1>
-    </x-slot>
+<x-home-layout :title="__('meta.rating.companies.title')" :description="__('meta.rating.companies.description')" :header="__('meta.rating.companies.header')">
+    <x-breadcrumbs.breadcrumbs>
+        <x-breadcrumbs.breadcrumb position="1" :href="route('ratings')" :name="__('meta.rating.breadcrumb')" />
+        <x-breadcrumbs.breadcrumb position="2" :name="__('meta.rating.companies.breadcrumb')" />
+    </x-breadcrumbs.breadcrumbs>
 
-    <x-block.base-container class="space-y-2 sm:space-y-4">
-        <x-breadcrumbs.breadcrumbs>
-            <x-breadcrumbs.breadcrumb position="1" :href="route('ratings')" :name="__('meta.rating.breadcrumb')" />
-            <x-breadcrumbs.breadcrumb position="2" :name="__('meta.rating.companies.breadcrumb')" />
-        </x-breadcrumbs.breadcrumbs>
-
-        <div class="max-w-4xl mx-auto py-4">
-            <p class="text-center text-xs sm:text-lg lg:text-xl text-slate-500">
-                {{ __('Getting into the Top trusted sellers of TrustMining is not an advertisement, but the result of a comprehensive assessment. We analyze reputation of the seller, transparency of activities, ad history and customer feedback') }}
-            </p>
-        </div>
+    <div class="space-y-2 sm:space-y-4">
+        <p class="text-xs text-slate-500">
+            *{{ __('Getting into the Top trusted sellers of TrustMining is not an advertisement, but the result of a comprehensive assessment. We analyze reputation of the seller, transparency of activities, ad history and customer feedback') }}
+        </p>
 
         @foreach ($users as $user)
             <div
@@ -41,5 +33,5 @@
                 </a>
             </div>
         @endforeach
-    </x-block.base-container>
-</x-app-layout>
+    </div>
+</x-home-layout>

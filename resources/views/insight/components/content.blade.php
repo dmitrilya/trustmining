@@ -3,14 +3,14 @@
         <div class="flex text-xs s m:text-sm">
             <button @click="tab = 'new'"
                 :class="tab === 'new' ?
-                    'bg-slate-100 dark:bg-slate-800 shadow text-slate-600 dark:text-slate-400' :
+                    'bg-white/40 dark:bg-slate-900/40 shadow shadow-logo-color text-slate-800 dark:text-slate-200' :
                     'text-slate-500'"
                 class="px-3 py-1 rounded-full transition">
                 {{ __('New') }}
             </button>
             <button @click="tab = 'popular'"
                 :class="tab === 'popular' ?
-                    'bg-slate-100 dark:bg-slate-800 shadow text-slate-600 dark:text-slate-400' :
+                    'bg-white/40 dark:bg-slate-900/40 shadow shadow-logo-color text-slate-800 dark:text-slate-200' :
                     'text-slate-500'"
                 class="px-3 py-1 rounded-full transition">
                 {{ __('Popular') }}

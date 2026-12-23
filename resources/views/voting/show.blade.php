@@ -1,4 +1,4 @@
-<x-home-layout :data="$data" :title="$category->name() . '| TRUSTMINING'" :description="$category->caption() . '. ' . __('meta.voting.show.description')">
+<x-home-layout :title="$category->name() . '| TRUSTMINING'" :description="$category->caption() . '. ' . __('meta.voting.show.description')">
     <div class="flex flex-col sm:flex-row items-start justify-between gap-2 sm:gap-4 mb-4">
         <h1 class="font-extrabold text-2xl sm:text-3xl text-slate-800 dark:text-slate-200">
             {{ $category->name() }}

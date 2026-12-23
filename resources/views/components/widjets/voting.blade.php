@@ -28,7 +28,7 @@
         @endphp
 
         <div x-data="{ up: {{ $result->up_votes ?? 0 }}, down: {{ $result->down_votes ?? 0 }}, total: {{ $result->total_predictions ?? 0 }}, get upPercent() { return this.total == 0 ? 50 : this.up / this.total * 100 }, get downPercent() { return this.total == 0 ? 50 : this.down / this.total * 100 } }">
-            <div class="flex flex-wrap gap-y-4 gap-x-8">
+            <div class="flex flex-wrap gap-4">
                 <div class="flex items-center">
                     <img alt="{{ $candidate->name }} icon" class="w-12 mr-1 xs:mr-2"
                         src="{{ Storage::url('public/coins/64/' . $candidate->abbreviation . '.webp') }}" />
@@ -37,7 +37,7 @@
                             {{ $candidate->name }}
                         </div>
                         <div class="text-sm xs:text-base lg:text-lg text-slate-800 dark:text-slate-200 font-bold">
-                            {{ adjust_rate($candidate->rate) }} <span class="text-xs lg:text-sm text-slate-600 dark:text-slate-400">USDT</span>
+                            {{ adjust_rate($candidate->rate) }}
                         </div>
                     </div>
                 </div>

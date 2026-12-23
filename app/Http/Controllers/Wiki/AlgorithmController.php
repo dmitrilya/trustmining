@@ -19,11 +19,8 @@ class AlgorithmController extends Controller
 
     public function index(): View
     {
-        $algorithms = Algorithm::with(['coins:id,algorithm_id,name,abbreviation'])->withCount('views')->orderByDesc('views_count')->get();
-
         return view('wiki.algorithms.index', [
-            'algorithms' => $algorithms,
-            'data' => Cache::get('home_page_data'),
+            'algorithms' => Algorithm::with(['coins:id,algorithm_id,name,abbreviation'])->withCount('views')->orderByDesc('views_count')->get()
         ]);
     }
 
@@ -50,7 +47,6 @@ class AlgorithmController extends Controller
             'algorithm' => $algorithm,
             'rub' => Coin::where('abbreviation', 'RUB')->select('id')->first()?->rate ?? 1,
             'ads' => $ads,
-            'data' => Cache::get('home_page_data'),
         ]);
     }
 }

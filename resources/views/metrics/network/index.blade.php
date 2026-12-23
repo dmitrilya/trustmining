@@ -1,4 +1,4 @@
-<x-home-layout :data="$data" :title="__('meta.metrics.coin.title')" :description="__('meta.metrics.coin.description')" :header="__('meta.metrics.coin.header')">
+<x-home-layout :title="__('meta.metrics.coin.title')" :description="__('meta.metrics.coin.description')" :header="__('meta.metrics.coin.header')">
     <x-breadcrumbs.breadcrumbs>
         <x-breadcrumbs.breadcrumb position="1" :href="route('metrics')" :name="__('Metrics')" />
         <x-breadcrumbs.breadcrumb position="2" :name="__('Cryptonetwork')" />

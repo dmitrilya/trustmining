@@ -3,7 +3,6 @@
 namespace App\Http\Controllers;
 
 use Illuminate\Database\Eloquent\Relations\Relation;
-use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
@@ -25,7 +24,6 @@ class VotingController extends Controller
             ->map(fn($candidate) => $category->mapCandidate($candidate));
 
         return view('voting.show', [
-            'data' => Cache::get('home_page_data'),
             'category' => $category,
             'candidates' => $candidates
         ]);

@@ -1,4 +1,4 @@
-<x-home-layout :data="$data" :title="__('meta.wiki.algorithms.title')" :description="__('meta.wiki.algorithms.description')" :header="__('meta.wiki.algorithms.header')">
+<x-home-layout :title="__('meta.wiki.algorithms.title')" :description="__('meta.wiki.algorithms.description')" :header="__('meta.wiki.algorithms.header')">
     <x-breadcrumbs.breadcrumbs>
         <x-breadcrumbs.breadcrumb position="1" href="{{ route('wiki') }}" :name="__('meta.wiki.header')" />
         <x-breadcrumbs.breadcrumb position="2" :name="__('Algorithms')" />

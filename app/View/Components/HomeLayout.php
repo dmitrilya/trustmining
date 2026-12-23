@@ -2,15 +2,14 @@
 
 namespace App\View\Components;
 
+use Illuminate\Support\Facades\Cache;
 use Illuminate\View\Component;
 use Illuminate\View\View;
 
 class HomeLayout extends Component
 {
-    public function __construct(public array $data = []) {}
-
     public function render(): View
     {
-        return view('layouts.home', $this->data);
+        return view('layouts.home', Cache::get('home_page_data'));
     }
 }

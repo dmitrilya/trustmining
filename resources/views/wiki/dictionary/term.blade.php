@@ -1,4 +1,4 @@
-<x-home-layout :data="$data" :title="__('dictionary.' . $category->name . '.terms.' . $term->name . '.title')" :description="__('dictionary.' . $category->name . '.terms.' . $term->name . '.description')" :header="__('dictionary.' . $category->name . '.terms.' . $term->name . '.name')">
+<x-home-layout :title="__('dictionary.' . $category->name . '.terms.' . $term->name . '.title')" :description="__('dictionary.' . $category->name . '.terms.' . $term->name . '.description')" :header="__('dictionary.' . $category->name . '.terms.' . $term->name . '.name')">
     <x-breadcrumbs.breadcrumbs>
         <x-breadcrumbs.breadcrumb position="1" href="{{ route('wiki') }}" :name="__('meta.wiki.header')" />
         <x-breadcrumbs.breadcrumb position="2" href="{{ route('dictionary') }}" :name="__('Crypto dictionary')" />

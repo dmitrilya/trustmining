@@ -1,14 +1,14 @@
-<x-home-layout :data="$data" :title="__('meta.hashrate-converter.title')" :description="__('meta.hashrate-converter.description')" :header="__('Hashrate converter')">
+<x-home-layout :title="__('meta.hashrate-converter.title')" :description="__('meta.hashrate-converter.description')" :header="__('Hashrate converter')">
     <x-block.big-card x-data="hashrateConverter('{{ app()->getLocale() }}')">
         <div class="mb-8">
             <x-font.card-name>{{ __('Select the type of computing power') }}</x-font.card-name>
-            <x-block.card class="flex flex-wrap gap-2">
+            <x-block.card class="grid grid-cols-2 sm:grid-cols-3 xl:grid-cols-5 gap-2">
                 <template x-for="type in types">
                     <button type="button" @click="changeType(type.code)"
                         :class="activeType === type.code ?
-                            'bg-white/40 dark:bg-slate-900/40 text-indigo-500 shadow-md' :
+                            'bg-white/40 dark:bg-slate-900/40 text-indigo-500 shadow-md shadow-logo-color' :
                             'text-slate-600 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-200'"
-                        class="flex-1 text-center px-4 py-2.5 text-sm font-medium rounded-2xl transition-all duration-200">
+                        class="flex-1 text-center px-4 py-2.5 text-sm font-medium rounded-2xl transition-all duration-300">
                         <span x-text="type.name"></span>
                     </button>
                 </template>

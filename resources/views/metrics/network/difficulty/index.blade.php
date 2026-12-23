@@ -56,4 +56,5 @@
         @include('metrics.network.difficulty.components.faq')
 
         @include('metrics.network.difficulty.components.subscription')
+    </div>
 </x-metrics-layout>

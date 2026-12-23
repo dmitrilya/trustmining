@@ -1,4 +1,4 @@
-<x-home-layout :data="$data" :title="__('meta.metrics.title')" :description="__('meta.metrics.description')" :header="__('Metrics')">
+<x-home-layout :title="__('meta.metrics.title')" :description="__('meta.metrics.description')" :header="__('Metrics')">
     <x-breadcrumbs.breadcrumbs>
         <x-breadcrumbs.breadcrumb position="1" :name="__('Metrics')" />
     </x-breadcrumbs.breadcrumbs>

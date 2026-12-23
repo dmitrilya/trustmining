@@ -43,7 +43,6 @@ class AsicRatingController extends Controller
     public function index(): View
     {
         return view('rating.asics.index', [
-            'data' => Cache::get('home_page_data'),
             'coins' => $this->coins,
             'algos' => $this->algos,
             'coolings' => $this->coolings,

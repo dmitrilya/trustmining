@@ -103,8 +103,7 @@ $webRoutes = function () {
     Route::get('/support', [PageController::class, 'support'])->name('support');
     Route::get('/taxes', [PageController::class, 'taxes'])->name('taxes');
     Route::get('/legal', [PageController::class, 'legal'])->name('legal');
-    Route::get('/hashrate-converter', [PageController::class, 'hashrateConverter'])->name('hashrate-converter');
-
+    
     Route::view('/about', 'about')->name('about');
     //Route::view('/roadmap', 'roadmap')->name('roadmap');
     Route::view('/career', 'career')->name('career');
@@ -114,11 +113,12 @@ $webRoutes = function () {
     Route::view('/terms', 'document')->name('terms');
     Route::view('/warranty', 'warranty.index')->name('warranty');
     Route::view('/api', 'api.index')->name('api.doc');
+    Route::view('/hashrate-converter', 'instruments.hashrate-converter')->name('hashrate-converter');
 
     Route::get('/search', SearchController::class)->name('search');
 
     Route::group(['prefix' => 'wiki'], function () {
-        Route::get('/', fn() => view('wiki.index', Cache::get('home_page_data')))->name('wiki');
+        Route::view('/', 'wiki.index')->name('wiki');
 
         Route::group(['prefix' => 'dictionary'], function () {
             Route::get('/', [DictionaryController::class, 'index'])->name('dictionary');
@@ -144,7 +144,7 @@ $webRoutes = function () {
     });
 
     Route::group(['prefix' => 'ratings'], function () {
-        Route::get('/', [RatingController::class, 'index'])->name('ratings');
+        Route::view('/', 'rating.index')->name('ratings');
 
         Route::group(['prefix' => 'asic-miners'], function () {
             Route::get('/', [AsicRatingController::class, 'index'])->name('rating.asics');
@@ -471,6 +471,7 @@ $webRoutes = function () {
     Route::group(['prefix' => 'forum'], function () {
         Route::get('/', [ForumController::class, 'index'])->name('forum');
         Route::get('/questions', [ForumQuestionController::class, 'index'])->name('forum.question.index');
+        Route::get('/questions/get/{order}', [ForumQuestionController::class, 'get'])->where(['order' => 'new|popular'])->name('forum.question.get');
         Route::get('/question/create', [ForumQuestionController::class, 'create'])->name('forum.question.create');
         Route::middleware('auth')->group(function () {
             Route::put('/avatar/update', [ForumController::class, 'updateAvatar'])->name('forum.avatar.update');
@@ -494,12 +495,13 @@ $webRoutes = function () {
             Route::get('/', [ForumController::class, 'category'])->name('forum.category');
             Route::group(['prefix' => '{forumSubcategory:slug}'], function () {
                 Route::get('/', [ForumController::class, 'subcategory'])->name('forum.subcategory');
+                Route::get('/questions/get/{order}', [ForumController::class, 'get'])->where(['order' => 'new|popular'])->name('forum.subcategory.questions');
                 Route::get('/{forumQuestion}', [ForumQuestionController::class, 'show'])->name('forum.question.show');
             });
         });
     });
 
-    Route::group(['prefix' => 'insight'], function () {
+    Route::prefix('insight')->where(['order' => 'new|popular'])->group(function () {
         Route::get('/', [InsightController::class, 'index'])->name('insight.index');
         Route::get('/articles', [ArticleController::class, 'index'])->name('insight.article.index');
         Route::get('/posts', [PostController::class, 'index'])->name('insight.post.index');
@@ -520,7 +522,7 @@ $webRoutes = function () {
                 Route::get('/{type}/get/{order}', [SeriesController::class, 'getContent'])->name('insight.channel.series.content.get');
             });
         });
-    })->where('type', 'new|popular');
+    });
 };
 
 foreach (['en'] as $locale) {

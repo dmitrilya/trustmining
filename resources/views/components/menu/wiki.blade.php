@@ -5,32 +5,32 @@
                 <div class="space-y-4 w-full">
                     <x-font.card-name class="mb-4 sm:mb-6">{{ __('ASIC miners') }}</x-font.card-name>
 
-                    <div class="group flex items-center">
-                        <svg class="w-4 h-4 lg:w-5 lg:h-5 text-slate-500 mr-2" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" stroke-width="1.5"
-                            fill="none" viewBox="0 0 24 24">
+                    <a class="flex items-center text-sm lg:text-base text-slate-800 dark:text-slate-200 hover:text-indigo-600 dark:hover:text-emerald-400 transition-all duration-100"
+                        href="{{ route('database.asic-miners') }}">
+                        <svg class="w-4 h-4 lg:w-5 lg:h-5 mr-2" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" stroke-width="1.5" fill="none"
+                            viewBox="0 0 24 24">
                             <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"
                                 d="M5.005 11.19V12l6.998 4.042L19 12v-.81M5 16.15v.81L11.997 21l6.998-4.042v-.81M12.003 3 5.005 7.042l6.998 4.042L19 7.042 12.003 3Z" />
                         </svg>
-                        <a class="under text-sm lg:text-base text-slate-800 dark:text-slate-200 font-semibold"
-                            href="{{ route('database.asic-miners') }}">{{ __('Catalog of models') }}</a>
-                    </div>
+                        {{ __('Catalog of models') }}
+                    </a>
 
-                    <div class="group flex items-center">
-                        <svg class="w-4 h-4 lg:w-5 lg:h-5 text-slate-500 mr-2" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64.000000 64.000000"
-                            preserveAspectRatio="xMidYMid meet">
+                    <a class="flex items-center text-sm lg:text-base text-slate-800 dark:text-slate-200 hover:text-indigo-600 dark:hover:text-emerald-400 transition-all duration-100"
+                        href="{{ route('database.asic-miners.brand', ['asicBrand' => 'bitmain']) }}">
+                        <svg class="w-4 h-4 lg:w-5 lg:h-5 mr-2" xmlns="http://www.w3.org/2000/svg"
+                            viewBox="0 0 64.000000 64.000000" preserveAspectRatio="xMidYMid meet">
 
                             <g transform="translate(0.000000,64.000000) scale(0.100000,-0.100000)" fill="currentColor" stroke="none">
                                 <path
                                     d="M245 626 c-11 -8 -20 -24 -21 -37 -1 -13 -9 -41 -18 -61 -42 -97 -43 -188 -4 -281 l21 -48 -26 -27 c-30 -32 -57 -91 -57 -127 0 -25 1 -25 85 -25 82 0 85 1 91 25 13 53 85 81 136 54 11 -6 26 -26 34 -45 12 -28 20 -34 44 -34 25 0 30 4 30 23 -1 66 -77 160 -145 178 -22 6 -46 13 -52 15 -18 5 -16 69 2 131 12 40 23 56 50 72 38 22 45 50 19 75 -32 32 -74 13 -74 -34 0 -14 -9 -51 -20 -83 -11 -31 -20 -81 -20 -111 0 -52 -1 -54 -32 -60 -38 -7 -52 6 -68 64 -27 96 3 250 48 250 20 0 52 29 52 48 0 14 -36 52 -48 52 -5 0 -17 -6 -27 -14z" />
                             </g>
                         </svg>
+                        {{ __('ASICs') }} Bitmain
+                    </a>
 
-                        <a class="under text-sm lg:text-base text-slate-800 dark:text-slate-200 font-semibold"
-                            href="{{ route('database.asic-miners.brand', ['asicBrand' => 'bitmain']) }}">{{ __('ASICs') }} Bitmain</a>
-                    </div>
-
-                    <div class="group flex items-center">
-                        <svg class="w-4 h-4 lg:w-5 lg:h-5 text-slate-500 mr-2" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 59">
+                    <a class="flex items-center text-sm lg:text-base text-slate-800 dark:text-slate-200 hover:text-indigo-600 dark:hover:text-emerald-400 transition-all duration-100"
+                        href="{{ route('database.asic-miners.brand', ['asicBrand' => 'microbt']) }}">
+                        <svg class="w-4 h-4 lg:w-5 lg:h-5 mr-2" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 59">
                             <path
                                 d="M0 0 C2.55 0.61 5 1.32 7.5 2.12 C10.7 2.92 12.03 3.19 15 2 C15.08 2.78 15.16 3.57 15.25 4.38 C15.5 5.24 15.74 6.11 16 7 C17.32 7.69 18.66 8.36 20 9 C21.45 10.17 22.87 11.38 24.25 12.62 C24.96 13.26 25.66 13.89 26.39 14.54 C26.92 15.02 27.45 15.5 28 16 C26.12 19.88 26.12 19.88 25 21 C21.27 21.3 19.28 20.64 16 19 C13.61 18.53 13.61 18.53 11 19 C8.57 21 8.57 21 6.44 23.69 C5.69 24.56 4.95 25.43 4.18 26.32 C2.11 28.87 0.04 31.43 -2 34 C-16.82 29.36 -16.82 29.36 -20 24 C-20.33 23.01 -20.66 22.02 -21 21 C-21.82 20.38 -22.65 19.76 -23.5 19.12 C-26 17 -26 17 -26.5 14.38 C-26.66 13.59 -26.83 12.81 -27 12 C-29.46 10.77 -29.46 10.77 -32 10 C-33.35 7.29 -33.07 4.99 -33 2 C-28.51 3.75 -24.1 5.68 -19.69 7.62 C-18.95 7.95 -18.21 8.27 -17.44 8.61 C-15.63 9.41 -13.81 10.2 -12 11 C-12 9.35 -12 7.7 -12 6 C-9.83 6.51 -8 7 -6 8 C-6 6.35 -6 4.7 -6 3 C-3.83 3.51 -2 4 0 5 C0 3.35 0 1.7 0 0 Z M2 3 C2.72 5.02 2.72 5.02 4 7 C6.05 7.81 6.05 7.81 8 8 C8 8.66 8 9.32 8 10 C7.3 9.71 6.6 9.42 5.88 9.12 C4.97 8.75 4.06 8.38 3.12 8 C2.22 7.63 1.32 7.26 0.38 6.88 C-1.89 5.89 -1.89 5.89 -4 6 C-2.87 9.29 -2.01 10 1.12 11.75 C2.07 12.16 3.02 12.57 4 13 C-0.85 12.22 -5.38 10.6 -10 9 C-8.56 12.71 -6.88 13.95 -3.38 15.75 C-2.56 16.18 -1.74 16.61 -0.9 17.05 C-0.27 17.36 0.35 17.68 1 18 C-0.58 17.35 -0.58 17.35 -2.19 16.68 C-11.77 12.72 -21.37 8.83 -31 5 C-30.8 6.94 -30.8 6.94 -30 9 C-28.29 10.34 -28.29 10.34 -26 11.31 C-25.11 11.73 -24.23 12.14 -23.32 12.57 C-18.46 14.67 -13.56 16.67 -8.63 18.59 C-3.11 20.78 -3.11 20.78 -2 23 C-2.89 22.59 -2.89 22.59 -3.8 22.17 C-6.49 20.95 -9.18 19.72 -11.88 18.5 C-12.81 18.07 -13.75 17.64 -14.71 17.2 C-15.61 16.79 -16.51 16.39 -17.43 15.97 C-18.26 15.59 -19.08 15.21 -19.94 14.83 C-21.94 13.88 -21.94 13.88 -24 14 C-23.77 15.95 -23.77 15.95 -23 18 C-21.42 19.18 -21.42 19.18 -19.4 19.92 C-18.32 20.38 -18.32 20.38 -17.22 20.84 C-16.47 21.14 -15.72 21.44 -14.94 21.75 C-14.18 22.07 -13.42 22.38 -12.64 22.71 C-10.76 23.48 -8.88 24.24 -7 25 C-9.95 25 -11.49 24.56 -14.19 23.5 C-14.9 23.22 -15.62 22.94 -16.36 22.66 C-16.9 22.44 -17.44 22.22 -18 22 C-18.05 23.92 -18.05 23.92 -17 26 C-14.62 27.28 -12.44 28.29 -9.94 29.25 C-9.27 29.52 -8.61 29.79 -7.93 30.06 C-6.29 30.72 -4.65 31.36 -3 32 C-0.99 29.71 1 27.42 3 25.12 C3.57 24.47 4.14 23.82 4.73 23.15 C5.55 22.21 5.55 22.21 6.38 21.26 C6.88 20.68 7.38 20.11 7.9 19.51 C9.2 18.04 9.2 18.04 9 16 C12.96 16.33 16.92 16.66 21 17 C21 17.66 21 18.32 21 19 C22.32 18.67 23.64 18.34 25 18 C25.23 15.85 25.23 15.85 23.39 14.31 C22.33 13.38 22.33 13.38 21.25 12.44 C20.55 11.82 19.86 11.2 19.14 10.56 C17.02 9.01 15.56 8.42 13 8 C13.33 6.68 13.66 5.36 14 4 C13.32 4.21 12.64 4.41 11.94 4.62 C8.21 5.1 5.53 4.18 2 3 Z "
                                 fill="currentColor" transform="translate(35,14)" />
@@ -65,50 +65,47 @@
                                 transform="translate(49,24)" />
                         </svg>
 
-                        <a class="under text-sm lg:text-base text-slate-800 dark:text-slate-200 font-semibold"
-                            href="{{ route('database.asic-miners.brand', ['asicBrand' => 'microbt']) }}">{{ __('ASICs') }} Whatsminer</a>
-                    </div>
+                        {{ __('ASICs') }} Whatsminer
+                    </a>
                 </div>
                 <div class="space-y-4 w-full">
                     <x-font.card-name class="mb-4 sm:mb-6">{{ __('Knowledge Base') }}</x-font.card-name>
 
-                    <div class="group flex items-center">
+                    <a class="flex items-center text-sm lg:text-base text-slate-800 dark:text-slate-200 hover:text-indigo-600 dark:hover:text-emerald-400 transition-all duration-100"
+                        href="{{ route('dictionary') }}">
                         <svg fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"
-                            class="w-4 h-4 lg:w-5 lg:h-5 text-slate-500 mr-2">
+                            class="w-4 h-4 lg:w-5 lg:h-5 mr-2">
                             <path stroke-linecap="round" stroke-linejoin="round"
                                 d="M12 6.042A8.967 8.967 0 006 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 016 18c2.305 0 4.408.867 6 2.292m0-14.25a8.966 8.966 0 016-2.292c1.052 0 2.062.18 3 .512v14.25A8.987 8.987 0 0018 18a8.967 8.967 0 00-6 2.292m0-14.25v14.25">
                             </path>
                         </svg>
-                        <a class="under text-sm lg:text-base text-slate-800 dark:text-slate-200 font-semibold" href="{{ route('dictionary') }}">
-                            {{ __('Crypto dictionary') }}
-                        </a>
-                    </div>
+                        {{ __('Crypto dictionary') }}
+                    </a>
 
-                    <div class="group flex items-center">
-                        <svg class="w-4 h-4 lg:w-5 lg:h-5 text-slate-500 mr-2" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24"
-                            height="24" fill="none" viewBox="0 0 24 24">
+                    <a class="flex items-center text-sm lg:text-base text-slate-800 dark:text-slate-200 hover:text-indigo-600 dark:hover:text-emerald-400 transition-all duration-100"
+                        href="{{ route('algorithms') }}">
+                        <svg class="w-4 h-4 lg:w-5 lg:h-5 mr-2" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"
+                            width="24" height="24" fill="none" viewBox="0 0 24 24">
                             <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
                                 d="M21 13v-2a1 1 0 0 0-1-1h-.757l-.707-1.707.535-.536a1 1 0 0 0 0-1.414l-1.414-1.414a1 1 0 0 0-1.414 0l-.536.535L14 4.757V4a1 1 0 0 0-1-1h-2a1 1 0 0 0-1 1v.757l-1.707.707-.536-.535a1 1 0 0 0-1.414 0L4.929 6.343a1 1 0 0 0 0 1.414l.536.536L4.757 10H4a1 1 0 0 0-1 1v2a1 1 0 0 0 1 1h.757l.707 1.707-.535.536a1 1 0 0 0 0 1.414l1.414 1.414a1 1 0 0 0 1.414 0l.536-.535 1.707.707V20a1 1 0 0 0 1 1h2a1 1 0 0 0 1-1v-.757l1.707-.708.536.536a1 1 0 0 0 1.414 0l1.414-1.414a1 1 0 0 0 0-1.414l-.535-.536.707-1.707H20a1 1 0 0 0 1-1Z" />
                             <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
                                 d="M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6Z" />
                         </svg>
+                        {{ __('Algorithms') }}
+                    </a>
 
-                        <a class="under text-sm lg:text-base text-slate-800 dark:text-slate-200 font-semibold"
-                            href="{{ route('algorithms') }}">{{ __('Algorithms') }}</a>
-                    </div>
-
-                    <div class="group flex items-center">
-                        <svg class="w-4 h-4 lg:w-5 lg:h-5 text-slate-500 mr-2" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24"
-                            height="24" fill="none" viewBox="0 0 24 24">
+                    <a class="flex items-center text-sm lg:text-base text-slate-800 dark:text-slate-200 hover:text-indigo-600 dark:hover:text-emerald-400 transition-all duration-100"
+                        href="{{ route('coins') }}">
+                        <svg class="w-4 h-4 lg:w-5 lg:h-5 mr-2" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"
+                            width="24" height="24" fill="none" viewBox="0 0 24 24">
                             <path fill="currentColor"
                                 d="M10.7367 14.5876c.895.2365 2.8528.754 3.1643-.4966.3179-1.2781-1.5795-1.7039-2.5053-1.9117-.1034-.0232-.1947-.0437-.2694-.0623l-.6025 2.4153c.0611.0152.1328.0341.2129.0553Zm.8452-3.5291c.7468.1993 2.3746.6335 2.6581-.5025.2899-1.16213-1.2929-1.5124-2.066-1.68348-.0869-.01923-.1635-.03619-.2262-.0518l-.5462 2.19058c.0517.0129.1123.0291.1803.0472Z" />
                             <path fill="currentColor" fill-rule="evenodd"
                                 d="M9.57909 21.7008c5.35781 1.3356 10.78401-1.9244 12.11971-7.2816 1.3356-5.35745-1.9247-10.78433-7.2822-12.11995C9.06034.963624 3.6344 4.22425 2.2994 9.58206.963461 14.9389 4.22377 20.3652 9.57909 21.7008ZM14.2085 8.0526c1.3853.47719 2.3984 1.1925 2.1997 2.5231-.1441.9741-.6844 1.4456-1.4013 1.6116.9844.5128 1.485 1.2987 1.0078 2.6612-.5915 1.6919-1.9987 1.8347-3.8697 1.4807l-.454 1.8196-1.0972-.2734.4481-1.7953c-.2844-.0706-.575-.1456-.8741-.2269l-.44996 1.8038-1.09594-.2735.45407-1.8234c-.10059-.0258-.20185-.0522-.30385-.0788-.15753-.0411-.3168-.0827-.47803-.1231l-1.42812-.3559.54468-1.2563s.80844.215.7975.1991c.31063.0769.44844-.1256.50282-.2606l.71781-2.8766.11562.0288c-.04375-.0175-.08343-.0288-.11406-.0366l.51188-2.05344c.01375-.23312-.06688-.52719-.51125-.63812.01718-.01157-.79688-.19813-.79688-.19813l.29188-1.17187 1.51313.37781-.0013.00562c.2275.05657.4619.11032.7007.16469l.4497-1.80187 1.0965.27343-.4406 1.76657c.2944.06718.5906.135.8787.20687l.4375-1.755 1.0975.27344-.4493 1.8025Z"
                                 clip-rule="evenodd" />
                         </svg>
-                        <a class="under text-sm lg:text-base text-slate-800 dark:text-slate-200 font-semibold"
-                            href="{{ route('coins') }}">{{ __('Coins') }}</a>
-                    </div>
+                        {{ __('Coins') }}
+                    </a>
                 </div>
 
                 <div class="lg:col-span-2 xl:col-span-3 flex items-stretch gap-6">

@@ -79,7 +79,6 @@
     </x-slot>
 
     <x-block.base-container>
-        @include('ad.components.blurb')
         @include('ad.components.filter')
 
         @if (session('from_deleted_ad'))

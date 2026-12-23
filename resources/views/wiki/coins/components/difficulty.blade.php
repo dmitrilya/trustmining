@@ -36,8 +36,7 @@ axios.get('{{ route('metrics.network.get_difficulty', ['coin' => $coin->slug]) }
     items = difficulties.slice(0, difficulties.length - 1).filter((difficulty, i) => difficulty.value != difficulties[i + 1].value);
 })">
     <div class="grid grid-cols-1 md:grid-cols-5 lg:grid-cols-1 xxl:grid-cols-5 gap-2 sm:gap-4 items-stretch mb-2 sm:mb-4">
-        <div
-            class="md:col-span-2 lg:col-span-1 xxl:col-span-2 flex flex-col justify-between bg-white/40 dark:bg-slate-900/40 border border-slate-300 dark:border-slate-700 rounded-2xl shadow shadow-logo-color p-2 sm:p-4 lg:p-6">
+        <x-block.big-card class="md:col-span-2 lg:col-span-1 xxl:col-span-2 justify-between">
             <div>
                 <x-font.card-name>{{ __('Current difficulty') }}</x-font.card-name>
                 <span class="text-xl xs:text-2xl lg:text-3xl xxl:text-2xl font-black text-slate-800 dark:text-slate-200 break-all">
@@ -52,10 +51,10 @@ axios.get('{{ route('metrics.network.get_difficulty', ['coin' => $coin->slug]) }
                 class="mt-2 sm:mt-3 block w-fit ml-auto text-xs xs:text-sm text-indigo-500 hover:text-indigo-600">
                 {{ __('Graph and history of changes') }}
             </a>
-        </div>
+        </x-block.big-card>
 
         @if ($difficultyData['prediction'] !== null)
-            <x-block.big-card class="md:col-span-3 lg:col-span-1 xxl:col-span-3 flex flex-col justify-between gap-2 sm:gap-4">
+            <x-block.big-card class="md:col-span-3 lg:col-span-1 xxl:col-span-3 justify-between gap-2 sm:gap-4">
                 <div class="flex justify-between gap-2 pb-2">
                     <div style="max-width: 60%">
                         <x-font.card-name>{{ __('Difficulty prediction') }}</x-font.card-name>

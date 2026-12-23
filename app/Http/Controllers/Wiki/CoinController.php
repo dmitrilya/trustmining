@@ -19,11 +19,8 @@ class CoinController extends Controller
 
     public function index(): View
     {
-        $coins = Coin::withCount('views')->orderByDesc('views_count')->get();
-
         return view('wiki.coins.index', [
-            'coins' => $coins,
-            'data' => Cache::get('home_page_data'),
+            'coins' => Coin::withCount('views')->orderByDesc('views_count')->get(),
         ]);
     }
 
@@ -70,7 +67,6 @@ class CoinController extends Controller
             'difficultyData' => $coin->difficultyData(),
             'rub' => Coin::where('abbreviation', 'RUB')->select('id')->first()?->rate ?? 1,
             'ads' => $ads ?? [],
-            'data' => Cache::get('home_page_data'),
         ]);
     }
 

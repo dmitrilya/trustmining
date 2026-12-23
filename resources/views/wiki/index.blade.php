@@ -1,4 +1,4 @@
-<x-home-layout :data="$__data" :title="__('meta.wiki.title')" :description="__('meta.wiki.description')">
+<x-home-layout :title="__('meta.wiki.title')" :description="__('meta.wiki.description')">
     <x-breadcrumbs.breadcrumbs>
         <x-breadcrumbs.breadcrumb position="1" :name="__('meta.wiki.header')" />
     </x-breadcrumbs.breadcrumbs>

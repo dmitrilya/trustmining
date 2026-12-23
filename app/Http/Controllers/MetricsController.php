@@ -24,7 +24,6 @@ class MetricsController extends Controller
     public function index()
     {
         return view('metrics.index', [
-            'data' => Cache::get('home_page_data'),
             'difficultyCoins' => Coin::has('networkDifficulties')->select(['name', 'slug', 'abbreviation'])->get(),
             'hashrateCoins' => Coin::has('networkHashrates')->select(['name', 'slug', 'abbreviation'])->get(),
             'rateCoins' => Coin::has('coinRates')->select(['name', 'slug', 'abbreviation'])->get()
@@ -34,7 +33,6 @@ class MetricsController extends Controller
     public function network()
     {
         return view('metrics.network.index', [
-            'data' => Cache::get('home_page_data'),
             'difficultyCoins' => Coin::has('networkDifficulties')->select(['name', 'slug', 'abbreviation'])->get(),
             'hashrateCoins' => Coin::has('networkHashrates')->select(['name', 'slug', 'abbreviation'])->get()
         ]);
@@ -43,7 +41,6 @@ class MetricsController extends Controller
     public function coin()
     {
         return view('metrics.coin.index', [
-            'data' => Cache::get('home_page_data'),
             'rateCoins' => Coin::has('coinRates')->select(['name', 'slug', 'abbreviation'])->get()
         ]);
     }

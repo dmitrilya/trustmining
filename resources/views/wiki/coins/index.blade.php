@@ -1,4 +1,4 @@
-<x-home-layout :data="$data" :title="__('meta.wiki.coins.title')" :description="__('meta.wiki.coins.description')" :header="__('meta.wiki.coins.header')">
+<x-home-layout :title="__('meta.wiki.coins.title')" :description="__('meta.wiki.coins.description')" :header="__('meta.wiki.coins.header')">
     <x-breadcrumbs.breadcrumbs>
         <x-breadcrumbs.breadcrumb position="1" href="{{ route('wiki') }}" :name="__('meta.wiki.header')" />
         <x-breadcrumbs.breadcrumb position="2" :name="__('Coins')" />
@@ -20,7 +20,7 @@
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2 xxxl:grid-cols-3 gap-2">
             @foreach ($coins as $coin)
                 <x-block.card x-show="search === '' || '{{ $coin->name . ' ' . $coin->abbreviation }}'.toLowerCase().indexOf(search.toLowerCase()) !== -1"
-                    class="flex flex-col justify-between">
+                    class="justify-between">
                     <div>
                         <div class="flex items-center gap-2">
                             <img alt="{{ $coin->name }} icon" class="w-8 sm:w-10"

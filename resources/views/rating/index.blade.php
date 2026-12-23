@@ -1,4 +1,4 @@
-<x-home-layout :data="$__data" :title="__('meta.rating.title', ['year' => now()->year])" :description="__('meta.rating.description')" :header="__('meta.rating.header')">
+<x-home-layout :title="__('meta.rating.title', ['year' => now()->year])" :description="__('meta.rating.description')" :header="__('meta.rating.header')">
     <x-breadcrumbs.breadcrumbs>
         <x-breadcrumbs.breadcrumb position="1" :name="__('meta.rating.breadcrumb')" />
     </x-breadcrumbs.breadcrumbs>
