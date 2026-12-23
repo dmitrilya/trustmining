@@ -1,4 +1,4 @@
-<x-insight-layout :title="$title ?? __('meta.insight.title')" :description="__('meta.insight.description')" :header="$header ?? 'TM Insight'" preview="true">
+<x-insight-layout :title="$title ?? __('meta.insight.title')" :description="__('meta.insight.description')" :header="$header ?? 'TM Insight'" :preview="true">
     <div class="space-y-2 sm:space-y-4">
         @include('banner.components.preview-responsive')
 

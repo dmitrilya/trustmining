@@ -1,10 +1,10 @@
-@props(['title' => null, 'titleTag' => 'h3', 'subtitle' => null, 'caption' => null, 'name' => null, 'smallName' => false, 'transparent' => false])
+@props(['title' => null, 'titleTag' => 'h3', 'subtitle' => null, 'headAlign' => 'start', 'caption' => null, 'name' => null, 'smallName' => false, 'transparent' => false])
 
 <div
     {{ $attributes->merge(['class' => (!$transparent ? 'bg-white/40 dark:bg-slate-900/40 ' : '') . 'in-[.banners-preview]:opacity-25 flex flex-col w-full h-full border border-slate-300 dark:border-slate-700 shadow shadow-logo-color rounded-2xl p-2 sm:p-3']) }}>
     @if ($title)
         <div @if ($slot && $slot != '') class="mb-3 sm:mb-4" @endif>
-            <div class="flex items-start justify-between">
+            <div class="flex items-{{ $headAlign }} justify-between">
                 <div class="flex items-center gap-2">
                     @if (isset($icon))
                         <x-block.icon :color="$icon->attributes->get('color', 'indigo')">

@@ -1,4 +1,4 @@
-<svg class="{{ $class }}" fill="currentColor" width="{{ $w }}" viewBox="0 0 900.000000 1407.000000">
+<svg class="{{ $class }}" fill="currentColor" viewBox="0 0 900.000000 1407.000000">
     <g transform="translate(0.000000,1407.000000) scale(0.100000,-0.100000)">
         <path d="M4129 14026 c-3 -3 -73 -12 -156 -21 -83 -9 -166 -20 -184 -25 -19
 -6 -47 -10 -63 -10 -15 0 -60 -7 -100 -15 -39 -9 -105 -23 -146 -31 -41 -9

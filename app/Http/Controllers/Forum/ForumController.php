@@ -5,11 +5,9 @@ namespace App\Http\Controllers\Forum;
 use App\Http\Controllers\Controller;
 use Illuminate\Contracts\View\View;
 use Illuminate\Http\Request;
-use App\Http\Traits\FileTrait;
+use Illuminate\Http\JsonResponse;
 
-use App\Services\Forum\ForumQuestionService;
-use App\Services\Forum\ForumAnswerService;
-use App\Services\Forum\ForumCommentService;
+use App\Http\Traits\FileTrait;
 
 use App\Models\Forum\ForumCategory;
 use App\Models\Forum\ForumSubcategory;
@@ -18,17 +16,6 @@ use App\Models\Forum\ForumQuestion;
 class ForumController extends Controller
 {
     use FileTrait;
-
-    protected $questionService;
-    protected $answerService;
-    protected $commentService;
-
-    public function __construct(ForumQuestionService $questionService, ForumAnswerService $answerService, ForumCommentService $commentService)
-    {
-        $this->questionService = $questionService;
-        $this->answerService = $answerService;
-        $this->commentService = $commentService;
-    }
 
     public function index(): View
     {
@@ -59,11 +46,34 @@ class ForumController extends Controller
 
     public function subcategory(ForumCategory $forumCategory, ForumSubcategory $forumSubcategory): View
     {
-        $questions = $forumSubcategory->publishedForumQuestions()->select(['id', 'forum_subcategory_id', 'theme', 'created_at'])
-            ->with(['forumSubcategory:id,name,slug,forum_category_id', 'forumSubcategory.forumCategory:id,name,slug'])
-            ->withCount('moderatedForumAnswers')->withCount('views')->latest()->paginate(30);
+        return view('forum.subcategory', [
+            'category' => $forumCategory,
+            'subcategory' => $forumSubcategory,
+            'newQuestions' => $forumSubcategory->publishedForumQuestions()
+                ->withCount('moderatedForumAnswers')->withCount('views')->latest()->paginate(20),
+            'popularQuestions' => $forumSubcategory->publishedForumQuestions()->withCount([
+                'views',
+                'views as recent_views_count' => fn($q) => $q->where('created_at', '>=', now()->subMonths(3)),
+                'moderatedForumAnswers',
+                'moderatedForumComments',
+            ])->orderByRaw('(recent_views_count * 1 + moderated_forum_answers_count * 20 + moderated_forum_comments_count * 10) DESC')->paginate(20),
+        ]);
+    }
 
-        return view('forum.subcategory', ['category' => $forumCategory, 'subcategory' => $forumSubcategory, 'questions' => $questions]);
+    public function get(ForumCategory $forumCategory, ForumSubcategory $forumSubcategory, string $order): JsonResponse
+    {
+        $questions = $order == 'new' ? $forumSubcategory->publishedForumQuestions()
+            ->withCount('moderatedForumAnswers')->withCount('views')->latest()->paginate(20) : $forumSubcategory->publishedForumQuestions()->withCount([
+                'views',
+                'views as recent_views_count' => fn($q) => $q->where('created_at', '>=', now()->subMonths(3)),
+                'moderatedForumAnswers',
+                'moderatedForumComments',
+            ])->orderByRaw('(recent_views_count * 1 + moderated_forum_answers_count * 20 + moderated_forum_comments_count * 10) DESC')->paginate(20);
+
+        return response()->json([
+            'html' => view('forum.components.list', ['questions' => $questions])->render(),
+            'hasMore' => $questions->hasMorePages()
+        ]);
     }
 
     public function updateAvatar(Request $request)

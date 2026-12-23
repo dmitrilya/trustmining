@@ -1,4 +1,8 @@
-<x-app-layout :title="$attributes->get('title')" :description="$attributes->get('description')" :canonical="$attributes->get('canonical')">
+@php
+    $isPreview = $attributes->get('preview');
+@endphp
+
+<x-app-layout :title="$attributes->get('title')" :description="$attributes->get('description')" :canonical="$attributes->get('canonical')" :preview="$isPreview">
     <x-slot name="header">
         <h1 class="font-bold text-xl text-slate-800 dark:text-slate-200 leading-tight">
             {{ __('Mining calculator') }} @if ($attributes->get('model'))
@@ -7,7 +11,7 @@
         </h1>
     </x-slot>
 
-    <x-block.base-container :class="$attributes->has('preview') ? 'banners-preview' : ''">
+    <x-block.base-container :class="$isPreview ? 'banners-preview' : ''">
         <div class="xl:flex items-start gap-4">
             <div class="flex-1 min-w-0 xl:max-w-[calc(100%-400px)]">
                 {{ $slot }}
@@ -20,7 +24,7 @@
                             <script src="{{ url('/') }}/build/assets/difficulty-widjet.js" data-theme="dark" data-blocks="prediction,history"></script>
                         </x-block.card>
 
-                        @if ($attributes->has('preview'))
+                        @if ($isPreview)
                             @include('banner.components.preview', ['size' => 'md'])
                             @include('banner.components.preview', ['size' => 'md'])
                         @endif
@@ -29,7 +33,7 @@
                             <x-widjets.voting :category="\App\Enums\VotingCategory::coin_rate_prediction" :candidate="$btc" type="widjet" />
                         @endif
 
-                        @if ($attributes->has('preview'))
+                        @if ($isPreview)
                             <div class="flex justify-center gap-2 sm:gap-4">
                                 @include('banner.components.preview', ['size' => 'sm'])
                                 @include('banner.components.preview', ['size' => 'sm'])
@@ -45,7 +49,7 @@
                             ])
                         @endif --}}
 
-                        @if ($attributes->has('preview'))
+                        @if ($isPreview)
                             @include('banner.components.preview', ['size' => 'md'])
                             @include('banner.components.preview', ['size' => 'md'])
                         @endif

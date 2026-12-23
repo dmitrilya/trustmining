@@ -2,26 +2,59 @@
 
 namespace App\Http\Controllers\Forum;
 
+use App\Http\Controllers\Controller;
 use Illuminate\Contracts\View\View;
 use App\Http\Requests\Forum\StoreForumQuestionRequest;
 use App\Http\Requests\Forum\UpdateForumQuestionRequest;
 use Illuminate\Http\Request;
+use Illuminate\Http\JsonResponse;
+
 use App\Http\Traits\ViewTrait;
+use App\Services\Forum\ForumQuestionService;
 use App\Models\Forum\ForumCategory;
 use App\Models\Forum\ForumSubcategory;
 use App\Models\Forum\ForumQuestion;
 
-class ForumQuestionController extends ForumController
+class ForumQuestionController extends Controller
 {
     use ViewTrait;
 
+    public function __construct(protected ForumQuestionService $questionService) {}
+
     public function index(): View
     {
-        $questions = ForumQuestion::where('published', true)->select(['id', 'forum_subcategory_id', 'theme', 'created_at'])
-            ->with(['forumSubcategory:id,name,slug,forum_category_id', 'forumSubcategory.forumCategory:id,name,slug'])
-            ->withCount('moderatedForumAnswers')->withCount('views')->latest()->paginate(30);
+        return view('forum.question.index', [
+            'newQuestions' => ForumQuestion::where('published', true)
+                ->withCount('moderatedForumAnswers')->withCount('views')->latest()->paginate(20),
+            'popularQuestions' => ForumQuestion::where('published', true)->withCount([
+                'views',
+                'views as recent_views_count' => fn($q) => $q->where('created_at', '>=', now()->subMonths(3)),
+                'moderatedForumAnswers',
+                'moderatedForumComments',
+            ])->orderByRaw('(recent_views_count * 1 + moderated_forum_answers_count * 20 + moderated_forum_comments_count * 10) DESC')->paginate(20),
+        ]);
+    }
 
-        return view('forum.question.index', ['questions' => $questions]);
+    /**
+     * Display a listing of the resource.
+     *
+     * @param  string  $order
+     * @return \Illuminate\Http\JsonResponse
+     */
+    public function get(string $order): JsonResponse
+    {
+        $questions = $order == 'new' ? ForumQuestion::where('published', true)
+            ->withCount('moderatedForumAnswers')->withCount('views')->latest()->paginate(20) : ForumQuestion::where('published', true)->withCount([
+                'views',
+                'views as recent_views_count' => fn($q) => $q->where('created_at', '>=', now()->subMonths(3)),
+                'moderatedForumAnswers',
+                'moderatedForumComments',
+            ])->orderByRaw('(recent_views_count * 1 + moderated_forum_answers_count * 20 + moderated_forum_comments_count * 10) DESC')->paginate(20);
+
+        return response()->json([
+            'html' => view('forum.components.list', ['questions' => $questions])->render(),
+            'hasMore' => $questions->hasMorePages()
+        ]);
     }
 
     /**
@@ -73,16 +106,11 @@ class ForumQuestionController extends ForumController
 
         $similarQuestions = ForumQuestion::whereIn('id', $forumQuestion->similar_questions)->get();
 
-        $newQuestions = ForumQuestion::where('published', true)->select(['id', 'forum_subcategory_id', 'theme'])
-            ->with(['forumSubcategory:id,name,slug,forum_category_id', 'forumSubcategory.forumCategory:id,name,slug'])
-            ->latest()->limit(5)->get();
-
         return view('forum.question.show', [
             'category' => $forumCategory,
             'subcategory' => $forumSubcategory,
             'question' => $forumQuestion,
             'similarQuestions' => $similarQuestions,
-            'newQuestions' => $newQuestions,
             'user' => request()->user()
         ]);
     }

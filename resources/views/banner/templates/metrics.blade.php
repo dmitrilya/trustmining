@@ -1,4 +1,4 @@
-<x-metrics-layout :title="__('meta.metrics.network.difficulty.title', ['name' => $coin->name])" :description="__('meta.metrics.network.difficulty.description', ['name' => $coin->name, 'abbreviation' => $coin->abbreviation])" :header="__('Network difficulty') . ' ' . __($coin->abbreviation)" active="network_difficulty" :coin="$coin" preview="true">
+<x-metrics-layout :title="__('meta.metrics.network.difficulty.title', ['name' => $coin->name])" :description="__('meta.metrics.network.difficulty.description', ['name' => $coin->name, 'abbreviation' => $coin->abbreviation])" :header="__('Network difficulty') . ' ' . __($coin->abbreviation)" active="network_difficulty" :coin="$coin" :preview="true">
     @vite(['resources/js/graph.js'])
     <x-breadcrumbs.breadcrumbs>
         <x-breadcrumbs.breadcrumb position="1" :href="route('metrics')" :name="__('Metrics')" />

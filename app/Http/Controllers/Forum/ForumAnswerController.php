@@ -2,13 +2,17 @@
 
 namespace App\Http\Controllers\Forum;
 
+use App\Http\Controllers\Controller;
 use App\Http\Requests\Forum\StoreForumAnswerRequest;
 use App\Http\Requests\Forum\UpdateForumAnswerRequest;
 
+use App\Services\Forum\ForumAnswerService;
 use App\Models\Forum\ForumAnswer;
 
-class ForumAnswerController extends ForumController
+class ForumAnswerController extends Controller
 {
+    public function __construct(protected ForumAnswerService $answerService) {}
+
     /**
      * Store a newly created resource in storage.
      *
@@ -25,7 +29,7 @@ class ForumAnswerController extends ForumController
     /**
      * Update the specified resource in storage.
      *
-     * @param  \App\Http\Requests\UpdateForumAnswerRequest  $request
+     * @param  \App\Http\Requests\Forum\UpdateForumAnswerRequest  $request
      * @param  \App\Models\Forum\ForumAnswer  $forumAnswer
      * @return \Illuminate\Http\Response
      */

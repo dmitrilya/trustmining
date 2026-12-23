@@ -1,5 +1,5 @@
-<x-block.card itemprop="{{ $i == 0 && $answer->likes_count ? 'acceptedAnswer' : 'suggestedAnswer' }}" itemscope itemtype="https://schema.org/Answer" x-data="{ open: false }"
-    id="answer-{{ $answer->id }}">
+<x-block.card itemprop="{{ $i == 0 && $answer->likes_count ? 'acceptedAnswer' : 'suggestedAnswer' }}" itemscope itemtype="https://schema.org/Answer"
+    x-data="{ open: false }" id="answer-{{ $answer->id }}">
     <div class="mb-2 sm:mb-4 lg:mb-6 flex justify-between">
         @if ($i == 0 && $answer->likes_count)
             <svg class="shrink-0 w-5 h-5 sm:w-7 sm:h-7 text-yellow-300" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24"
@@ -81,7 +81,8 @@
             </div>
         @endif
 
-        <div itemprop="text" class="mb-2 sm:mb-3 text-xs sm:text-sm lg:text-base text-slate-600 dark:text-slate-400 whitespace-pre-line">{!! $answer->text !!}</div>
+        <div itemprop="text" class="mb-2 sm:mb-3 text-xs sm:text-sm lg:text-base text-slate-600 dark:text-slate-400 whitespace-pre-line">{!! $answer->text !!}
+        </div>
     </div>
 
     @if ($authId && $authId == $answer->user_id)
@@ -90,8 +91,17 @@
         </div>
     @endif
 
-    <div class="ml-auto w-fit mb-2 sm:mb-3 lg:mb-4">
-        <div data-type="datetime" data-date="{{ $answer->created_at }}" class="date-transform text-xxs xs:text-xs lg:text-sm text-slate-500"></div>
+    <div class="flex items-center ml-auto mb-2 sm:mb-4">
+        <svg class="w-3 h-3 xs:w-4 xs:h-4 text-slate-800 dark:text-slate-200" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24"
+            height="24" fill="currentColor" viewBox="0 0 24 24">
+            <path fill-rule="evenodd"
+                d="M2 12C2 6.477 6.477 2 12 2s10 4.477 10 10-4.477 10-10 10S2 17.523 2 12Zm11-4a1 1 0 1 0-2 0v4a1 1 0 0 0 .293.707l3 3a1 1 0 0 0 1.414-1.414L13 11.586V8Z"
+                clip-rule="evenodd" />
+        </svg>
+
+        <div class="text-xxs sm:text-xs text-slate-500 whitespace-nowrap ml-1 xs:ml-2">
+            {{ $answer->created_at->gt(now()->subWeek()) ? $answer->created_at->diffForHumans() : $answer->created_at->translatedFormat('j M, H:i') }}
+        </div>
         <meta itemprop="dateCreated" content="{{ $answer->created_at }}">
     </div>
 
@@ -130,7 +140,8 @@
         class="overflow-y-auto overflow-x-hidden flex justify-center items-center fixed top-0 right-0 left-0 z-50 w-full md:inset-0 h-[calc(100%-1rem)] max-h-full">
         <div class="bg-slate-900/50 dark:bg-slate-950/80 fixed inset-0 z-40"></div>
         <div class="relative p-2 sm:p-4 flex items-center justify-center w-full h-full max-w-max max-h-full z-50">
-            <div class="relative place-items-center bg-white rounded-2xl overflow-hidden shadow h-full max-h-max dark:bg-slate-800" @click.away="open = false">
+            <div class="relative place-items-center bg-white rounded-2xl overflow-hidden shadow h-full max-h-max dark:bg-slate-800"
+                @click.away="open = false">
                 <button @click="open = false" type="button"
                     class="absolute top-1 right-1 text-slate-600 bg-transparent hover:text-slate-600 rounded-2xl text-sm w-8 h-8 ml-auto inline-flex justify-center items-center dark:hover:bg-slate-700 dark:hover:text-slate-200">
                     <svg class="w-5 h-5" aria-hidden="true" fill="none" viewBox="0 0 14 14">

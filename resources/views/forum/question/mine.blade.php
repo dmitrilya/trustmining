@@ -1,132 +1,103 @@
-<x-app-layout :title="__('meta.forum.question.my.title')" :description="__('meta.forum.question.my.description')">
-    <x-slot name="header">
-        <div class="flex items-center justify-between">
-            <h1 class="font-bold text-xl text-slate-800 dark:text-slate-200 leading-tight">
-                {{ __('My questions') }}
-            </h1>
+<x-forum-layout :title="__('meta.forum.question.my.title')" :description="__('meta.forum.question.my.description')">
+    <x-breadcrumbs.breadcrumbs>
+        <x-breadcrumbs.breadcrumb position="1" :href="route('forum')" :name="__('Forum')" />
+        <x-breadcrumbs.breadcrumb position="2" :name="__('My questions')" />
+    </x-breadcrumbs.breadcrumbs>
 
-            <a class="block ml-auto w-fit" href="{{ route('forum.question.create') }}">
-                <x-buttons.primary-button class="w-full">
-                    {{ __('New question') }}
-                </x-buttons.primary-button>
-            </a>
-        </div>
-    </x-slot>
-
-    <x-block.base-container>
-        <div class="bg-white/40 dark:bg-slate-900/40 border border-slate-300 dark:border-slate-700 overflow-hidden shadow shadow-logo-color rounded-2xl">
-            <div class="divide-y divide-slate-300 dark:divide-slate-700">
-                @foreach ($questions as $question)
-                    @if ($question->published)
-                        <a
-                            href="{{ route('forum.question.show', [
-                                'forumCategory' => $question->forumSubcategory->forumCategory->slug,
-                                'forumSubcategory' => $question->forumSubcategory->slug,
-                                'forumQuestion' => $question->id . '-' . Str::slug($question->theme),
-                            ]) }}">
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2 gap-2">
+        @foreach ($questions as $question)
+            @if ($question->published)
+                <a class="group forum-question"
+                    href="{{ route('forum.question.show', [
+                        'forumCategory' => $question->forumSubcategory->forumCategory->slug,
+                        'forumSubcategory' => $question->forumSubcategory->slug,
+                        'forumQuestion' => $question->id . '-' . Str::slug($question->theme),
+                    ]) }}">
+            @endif
+            <x-block.card class="overflow-hidden" :name="$question->moderation
+                ? 'Is under moderation'
+                : __($question->forumSubcategory->forumCategory->name) . '. ' . __($question->forumSubcategory->name)" :smallName="true">
+                <div class="mb-1.5 sm:mb-2 flex justify-between items-start">
+                    @if (!$question->moderation && !$question->published && count($question->similar_questions_list))
+                        <div
+                            class="px-2 py-1 sm:px-3 sm:py-2 border-l-4 border-red-600/60 bg-red-500/10 rounded-r-2xl text-xxs text-red-800 dark:text-red-200 uppercase">
+                            {{ __('Check out similar questions') }}
+                        </div>
                     @endif
-                    <div class="px-4 py-2 xs:py-3 sm:px-6 group hover:bg-slate-200 dark:hover:bg-slate-950">
-                        <div class="mb-1.5 sm:mb-2 flex justify-between items-start">
-                            @if ($question->moderation)
-                                <div
-                                    class="w-max cursor-default px-1 py-1 bg-slate-800 dark:bg-slate-700 opacity-50 border border-red-500 rounded-r-2xl text-xxs text-white uppercase shadow shadow-logo-color transition ease-in-out duration-100">
-                                    {{ __('Is under moderation') }}
-                                </div>
-                            @elseif (!$question->published)
-                                <div
-                                    class="w-max cursor-default px-1 py-1 bg-slate-800 dark:bg-slate-700 opacity-50 border border-red-500 rounded-r-2xl text-xxs text-white uppercase shadow shadow-logo-color transition ease-in-out duration-100">
-                                    {{ __('Check out similar questions') }}
-                                </div>
-                            @else
-                                <div class="text-xxs sm:text-xs lg:text-sm text-slate-500">
-                                    {{ __($question->forumSubcategory->forumCategory->name) }}.
-                                    {{ __($question->forumSubcategory->name) }}
-                                </div>
-                            @endif
+                </div>
 
-                            <div class="text-right ml-3 sm:ml-5">
-                                <div class="mb-0.5 sm:mb-1 text-xxs sm:text-xs text-slate-500 whitespace-nowrap">
-                                    {{ __('Views') }}: <span>{{ $question->views_count }}</span>
-                                </div>
-                                <div class="text-xxs sm:text-xs text-slate-500 whitespace-nowrap">
-                                    {{ __('Answers') }}:
-                                    <span>{{ $question->moderated_forum_answers_count }}</span>
-                                </div>
-                            </div>
+                <h3
+                    class="whitespace-nowrap truncate text-xs xs:text-sm lg:text-base text-slate-800 dark:text-slate-200 group-hover:text-indigo-600 dark:group-hover:text-emerald-400 font-bold">
+                    {{ $question->theme }}
+                </h3>
+
+                <div class="flex justify-between items-center mt-2">
+                    <div class="flex items-center">
+                        <svg class="w-3 h-3 xs:w-4 xs:h-4 text-slate-800 dark:text-slate-200" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"
+                            width="24" height="24" fill="currentColor" viewBox="0 0 24 24">
+                            <path fill-rule="evenodd"
+                                d="M2 12C2 6.477 6.477 2 12 2s10 4.477 10 10-4.477 10-10 10S2 17.523 2 12Zm11-4a1 1 0 1 0-2 0v4a1 1 0 0 0 .293.707l3 3a1 1 0 0 0 1.414-1.414L13 11.586V8Z"
+                                clip-rule="evenodd" />
+                        </svg>
+
+                        <div class="text-xxs sm:text-xs text-slate-500 whitespace-nowrap ml-1 xs:ml-2">
+                            {{ $question->created_at->gt(now()->subWeek()) ? $question->created_at->diffForHumans() : $question->created_at->translatedFormat('j M Y') }}
+                        </div>
+                    </div>
+
+                    <div class="flex items-center gap-2 sm:gap-4">
+                        <div class="flex items-center">
+                            <svg class="w-3 h-3 xs:w-4 xs:h-4 text-slate-800 dark:text-slate-200" aria-hidden="true" width="24" height="24"
+                                fill="currentColor" viewBox="0 0 24 24">
+                                <path fill-rule="evenodd"
+                                    d="M4.998 7.78C6.729 6.345 9.198 5 12 5c2.802 0 5.27 1.345 7.002 2.78a12.713 12.713 0 0 1 2.096 2.183c.253.344.465.682.618.997.14.286.284.658.284 1.04s-.145.754-.284 1.04a6.6 6.6 0 0 1-.618.997 12.712 12.712 0 0 1-2.096 2.183C17.271 17.655 14.802 19 12 19c-2.802 0-5.27-1.345-7.002-2.78a12.712 12.712 0 0 1-2.096-2.183 6.6 6.6 0 0 1-.618-.997C2.144 12.754 2 12.382 2 12s.145-.754.284-1.04c.153-.315.365-.653.618-.997A12.714 12.714 0 0 1 4.998 7.78ZM12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6Z"
+                                    clip-rule="evenodd" />
+                            </svg>
+
+                            <p class="text-xxs sm:text-xs text-slate-500 ml-1 xs:ml-2">{{ $question->views_count }}</p>
                         </div>
 
-                        <h3
-                            class="whitespace-nowrap truncate text-xs sm:text-sm lg:text-base text-slate-600 dark:text-slate-400 group-hover:text-slate-800 dark:group-hover:text-slate-200 font-bold">
-                            {{ $question->theme }}
-                        </h3>
+                        <div class="flex items-center">
+                            <svg class="w-3 h-3 xs:w-4 xs:h-4 text-slate-800 dark:text-slate-200" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"
+                                width="24" height="24" fill="currentColor" viewBox="0 0 24 24">
+                                <path fill-rule="evenodd"
+                                    d="M3 6a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-6.616l-2.88 2.592C8.537 20.461 7 19.776 7 18.477V17H5a2 2 0 0 1-2-2V6Zm4 2a1 1 0 0 0 0 2h5a1 1 0 1 0 0-2H7Zm8 0a1 1 0 1 0 0 2h2a1 1 0 1 0 0-2h-2Zm-8 3a1 1 0 1 0 0 2h2a1 1 0 1 0 0-2H7Zm5 0a1 1 0 1 0 0 2h5a1 1 0 1 0 0-2h-5Z"
+                                    clip-rule="evenodd" />
+                            </svg>
 
-                        @if (count($question->similar_questions_list) && !$question->published)
-                            <div x-data="{ show: false }" class="mt-2 sm:mt-3 lg:mt-4 px-2 sm:px-4 h-full border-t border-slate-300 dark:border-slate-700">
-                                <div>
-                                    <h3 id="accordion-flush-themes-heading">
-                                        <button type="button" @click="show = !show"
-                                            class="flex items-center justify-between w-full py-5 text-left text-slate-800 dark:text-slate-200 text-xs sm:text-sm lg:text-base">
-                                            <span>{{ __('Similar questions') }}</span>
-                                            <svg class="w-3 h-3 shrink-0" :class="{ 'rotate-180': !show }" fill="none" viewBox="0 0 10 6">
-                                                <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5 5 1 1 5" />
-                                            </svg>
-                                        </button>
-                                    </h3>
-                                    <div x-show="show" style="display: none">
-                                        <div class="py-3">
-                                            <div class="space-y-2 sm:space-y-4">
-                                                @foreach ($question->similar_questions_list as $similarQuestion)
-                                                    <a target="_blank"
-                                                        href="{{ route('forum.question.show', [
-                                                            'forumCategory' => $similarQuestion->forumSubcategory->forumCategory->slug,
-                                                            'forumSubcategory' => $similarQuestion->forumSubcategory->slug,
-                                                            'forumQuestion' => $similarQuestion->id . '-' . Str::slug($similarQuestion->theme),
-                                                        ]) }}">
-                                                        <div class="px-4 py-2 xs:py-3 sm:px-6 group hover:bg-slate-white dark:hover:bg-slate-900 rounded-2xl">
-                                                            <div class="mb-1.5 sm:mb-2 flex justify-between">
-                                                                <div class="text-xxs sm:text-xs lg:text-sm text-slate-500">
-                                                                    {{ __($similarQuestion->forumSubcategory->forumCategory->name) }}.
-                                                                    {{ __($similarQuestion->forumSubcategory->name) }}
-                                                                </div>
-
-                                                                <div class="text-right ml-3 sm:ml-5">
-                                                                    <div class="mb-0.5 sm:mb-1 text-xxs sm:text-xs text-slate-500 whitespace-nowrap">
-                                                                        {{ __('Views') }}:
-                                                                        <span>{{ $similarQuestion->views_count }}</span>
-                                                                    </div>
-                                                                    <div class="text-xxs sm:text-xs text-slate-500 whitespace-nowrap">
-                                                                        {{ __('Answers') }}:
-                                                                        <span>{{ $similarQuestion->moderated_forum_answers_count }}</span>
-                                                                    </div>
-                                                                </div>
-                                                            </div>
-
-                                                            <h3
-                                                                class="whitespace-nowrap truncate text-xs sm:text-sm lg:text-base text-slate-600 dark:text-slate-400 group-hover:text-slate-800 dark:group-hover:text-slate-200 font-bold">
-                                                                {{ $similarQuestion->theme }}
-                                                            </h3>
-                                                        </div>
-                                                    </a>
-                                                @endforeach
-
-                                                <a class="block ml-auto w-full sm:w-fit mt-2 xs:mt-4 lg:mt-0"
-                                                    href="{{ route('forum.question.publish', ['forumQuestion' => $question->id]) }}">
-                                                    <x-buttons.primary-button class="w-full">
-                                                        {{ __('There is no answer to my question') }}
-                                                    </x-buttons.primary-button>
-                                                </a>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                        @endif
+                            <p class="text-xxs sm:text-xs text-slate-500 ml-1 xs:ml-2">{{ $question->moderated_forum_answers_count }}</p>
+                        </div>
                     </div>
-                    @if ($question->published)
-                        </a>
-                    @endif
-                @endforeach
-            </div>
-        </div>
-    </x-block.base-container>
-</x-app-layout>
+                </div>
+
+                @if (count($question->similar_questions_list) && !$question->published)
+                    <div x-data="{ show: false }" class="mt-2 sm:mt-4 border-t border-slate-300 dark:border-slate-700">
+                        <div>
+                            <h3 id="accordion-flush-themes-heading">
+                                <button type="button" @click="show = !show"
+                                    class="flex items-center justify-between w-full px-1 sm:px-2 pt-2 sm:pt-4 text-left text-slate-600 dark:text-slate-400 text-xs sm:text-sm lg:text-base">
+                                    <span>{{ __('Similar questions') }}</span>
+                                    <svg class="w-3 h-3 shrink-0" :class="{ 'rotate-180': !show }" fill="none" viewBox="0 0 10 6">
+                                        <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5 5 1 1 5" />
+                                    </svg>
+                                </button>
+                            </h3>
+                            <div x-show="show" class="flex flex-col space-y-2 mt-4" style="display: none">
+                                @include('forum.components.list', ['questions' => $question->similar_questions_list])
+
+                                <a class="block ml-auto w-full sm:w-fit" href="{{ route('forum.question.publish', ['forumQuestion' => $question->id]) }}">
+                                    <x-buttons.primary-button class="w-full">
+                                        {{ __('There is no answer to my question') }}
+                                    </x-buttons.primary-button>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                @endif
+            </x-block.card>
+            @if ($question->published)
+                </a>
+            @endif
+        @endforeach
+    </div>
+</x-forum-layout>

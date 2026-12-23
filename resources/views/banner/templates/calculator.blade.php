@@ -5,7 +5,7 @@
             'asicVersion' => $selVersion['h'],
         ])
         : url()->current() }}"
-    :model="$rModel ? $selModel['n'] : null" preview="true">
+    :model="$rModel ? $selModel['n'] : null" :preview="true">
     <div class="space-y-2 sm:space-y-4">
         @include('banner.components.preview-responsive')
 

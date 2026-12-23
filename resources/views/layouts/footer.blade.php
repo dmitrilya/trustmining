@@ -49,7 +49,8 @@
                         </a>
                     </div>
 
-                    <p class="xl:text-right max-w-md text-xs text-slate-500 mt-4">{{ __('Copying of materials, in whole or in part, is permitted only with the editor\'s written permission. For collaboration inquiries, please contact us by email') }}
+                    <p class="xl:text-right max-w-md text-xs text-slate-500 mt-4">
+                        {{ __('Copying of materials, in whole or in part, is permitted only with the editor\'s written permission. For collaboration inquiries, please contact us by email') }}
                         <a class="underline text-indigo-500 hover:text-indigo-600" href="mailto:trustmining.ru@gmail.com"
                             aria-label="{{ __('Write by email') }}">
                             trustmining.ru@gmail.com
@@ -58,9 +59,16 @@
                 </div>
 
                 @include('layouts.components.theme')
+
+                @if ($isPreview)
+                    <div class="flex justify-center gap-2 sm:gap-4">
+                        @include('banner.components.preview', ['size' => 'sm'])
+                        @include('banner.components.preview', ['size' => 'sm'])
+                    </div>
+                @endif
             </div>
 
-            <div class="order-1 col-span-2 grid gap-4 sm:gap-6 grid-cols-1 xs:grid-cols-2 md:grid-cols-3">
+            <div class="order-1 xl:col-span-2 grid gap-4 sm:gap-6 grid-cols-1 xs:grid-cols-2 md:grid-cols-3">
                 <div class="space-y-2 order-1">
                     <x-font.card-name>{{ __('To the buyer') }}</x-font.card-name>
                     {{-- <a class="block w-max under text-sm text-slate-800 dark:text-slate-200"
@@ -100,16 +108,15 @@
                     {{-- <a class="block w-max under text-sm text-slate-800 dark:text-slate-200" href="{{ route('roadmap') }}">Roadmap</a> --}}
                     <a class="block w-max under text-sm text-slate-800 dark:text-slate-200" href="{{ route('tariffs') }}">{{ __('Tariffs') }}</a>
                     <a class="block w-max under text-sm text-slate-800 dark:text-slate-200" href="{{ route('support') }}">FAQ</a>
-                    <a class="block w-max under text-sm text-slate-800 dark:text-slate-200" href="{{ route('banner.index') }}">{{ __('Advertising on the site') }}</a>
+                    <a class="block w-max under text-sm text-slate-800 dark:text-slate-200"
+                        href="{{ route('banner.index') }}">{{ __('Advertising on the site') }}</a>
                 </div>
 
                 <div class="space-y-2 order-2 md:order-3">
-                    <a class="block w-max under text-sm text-slate-800 dark:text-slate-200"
-                        href="{{ route('calculator') }}">{{ __('Mining calculator') }}</a>
+                    <a class="block w-max under text-sm text-slate-800 dark:text-slate-200" href="{{ route('calculator') }}">{{ __('Mining calculator') }}</a>
                     <a class="block w-max under text-sm text-slate-800 dark:text-slate-200"
                         href="{{ route('database.asic-miners') }}">{{ __('Catalog of models') }}</a>
-                    <a class="block w-max under text-sm text-slate-800 dark:text-slate-200"
-                        href="{{ route('dictionary') }}">{{ __('Crypto dictionary') }}</a>
+                    <a class="block w-max under text-sm text-slate-800 dark:text-slate-200" href="{{ route('dictionary') }}">{{ __('Crypto dictionary') }}</a>
                     <a class="block w-max under text-sm text-slate-800 dark:text-slate-200"
                         href="{{ route('rating.companies.show') }}">{{ __('Top reliable companies') }}</a>
                     <a class="block w-max under text-sm text-slate-800 dark:text-slate-200"

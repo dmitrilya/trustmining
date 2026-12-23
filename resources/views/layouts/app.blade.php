@@ -249,19 +249,21 @@
     </div>
 
     @if ((!request()->route() || request()->route()->getName() !== 'roadmap') && !$attributes->has('without_footer'))
-        @include('layouts.footer')
+        @include('layouts.footer', ['isPreview' => $attributes->get('preview')])
     @endif
 
-    @include('roulette.roulette')
+    @if (!$attributes->get('preview'))
+        @include('roulette.roulette')
 
-    @include('auth.login-modal')
-    @include('auth.register-modal')
+        @include('auth.login-modal')
+        @include('auth.register-modal')
 
-    <div id="toasts"
-        class="fixed {{ request()->routeIs('insight.*') ? 'bottom-17 sm:bottom-20 lg:bottom-5' : 'bottom-5' }} left-1/2 -translate-x-1/2 w-full max-w-xs space-y-2"
-        @if (isset($errors) && $errors->has('forbidden')) x-init="pushToastAlert('{{ $errors->first() }}', 'error')" @endif
-        @if (isset($errors) && $errors->has('success')) x-init="pushToastAlert('{{ $errors->first() }}', 'success')" @endif>
-    </div>
+        <div id="toasts"
+            class="fixed {{ request()->routeIs('insight.*') ? 'bottom-17 sm:bottom-20 lg:bottom-5' : 'bottom-5' }} left-1/2 -translate-x-1/2 w-full max-w-xs space-y-2"
+            @if (isset($errors) && $errors->has('forbidden')) x-init="pushToastAlert('{{ $errors->first() }}', 'error')" @endif
+            @if (isset($errors) && $errors->has('success')) x-init="pushToastAlert('{{ $errors->first() }}', 'success')" @endif>
+        </div>
+    @endif
 
     <script src="https://aikodex-widget.s3.twcstorage.ru/widget.js" data-api-base="https://app.aikodex.ru/api/widget"
         data-widget-key="wk_live_-5REJnWb_qV__87pwjIg5A8yGMz4Cgkj" data-accent="#40ff9f" data-label="{{ __('AI assistant') }}" async

@@ -1,4 +1,4 @@
-<x-home-layout :data="$__data" :title="__('meta.home.title')" :description="__('meta.home.description')">
+<x-home-layout :title="__('meta.home.title')" :description="__('meta.home.description')">
     <div class="space-y-2 sm:space-y-4">
         <div class="lg:hidden">
             @include('home.components.asic-brands')

@@ -1,4 +1,8 @@
-<x-app-layout :title="$attributes->get('title')" :description="$attributes->get('description')">
+@php
+    $isPreview = $attributes->get('preview');
+@endphp
+
+<x-app-layout :title="$attributes->get('title')" :description="$attributes->get('description')" :preview="$isPreview">
     @if ($attributes->has('header'))
         <x-slot name="header">
             <h1 class="font-bold text-xl text-slate-800 dark:text-slate-200 leading-tight">
@@ -7,7 +11,7 @@
         </x-slot>
     @endif
 
-    <x-block.base-container :class="$attributes->has('preview') ? 'banners-preview' : ''">
+    <x-block.base-container :class="$isPreview ? 'banners-preview' : ''">
         <div class="lg:grid grid-cols-12 gap-4 items-start relative" x-data="{ showSidebar: window.matchMedia('(min-width: 1024px)').matches }" x-init="if (!showSidebar) window.initLazyComponent($data, '1024px')">
             <template x-if="showSidebar">
                 <div class="hidden lg:flex flex-col lg:col-span-3 xl:col-span-2 gap-4">
@@ -15,7 +19,7 @@
                     <x-widjets.voting :category="\App\Enums\VotingCategory::best_hosting" type="widjet" />
                     @include('insight.components.popular-article')
 
-                    @if ($attributes->has('preview'))
+                    @if ($isPreview)
                         @include('banner.components.preview', ['size' => 'sm'])
                         @include('banner.components.preview', ['size' => 'sm'])
                     @endif
@@ -24,7 +28,7 @@
                 </div>
             </template>
 
-            <div class="lg:col-span-6 xl:col-span-7">
+            <div class="lg:col-span-6 xl:col-span-7 lg:col-start-4 xl:col-start-3">
                 {{ $slot }}
             </div>
 
@@ -36,7 +40,7 @@
                         <x-widjets.voting :category="\App\Enums\VotingCategory::coin_rate_prediction" :candidate="$btc" type="widjet" />
                     @endif
 
-                    @if ($attributes->has('preview'))
+                    @if ($isPreview)
                         @include('banner.components.preview', ['size' => 'md'])
                         @include('banner.components.preview', ['size' => 'md'])
                     @endif
@@ -48,7 +52,7 @@
 
                     <x-ai-kodex targetWidth="1024" />
 
-                    @if ($attributes->has('preview'))
+                    @if ($isPreview)
                         @include('banner.components.preview', ['size' => 'md'])
                         @include('banner.components.preview', ['size' => 'md'])
                     @endif

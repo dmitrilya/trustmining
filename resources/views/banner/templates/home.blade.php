@@ -1,4 +1,4 @@
-<x-home-layout :data="$__data" preview="true">
+<x-home-layout :preview="true">
     <div class="space-y-2 sm:space-y-4">
         @include('banner.components.preview-responsive')
 

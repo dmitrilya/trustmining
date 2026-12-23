@@ -61,7 +61,7 @@ class ForumQuestion extends Model
     {
         return self::whereIn('id', $this->similar_questions)->where('published', true)
             ->select(['id', 'forum_subcategory_id', 'theme', 'created_at'])
-            ->with(['forumSubcategory:id,name,forum_category_id', 'forumSubcategory.forumCategory:id,name'])
+            ->with(['forumSubcategory:id,name,slug,forum_category_id', 'forumSubcategory.forumCategory:id,name,slug'])
             ->withCount('moderatedForumAnswers')->withCount('views')->get();
     }
 
@@ -78,6 +78,11 @@ class ForumQuestion extends Model
     public function moderatedForumAnswers()
     {
         return $this->forumAnswers()->where('moderation', false);
+    }
+
+    public function moderatedForumComments()
+    {
+        return $this->hasManyThrough(\App\Models\Forum\ForumComment::class, \App\Models\Forum\ForumAnswer::class)->where('forum_comments.moderation', false);
     }
 
     public function views()

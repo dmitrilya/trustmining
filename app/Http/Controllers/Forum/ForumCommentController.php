@@ -2,13 +2,17 @@
 
 namespace App\Http\Controllers\Forum;
 
+use App\Http\Controllers\Controller;
 use App\Http\Requests\Forum\StoreForumCommentRequest;
 use App\Http\Requests\Forum\UpdateForumCommentRequest;
 
+use App\Services\Forum\ForumCommentService;
 use App\Models\Forum\ForumComment;
 
-class ForumCommentController extends ForumController
+class ForumCommentController extends Controller
 {
+    public function __construct(protected ForumCommentService $commentService) {}
+
     /**
      * Store a newly created resource in storage.
      *
@@ -25,7 +29,7 @@ class ForumCommentController extends ForumController
     /**
      * Update the specified resource in storage.
      *
-     * @param  \App\Http\Requests\UpdateForumCommentRequest  $request
+     * @param  \App\Http\Requests\Forum\UpdateForumCommentRequest  $request
      * @param  \App\Models\Forum\ForumComment  $forumComment
      * @return \Illuminate\Http\Response
      */
