@@ -24,11 +24,6 @@ class Banner extends Model
         return $this->morphMany(\App\Models\User\Order::class, 'orderable');
     }
 
-    public function images()
-    {
-        return $this->hasMany(\App\Models\Banner\BannerImage::class);
-    }
-
     public function views()
     {
         return $this->morphMany(\App\Models\Morph\View::class, 'viewable');

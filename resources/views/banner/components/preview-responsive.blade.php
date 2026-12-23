@@ -1,4 +1,4 @@
-<div data-banner-group="3"
+<div data-banner-group="1"
     class="w-full bg-slate-900 dark:bg-slate-800 shadow shadow-logo-color rounded-2xl p-2 sm:p-3 relative z-0 aspect-(--banner-ratio) [--banner-ratio:11/1] max-[840px]:[--banner-ratio:8/1] max-[480px]:[--banner-ratio:5/1] cursor-pointer transition-all duration-300 ease-out will-change-transform hover:-translate-y-0.5 hover:scale-[1.01] hover:shadow-lg hover:shadow-logo-color ring-indigo-600">
     <div class="relative z-10">
         <div class="text-xl sm:text-3xl font-black text-slate-200">{{ __('Large banner') }}</div>

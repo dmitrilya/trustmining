@@ -21,17 +21,6 @@ return new class extends Migration
             $table->timestamps();
         });
 
-        Schema::create('banner_group_formats', function (Blueprint $table) {
-            $table->id();
-            $table->foreignId('banner_group_id')->constrained()->cascadeOnUpdate();
-            $table->string('device', 20);
-            $table->unsignedSmallInteger('aspect_width');
-            $table->unsignedSmallInteger('aspect_height');
-            $table->timestamps();
-
-            $table->unique(['banner_group_id', 'device']);
-        });
-
         Schema::create('banners', function (Blueprint $table) {
             $table->id();
             $table->foreignId('banner_group_id')->constrained()->cascadeOnUpdate();
@@ -45,16 +34,6 @@ return new class extends Migration
 
             $table->index(['banner_group_id', 'starts_at', 'ends_at']);
         });
-
-        Schema::create('banner_images', function (Blueprint $table) {
-            $table->id();
-            $table->foreignId('banner_id')->constrained()->cascadeOnDelete();
-            $table->string('device', 20);
-            $table->string('path');
-            $table->timestamps();
-
-            $table->unique(['banner_id', 'device']);
-        });
     }
 
     /**
@@ -64,9 +43,7 @@ return new class extends Migration
      */
     public function down()
     {
-        Schema::dropIfExists('banner_images');
         Schema::dropIfExists('banners');
-        Schema::dropIfExists('banner_group_formats');
         Schema::dropIfExists('banner_groups');
     }
 };

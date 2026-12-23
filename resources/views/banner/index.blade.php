@@ -70,8 +70,8 @@
                 });
             }
         }" @resize.window="availableWidth = $refs.container.clientWidth" @message.window="selectBannerGroup($event)">
-            <div class="max-w-xl mx-auto">
-                <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+            <div class="max-w-2xl mx-auto">
+                <div class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-5 gap-2">
                     <template x-for="(item, key) in templates" :key="key">
                         <button type="button" @click="template = key; $nextTick(() => syncBannerGroup())"
                             class="px-2 py-2 sm:py-3 text-xs sm:text-sm rounded-2xl border transition duration-300"
@@ -88,7 +88,7 @@
                 </div>
 
                 <div class="mt-3 flex p-1 bg-slate-50 dark:bg-slate-900 rounded-2xl w-full">
-                    <template x-for="(width, device) in @js($screens)" :key="device">
+                    <template x-for="(width, device) in @js(['mobile' => 430, 'tablet' => 768, 'desktop' => 1440])" :key="device">
                         <button type="button" @click="screen = width" :class="screen === width ? 'bg-white dark:bg-slate-800 shadow-lg' : 'opacity-50'"
                             class="flex-1 py-1.5 text-xs text-slate-600 dark:text-slate-400 font-bold rounded-2xl transition">
                             <span
@@ -102,8 +102,8 @@
                 </div>
             </div>
 
-            <div class="mt-4 sm:mt-6 grid grid-cols-1 lg:grid-cols-5 gap-2 sm:gap-4">
-                <div x-ref="container" class="w-full overflow-hidden flex justify-center lg:col-span-4">
+            <div class="mt-4 sm:mt-6 grid grid-cols-1 lg:grid-cols-4 gap-2 sm:gap-4">
+                <div x-ref="container" class="w-full overflow-hidden flex justify-center lg:col-span-3">
                     <div class="relative"
                         :style="{
                             width: (screen * scale) + 'px',
@@ -124,10 +124,8 @@
                         </template>
                     </div>
                 </div>
-                <x-block.card title="Payment for advertising"
-                    caption="Select an advertising space, specify the desired placement period and upload the material">
 
-                </x-block.card>
+                @include('banner.components.payment-processing')
             </div>
         </div>
     </x-block.base-container>

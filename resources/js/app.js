@@ -10,6 +10,7 @@ import { hashrateConverter, currencyConverter } from './instruments';
 import { tgAuth } from './tgAuth';
 import { votingWidget } from './voting';
 import { search } from './search';
+import { bannerPayment } from './bannerPayment';
 import './suggestions';
 import './broadcast';
 import './carousel';
@@ -60,6 +61,7 @@ document.addEventListener('alpine:init', () => {
     Alpine.data('adsStatisticsData', adsStatistics);
     Alpine.data('votingWidget', votingWidget);
     Alpine.data('search', search);
+    Alpine.data('bannerPayment', bannerPayment);
 });
 
 window.calculateProfitCAGR = (dailyProfit, days, percent) => {

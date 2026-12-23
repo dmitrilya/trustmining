@@ -10,9 +10,4 @@ class BannerGroup extends Model
     {
         return $this->hasMany(\App\Models\Banner\Banner::class);
     }
-
-    public function bannerGroupFormats()
-    {
-        return $this->hasMany(\App\Models\Banner\BannerGroupFormat::class);
-    }
 }

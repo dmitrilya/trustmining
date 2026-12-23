@@ -1,6 +1,6 @@
 <div class="w-full bg-slate-900 dark:bg-slate-800 shadow shadow-logo-color rounded-2xl p-2 sm:p-3 relative z-0 aspect-(--banner-ratio) cursor-pointer transition-all duration-300 ease-out will-change-transform hover:-translate-y-0.5 hover:scale-[1.01] hover:shadow-lg hover:shadow-logo-color ring-indigo-600"
     style="--banner-ratio: {{ $size == 'sm' ? '3/2' : '2/1' }}; max-width: {{ $size == 'sm' ? '214' : '384' }}px"
-    data-banner-group="{{ $size == 'sm' ? '1' : '2' }}">
+    data-banner-group="{{ $size == 'sm' ? '3' : '2' }}">
     <div class="relative z-10 h-full">
         <div class="flex flex-col justify-center">
             <div class="text-lg sm:text-xl lg:text-2xl font-black text-slate-200">{{ $size == 'sm' ? __('Small banner') : __('Medium banner') }}</div>
