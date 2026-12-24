@@ -103,7 +103,7 @@ $webRoutes = function () {
     Route::get('/support', [PageController::class, 'support'])->name('support');
     Route::get('/taxes', [PageController::class, 'taxes'])->name('taxes');
     Route::get('/legal', [PageController::class, 'legal'])->name('legal');
-    
+
     Route::view('/about', 'about')->name('about');
     //Route::view('/roadmap', 'roadmap')->name('roadmap');
     Route::view('/career', 'career')->name('career');
@@ -255,6 +255,11 @@ $webRoutes = function () {
     Route::get('/phones/{user}/show', [PhoneController::class, 'show'])->name('phone.show');
     Route::post('/view/store', [ViewController::class, 'store'])->name('view.store');
 
+    Route::group(['prefix' => 'banner'], function () {
+        Route::get('/', [BannerController::class, 'index'])->name('banner.index');
+        Route::get('/preview/{template}', [BannerController::class, 'preview'])->name('banner.preview');
+    });
+
     Route::middleware('auth')->group(function () {
         Route::post('/like', [Controller::class, 'like'])->name('like');
 
@@ -318,8 +323,6 @@ $webRoutes = function () {
         });
 
         Route::group(['prefix' => 'banner'], function () {
-            Route::get('/', [BannerController::class, 'index'])->name('banner.index');
-            Route::get('/preview/{template}', [BannerController::class, 'preview'])->name('banner.preview');
             Route::post('/store', [BannerController::class, 'store'])->name('banner.store');
             Route::post('/{banner}/extend', [BannerController::class, 'extend'])->name('banner.extend');
         });
