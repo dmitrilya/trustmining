@@ -3,16 +3,14 @@
 @endphp
 
 <x-app-layout :title="$attributes->get('title')" :description="$attributes->get('description')" without_footer="true" :itemtype="$attributes->get('itemtype')" :itemname="$attributes->get('itemname')" :noindex="$attributes->has('noindex') && $attributes->get('noindex') ? 'true' : null" :preview="$isPreview">
-    <x-slot name="header">
+    <x-slot:header>
         <div class="flex items-center justify-between">
             <h1 class="font-bold text-xl text-slate-800 dark:text-slate-200 leading-tight">
                 {{ $attributes->get('header') }}
             </h1>
 
             <div class="flex items-center">
-                @if (isset($sort))
-                    {{ $sort }}
-                @endif
+                {{ $sort ?? null }}
 
                 <div x-data="{ open: false }" @click.outside="open = false" class="relative inline-block ml-1 xs:ml-2 sm:ml-3 lg:ml-4">
                     <div @if (auth()->check() && auth()->user()->channel) @click="open = !open" @elseif (auth()->check()) @click="window.open('{{ route('insight.channel.create') }}', '_blank')" @else @click="$dispatch('open-modal', 'login')" @endif
@@ -42,12 +40,12 @@
                 </div>
             </div>
         </div>
-    </x-slot>
+    </x-slot:header>
 
     @if (isset($og))
-        <x-slot name="og">
+        <x-slot:og>
             {{ $og }}
-        </x-slot>
+        </x-slot:og>
     @endif
 
     <x-block.base-container :class="$isPreview ? 'banners-preview' : ''">
@@ -59,6 +57,9 @@
                     @if ($isPreview)
                         @include('banner.components.preview', ['size' => 'sm'])
                         @include('banner.components.preview', ['size' => 'sm'])
+                    @else
+                        @include('banner.components.banner', ['group' => 3, 'number' => 1])
+                        @include('banner.components.banner', ['group' => 3, 'number' => 2])
                     @endif
 
                     {{ $leftSidebar ?? null }}
@@ -67,7 +68,7 @@
                 </div>
             </template>
 
-            <div class="lg:col-span-6 xl:col-span-7 lg:col-start-4 xl:col-start-3">
+            <div class="lg:col-span-6 xl:col-span-7 lg:col-start-4 xl:col-start-3 space-y-2 sm:space-y-4">
                 {{ $slot }}
             </div>
 
@@ -78,6 +79,9 @@
                     @if ($isPreview)
                         @include('banner.components.preview', ['size' => 'md'])
                         @include('banner.components.preview', ['size' => 'md'])
+                    @else
+                        @include('banner.components.banner', ['group' => 2, 'number' => 1])
+                        @include('banner.components.banner', ['group' => 2, 'number' => 2])
                     @endif
 
                     {{ $rightSidebar ?? null }}
@@ -89,6 +93,9 @@
                     @if ($isPreview)
                         @include('banner.components.preview', ['size' => 'md'])
                         @include('banner.components.preview', ['size' => 'md'])
+                    @else
+                        @include('banner.components.banner', ['group' => 2, 'number' => 3])
+                        @include('banner.components.banner', ['group' => 2, 'number' => 4])
                     @endif
 
                     <x-ai-kodex targetWidth="0" />

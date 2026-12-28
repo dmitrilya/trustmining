@@ -48,9 +48,7 @@
 
     <link rel="alternate" hreflang="x-default" href="{{ $baseUrl }}/{{ $currentPath }}" />
 
-    @if (isset($og))
-        {{ $og }}
-    @endif
+    {{ $og ?? null }}
 
     <meta name="should-ask-location" content="{{ $shouldAskLocation ? 'true' : 'false' }}">
     <meta name="color-scheme" content="light dark">

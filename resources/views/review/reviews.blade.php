@@ -133,7 +133,7 @@
                     <template x-if="!isEditing">
                 @endif
                 <x-dropdown align="right" width="48">
-                    <x-slot name="trigger">
+                    <x-slot:trigger>
                         <button type="button"
                             class="ml-2 sm:ml-3 inline-flex self-center items-center p-2 text-sm text-center rounded-2xl text-slate-800 dark:text-slate-200 bg-slate-100 dark:bg-slate-900 border border-slate-300 dark:border-slate-700 hover:bg-white dark:hover:bg-slate-950 focus:ring-2 focus:ring-slate-300 dark:focus:ring-slate-700 focus:outline-none">
                             <svg class="w-4 h-4 text-slate-600 dark:text-slate-400" aria-hidden="true" fill="currentColor" viewBox="0 0 4 15">
@@ -141,9 +141,9 @@
                                     d="M3.5 1.5a1.5 1.5 0 1 1-3 0 1.5 1.5 0 0 1 3 0Zm0 6.041a1.5 1.5 0 1 1-3 0 1.5 1.5 0 0 1 3 0Zm0 5.959a1.5 1.5 0 1 1-3 0 1.5 1.5 0 0 1 3 0Z" />
                             </svg>
                         </button>
-                    </x-slot>
+                    </x-slot:trigger>
 
-                    <x-slot name="content">
+                    <x-slot:content>
                         @if ($review->reviewable_type == 'user' && $auth->id == $review->reviewable->id)
                             <x-dropdown-link
                                 href="{{ route('support', ['tab' => 'chat', 'message' => __('Good day! I am writing to appeal review number') . ' ' . $review->id]) }}">{{ __('Complain') }}</x-dropdown-link>
@@ -157,7 +157,7 @@
                                 {{ __('Delete') }}
                             </x-dropdown-link>
                         @endif
-                    </x-slot>
+                    </x-slot:content>
                 </x-dropdown>
                 @if ($isOwnReview)
                     </template>

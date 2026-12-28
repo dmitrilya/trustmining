@@ -5,6 +5,8 @@
         <x-breadcrumbs.breadcrumb position="3" :name="$algorithm->name" />
     </x-breadcrumbs.breadcrumbs>
 
+    @include('banner.components.banner', ['group' => 1, 'number' => 1])
+
     <x-block.big-card x-data="{
         show: false,
         fullHeight: '192px'
@@ -23,7 +25,7 @@
     </x-block.big-card>
 
     <x-block.titled-section title="{{ __('Which coins can be mined using') }} {{ $algorithm->name }}?">
-        <div class="grid gap-2 sm:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2 xxxl:grid-cols-3">
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2 gap-2">
             @foreach ($algorithm->coins as $coin)
                 <x-block.big-card class="flex flex-col justify-between">
                     <div>
@@ -57,13 +59,26 @@
                         aria-label="{{ __('Learn more about') }} {{ $coin->name }}"
                         href="{{ route('coin.show', ['coin' => $coin->slug]) }}">{{ __('Details') }}</a>
                 </x-block.big-card>
+
+                @if ($loop->index == 3)
+                    <div class="col-span-full">
+                        @include('banner.components.banner', ['group' => 1, 'number' => 2])
+                    </div>
+                @endif
             @endforeach
         </div>
     </x-block.titled-section>
 
+    <div class="lg:hidden flex justify-center gap-2 sm:gap-4">
+        @include('banner.components.banner', ['group' => 2, 'number' => 1])
+        @include('banner.components.banner', ['group' => 2, 'number' => 2])
+    </div>
+
     <x-block.titled-section :title="__('Hashrate calculator')">
         @include('instruments.algo-profit')
     </x-block.titled-section>
+
+    @include('banner.components.banner', ['group' => 1, 'number' => 3])
 
     <x-block.titled-section :title="$algorithm->name . ' ' . __('Miners')">
         <x-carousel.carousel :items="$ads" blade="ad.components.card" model="ad" />

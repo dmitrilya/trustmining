@@ -1,9 +1,9 @@
 <x-app-layout :title="__('meta.profile.title')" :description="__('meta.profile.description')">
-    <x-slot name="header">
+    <x-slot:header>
         <h1 class="font-bold text-xl text-slate-800 dark:text-slate-200 leading-tight">
             {{ __('Profile') }}
         </h1>
-    </x-slot>
+    </x-slot:header>
 
     <x-block.base-container class="relative" x-data="{ category: '{{ request()->tab ?? 'ads' }}' }">
         <div class="flex flex-wrap gap-2 sm:gap-3 mb-4 sm:mb-6">

@@ -1,7 +1,7 @@
-<x-app-layout :title="__('meta.about.title')" :description="__('meta.about.description')">
-    <x-slot name="header">
+<x-app-layout :title="__('meta.banner.title')" :description="__('meta.banner.description')">
+    <x-slot:header>
         <h1 class="font-bold text-xl text-slate-800 dark:text-slate-200 leading-tight">{{ __('meta.banner.header') }}</h1>
-    </x-slot>
+    </x-slot:header>
 
     <x-block.base-container>
         <div x-data="{
@@ -128,5 +128,25 @@
                 @include('banner.components.payment-processing')
             </div>
         </div>
+
+        <x-block.titled-section :title="__('Media Kit')">
+            <div class="space-y-2 sm:space-y-4">
+                <x-block.big-card class="overflow-hidden p-0!">
+                    <img src="/img/mediakit/ya-metrika.webp" alt="TrustMining mediakit Yandex metrika">
+                </x-block.big-card>
+
+                <x-block.big-card class="overflow-hidden p-0!">
+                    <img src="/img/mediakit/ya-webmaster-impressions.webp" alt="TrustMining mediakit Yandex Webmaster impressions">
+                </x-block.big-card>
+
+                <x-block.big-card class="overflow-hidden p-0!">
+                    <img src="/img/mediakit/ya-webmaster-clicks.webp" alt="TrustMining mediakit Yandex Webmaster clicks">
+                </x-block.big-card>
+
+                <x-block.big-card class="overflow-hidden p-0!">
+                    <img src="/img/mediakit/ya-webmaster-average-position.webp" alt="TrustMining mediakit Yandex Webmaster average position">
+                </x-block.big-card>
+            </div>
+        </x-block.titled-section>
     </x-block.base-container>
 </x-app-layout>

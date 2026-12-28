@@ -1,5 +1,5 @@
 <x-app-layout :title="__('meta.hosting.index.title')" :description="__('meta.hosting.index.description')">
-    <x-slot name="header">
+    <x-slot:header>
         <div class="flex items-center justify-between">
             <h1 class="font-bold text-xl text-slate-800 dark:text-slate-200 leading-tight">
                 {{ __('meta.hosting.index.header') }}
@@ -10,7 +10,7 @@
             @endphp
 
             <x-filters.header-filters>
-                <x-slot name="sort">
+                <x-slot:sort>
                     {{-- @if (($user = Auth::user()) && $user->tariff) --}}
                     <x-dropdown-link ::class="{ 'bg-slate-200 dark:bg-slate-700': {{ $sort && $sort == 'price_low_to_high' ? 'true' : 'false' }} }" :href="route(
                         request()->route()->getName(),
@@ -39,10 +39,10 @@
                             @click.prevent="$dispatch('open-modal', 'need-subscription')">{{ __('Price: High to Low') }}
                         </div>
                     @endif --}}
-                </x-slot>
+                </x-slot:sort>
             </x-filters.header-filters>
         </div>
-    </x-slot>
+    </x-slot:header>
 
     <x-block.base-container>
         <x-filters.filter>@include('hosting.components.filter')</x-filters.filter>

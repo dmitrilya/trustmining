@@ -6,6 +6,7 @@ use Illuminate\Database\Eloquent\Relations\Relation;
 use Illuminate\Cache\RateLimiting\Limit;
 use Illuminate\Support\Facades\RateLimiter;
 use Illuminate\Support\Facades\Storage;
+use Illuminate\Support\Facades\View;
 use Illuminate\Support\Facades\URL;
 use Illuminate\Support\ServiceProvider;
 use Illuminate\Routing\UrlGenerator;
@@ -16,6 +17,7 @@ use Illuminate\Auth\Notifications\VerifyEmail;
 use Illuminate\Notifications\Messages\MailMessage;
 
 use App\Observers\SearchableObserver;
+use App\Services\BannerService;
 
 class AppServiceProvider extends ServiceProvider
 {
@@ -32,6 +34,10 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot(): void
     {
+        View::composer('*', function ($view) {
+            $view->with('banners', app(BannerService::class)->getActiveBanners());
+        });
+
         $this->app->extend('url', function (UrlGenerator $url, $app) {
             $generator = new class($app['router']->getRoutes(), $app['request'], $app->config->get('app.asset_url')) extends UrlGenerator {
                 public function route($name, $parameters = [], $absolute = true)
@@ -77,19 +83,21 @@ class AppServiceProvider extends ServiceProvider
             return Password::min(4);
         });
 
-        foreach ([
-            \App\Models\User\User::class,
-            \App\Models\User\Company::class,
-            \App\Models\Ad\Ad::class,
-            \App\Models\Database\AsicBrand::class,
-            \App\Models\Database\AsicModel::class,
-            \App\Models\Database\Algorithm::class,
-            \App\Models\Insight\Channel::class,
-            \App\Models\Insight\Series::class,
-            \App\Models\Insight\Content\Article::class,
-            \App\Models\Insight\Content\Post::class,
-            \App\Models\Insight\Content\Video::class,
-        ] as $model) {
+        foreach (
+            [
+                \App\Models\User\User::class,
+                \App\Models\User\Company::class,
+                \App\Models\Ad\Ad::class,
+                \App\Models\Database\AsicBrand::class,
+                \App\Models\Database\AsicModel::class,
+                \App\Models\Database\Algorithm::class,
+                \App\Models\Insight\Channel::class,
+                \App\Models\Insight\Series::class,
+                \App\Models\Insight\Content\Article::class,
+                \App\Models\Insight\Content\Post::class,
+                \App\Models\Insight\Content\Video::class,
+            ] as $model
+        ) {
             $model::observe(SearchableObserver::class);
         }
 

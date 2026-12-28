@@ -87,20 +87,20 @@
             </x-modal>
 
             <x-dropdown align="bottom" width="auto">
-                <x-slot name="trigger">
+                <x-slot:trigger>
                     <button type="button" data-dropdown-placement="top"
                         class="inline-flex justify-center items-center p-2 text-slate-600 rounded-2xl cursor-pointer hover:text-slate-800 hover:bg-slate-100 dark:text-slate-400 dark:hover:text-slate-200 dark:hover:bg-slate-700">
                         <span>&#128516</span>
                         <span class="sr-only">Add emoji</span>
                     </button>
-                </x-slot>
+                </x-slot:trigger>
 
-                <x-slot name="content">
+                <x-slot:content>
                     <div class="px-2 py-1 grid grid-cols-5 h-60 overflow-y-auto emoji-container"
                         @click="e => {if (e.target.classList.contains('chat-emoji')) insertEmoji(range, $refs.answer, e.target.innerHTML);}">
                         @include('chat.components.emoji')
                     </div>
-                </x-slot>
+                </x-slot:content>
             </x-dropdown>
 
             <div class="flex flex-col justify-center ml-2">

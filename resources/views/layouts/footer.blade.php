@@ -1,7 +1,7 @@
 <footer class="bg-white/40 dark:bg-slate-900/40 border-t border-slate-300 dark:border-slate-700">
     <div class="max-w-8xl mx-auto px-3 sm:px-5 lg:px-7 py-6 sm:py-8 lg:py-10 space-y-6 lg:space-y-8">
         <div class="grid grid-cols-1 xl:grid-cols-3 gap-y-6 gap-x-4">
-            <div class="xl:order-2 space-y-6 lg:space-y-8 xl:flex flex-col items-end">
+            <div class="xl:order-2 space-y-6 lg:space-y-8 flex flex-col items-start xl:items-end">
                 <a href="{{ route('home') }}">
                     <x-application-logo class="text-[10vw] xs:text-3xl" />
                 </a>
@@ -60,12 +60,15 @@
 
                 @include('layouts.components.theme')
 
-                @if ($isPreview)
-                    <div class="flex justify-center gap-2 sm:gap-4">
+                <div class="flex justify-center gap-2 sm:gap-4">
+                    @if ($isPreview)
                         @include('banner.components.preview', ['size' => 'sm'])
                         @include('banner.components.preview', ['size' => 'sm'])
-                    </div>
-                @endif
+                    @else
+                        @include('banner.components.banner', ['group' => 3, 'number' => 3])
+                        @include('banner.components.banner', ['group' => 3, 'number' => 4])
+                    @endif
+                </div>
             </div>
 
             <div class="order-1 xl:col-span-2 grid gap-4 sm:gap-6 grid-cols-1 xs:grid-cols-2 md:grid-cols-3">

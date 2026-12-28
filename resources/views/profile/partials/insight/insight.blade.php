@@ -4,11 +4,11 @@
     @endphp
 
     @if ($channel)
-        <x-slot name="i">
+        <x-slot:i>
             <a href="{{ route('insight.channel.show', ['channel' => $user->channel->slug]) }}">
                 <x-buttons.secondary-button class="bg-secondary-gradient dark:text-slate-800">{{ __('My channel') }}</x-buttons.secondary-button>
             </a>
-        </x-slot>
+        </x-slot:i>
     @endif
 
     @if ($channel)

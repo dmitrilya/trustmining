@@ -1,9 +1,9 @@
 <x-profile.section h="Balance and tariff plan"
     p="You can top up your balance with any amount, but to activate the tariff, the amount must exceed your monthly expenses. If your balance is not enough for daily debits, the tariff will be reset to Base">
-    <x-slot name="i">
+    <x-slot:i>
         <a class="block hover:underline text-xs sm:text-sm text-indigo-500 hover:text-indigo-600"
             href="{{ route('tariffs') }}">{{ __('Tariffs') }} ➚</a>
-    </x-slot>
+    </x-slot:i>
 
     <x-characteristics.characteristics>
         <x-characteristics.characteristic name="Active tariff" :value="$user->tariff ? $user->tariff->name : 'Base'" />
@@ -26,7 +26,7 @@
             </p>
 
             <a href="{{ route('order.create') }}"
-                class="ml-4 min-w-7 h-7 rounded-full shadow-lg shadow-logo-color bg-secondary-gradient opacity-80 hover:opacity-100 hover:shadow-lg shadow-logo-color text-white text-3xl flex items-center justify-center">+</a>
+                class="ml-4 min-w-7 h-7 rounded-full shadow-lg shadow-logo-color bg-secondary-gradient opacity-80 hover:opacity-100 text-white text-3xl flex items-center justify-center">+</a>
         </div>
 
         @if ($user->tariff)

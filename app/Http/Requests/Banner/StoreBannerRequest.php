@@ -2,12 +2,15 @@
 
 namespace App\Http\Requests\Banner;
 
+use App\Enums\Banner\BannerGroupFormat;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
 use Illuminate\Validation\Validator as ValidatorInstance;
 
 use App\Enums\PaymentMethod;
 use App\Models\Banner\BannerGroup;
+use Illuminate\Contracts\Validation\Validator;
+use Illuminate\Support\Facades\Log;
 
 class StoreBannerRequest extends FormRequest
 {
@@ -23,7 +26,7 @@ class StoreBannerRequest extends FormRequest
             'name' => ['required', 'string', 'max:255'],
             'url' => ['required', 'url', 'max:255'],
             'starts_at' => ['required', 'date', 'after_or_equal:tomorrow'],
-            'months' => ['required', 'integer', 'min:1', 'max:24'],
+            'duration_months' => ['required', 'integer', 'min:1', 'max:24'],
             'method_id' => ['required', 'integer', Rule::enum(PaymentMethod::class)],
 
             'images' => ['required', 'array'],
@@ -37,10 +40,13 @@ class StoreBannerRequest extends FormRequest
             function (ValidatorInstance $validator) {
                 if ($validator->errors()->isNotEmpty()) return;
 
-                $group = BannerGroup::query()->with('bannerGroupFormats')->find($this->input('banner_group_id'));
-                if (!$group) return;
+                $groupId = (int) $this->input('banner_group_id');
+                $formats = [];
 
-                $formats = $group->bannerGroupFormats->keyBy('id');
+                foreach (BannerGroupFormat::cases() as $format) {
+                    if ($format->groupId() === $groupId) $formats[$format->value] = $format;
+                }
+
                 $images = $this->file('images', []);
 
                 foreach ($formats as $formatId => $format) {
@@ -51,7 +57,7 @@ class StoreBannerRequest extends FormRequest
                 }
 
                 foreach ($images as $formatId => $image) {
-                    $format = $formats->get($formatId);
+                    $format = $formats[$formatId] ?? null;
 
                     if (!$format) {
                         $validator->errors()->add(
@@ -73,12 +79,15 @@ class StoreBannerRequest extends FormRequest
                         continue;
                     }
 
-                    if ($size[0] * $format->aspect_height !== $size[1] * $format->aspect_width) $validator->errors()->add(
+                    $formatAspectHeight = $format->aspectHeight();
+                    $formatAspectWidth = $format->aspectWidth();
+
+                    if (abs($size[0] * $formatAspectHeight - $size[1] * $formatAspectWidth) > max($formatAspectHeight, $formatAspectWidth) / min($formatAspectHeight, $formatAspectWidth)) $validator->errors()->add(
                         "images.{$formatId}",
                         sprintf(
                             __('Incorrect image proportions. Required') . ' %s:%s.',
-                            $format->aspect_width,
-                            $format->aspect_height
+                            $formatAspectWidth,
+                            $formatAspectHeight
                         )
                     );
                 }

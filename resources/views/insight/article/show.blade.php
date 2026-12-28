@@ -6,7 +6,7 @@
         }
     @endphp
 
-    <x-slot name="og">
+    <x-slot:og>
         <meta property="og:title" content="{{ $article->title }}">
         <meta property="og:description" content="{{ $article->subtitle }}">
         <meta property="og:image" content="{{ Storage::disk('public')->url($article->preview) }}">
@@ -14,7 +14,7 @@
         <meta property="og:type" content="article">
         <meta property="article:published_time" content="{{ $article->published_at->toIso8601String() }}">
         <meta property="article:author" content="{{ route('insight.channel.show', ['channel' => $channel->slug]) }}">
-    </x-slot>
+    </x-slot:og>
 
     @if ($user && $user->id == $channel->user_id)
         <script src="https://cdn.jsdelivr.net/npm/quill@2.0.3/dist/quill.js"></script>
@@ -99,9 +99,9 @@
         @include('insight.components.comments.comments', ['modelType' => 'article', 'model' => $article])
     @endif
 
-    <x-slot name="rightSidebar">
+    <x-slot:rightSidebar>
         <div id="toc-lg-container"></div>
-    </x-slot>
+    </x-slot:rightSidebar>
 
     <x-modal name="delete-modal" focusable>
         <form method="post" class="p-6" action="{{ route('insight.article.destroy', ['channel' => $article->channel->slug, 'article' => $article->id]) }}">

@@ -1,4 +1,6 @@
 <x-home-layout :title="__('meta.hashrate-converter.title')" :description="__('meta.hashrate-converter.description')" :header="__('Hashrate converter')">
+    @include('banner.components.banner', ['group' => 1, 'number' => 1])
+
     <x-block.big-card x-data="hashrateConverter('{{ app()->getLocale() }}')">
         <div class="mb-8">
             <x-font.card-name>{{ __('Select the type of computing power') }}</x-font.card-name>
@@ -36,10 +38,17 @@
         </div>
     </x-block.big-card>
 
+    @include('banner.components.banner', ['group' => 1, 'number' => 2])
+
     <x-faqs.faqs>
         <x-faqs.faq i="1" :question="__('faq.hashrate-converter.question_1')" :answer="__('faq.hashrate-converter.answer_1')" />
         <x-faqs.faq i="2" :question="__('faq.hashrate-converter.question_2')" :answer="__('faq.hashrate-converter.answer_2')" />
         <x-faqs.faq i="3" :question="__('faq.hashrate-converter.question_3')" :answer="__('faq.hashrate-converter.answer_3')" />
         <x-faqs.faq i="4" :question="__('faq.hashrate-converter.question_4')" :answer="__('faq.hashrate-converter.answer_4')" />
     </x-faqs.faqs>
+
+    <div class="lg:hidden flex justify-center gap-2 sm:gap-4">
+        @include('banner.components.banner', ['group' => 2, 'number' => 1])
+        @include('banner.components.banner', ['group' => 2, 'number' => 2])
+    </div>
 </x-home-layout>

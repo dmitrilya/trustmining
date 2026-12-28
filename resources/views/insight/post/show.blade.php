@@ -7,7 +7,7 @@
         $user = Auth::user();
     @endphp
 
-    <x-slot name="og">
+    <x-slot:og>
         <meta property="og:title" content="{{ __('Post') . ' | ' . $channel->name }}">
         <meta property="og:description" content="{{ str($post->content)->stripTags()->limit(150) . '...' }}">
         <meta property="og:image" content="{{ Storage::disk('public')->url($post->preview) }}">
@@ -15,7 +15,7 @@
         <meta property="og:type" content="article">
         <meta property="article:published_time" content="{{ $post->published_at->toIso8601String() }}">
         <meta property="article:author" content="{{ route('insight.channel.show', ['channel' => $channel->slug]) }}">
-    </x-slot>
+    </x-slot:og>
 
     @if ($user && $user->id == $channel->user_id)
         <script src="https://cdn.jsdelivr.net/npm/quill@2.0.3/dist/quill.js"></script>

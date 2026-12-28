@@ -7,25 +7,34 @@
         <x-breadcrumbs.breadcrumb position="3" :name="$coin->name" />
     </x-breadcrumbs.breadcrumbs>
 
-    <div class="space-y-2 sm:space-y-4">
-        @include('wiki.coins.components.info')
+    @include('banner.components.banner', ['group' => 1, 'number' => 1])
 
-        @if ($difficultyData)
-            @include('wiki.coins.components.difficulty')
-        @endif
+    @include('wiki.coins.components.info')
 
-        @include('wiki.coins.components.description')
+    @if ($difficultyData)
+        @include('wiki.coins.components.difficulty')
+    @endif
 
-        @if ($profit)
-            <x-block.titled-section :title="__('Hashrate calculator')">
-                @include('instruments.coin-profit')
-            </x-block.titled-section>
-        @endif
+    @include('wiki.coins.components.description')
 
-        @if (count($ads))
-            <x-block.titled-section :title="__('Miners for') . ' ' . $coin->abbreviation">
-                <x-carousel.carousel :items="$ads" blade="ad.components.card" model="ad" />
-            </x-block.titled-section>
-        @endif
+    @include('banner.components.banner', ['group' => 1, 'number' => 2])
+
+    @if ($profit)
+        <x-block.titled-section :title="__('Hashrate calculator')">
+            @include('instruments.coin-profit')
+        </x-block.titled-section>
+    @endif
+
+    <div class="lg:hidden flex justify-center gap-2 sm:gap-4">
+        @include('banner.components.banner', ['group' => 2, 'number' => 1])
+        @include('banner.components.banner', ['group' => 2, 'number' => 2])
     </div>
+
+    @if (count($ads))
+        <x-block.titled-section :title="__('Miners for') . ' ' . $coin->abbreviation">
+            <x-carousel.carousel :items="$ads" blade="ad.components.card" model="ad" />
+        </x-block.titled-section>
+    @endif
+    
+    @include('banner.components.banner', ['group' => 1, 'number' => 3])
 </x-home-layout>

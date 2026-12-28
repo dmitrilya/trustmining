@@ -82,7 +82,7 @@
         </div>
     </div>
 
-    <x-slot name="leftSidebar">
+    <x-slot:leftSidebar>
         <x-ai-kodex targetWidth="0" />
-    </x-slot>
+    </x-slot:leftSidebar>
 </x-insight-layout>

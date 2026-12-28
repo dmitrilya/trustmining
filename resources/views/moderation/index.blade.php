@@ -1,10 +1,10 @@
 <x-app-layout :title="__('Moderation')" noindex="true">
-    <x-slot name="header">
+    <x-slot:header>
         <div class="flex items-center justify-end">
             <p class="text-slate-600 dark:text-slate-400 text-semibold text-lg mr-6">{{ $moderations->count() }}</p>
 
             <x-dropdown align="right" width="48">
-                <x-slot name="trigger">
+                <x-slot:trigger>
                     <button
                         class="inline-flex items-center text-sm leading-4 rounded-2xl text-slate-600 dark:text-slate-400 bg-white/40 dark:bg-slate-900/40 border border-slate-300 dark:border-slate-700 hover:text-slate-800 dark:hover:text-slate-200 focus:outline-none transition ease-in-out duration-100">
                         <div>{{ __('Model') }}</div>
@@ -16,13 +16,13 @@
                             </svg>
                         </div>
                     </button>
-                </x-slot>
+                </x-slot:trigger>
 
                 @php
                     $model = request()->model;
                 @endphp
 
-                <x-slot name="content">
+                <x-slot:content>
                     <x-dropdown-link ::class="{ 'bg-slate-200': {{ $model == 'company' ? 'true' : 'false' }} }" :href="route('moderations', ['model' => 'company'])">
                         {{ __('Company') }}
                     </x-dropdown-link>
@@ -58,10 +58,10 @@
                     <x-dropdown-link ::class="{ 'bg-slate-200': {{ $model == 'post' ? 'true' : 'false' }} }" :href="route('moderations', ['model' => 'post'])">
                         {{ __('Post') }}
                     </x-dropdown-link>
-                </x-slot>
+                </x-slot:content>
             </x-dropdown>
         </div>
-    </x-slot>
+    </x-slot:header>
 
     <x-block.base-container>
         <x-buttons.primary-button class="mb-4"

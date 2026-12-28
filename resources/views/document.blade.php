@@ -1,8 +1,8 @@
 <x-app-layout :title="request()->routeIs('terms') ? __('meta.terms.title') : __('meta.privacy.title')"
     :description="request()->routeIs('terms') ? __('meta.terms.description') : __('meta.privacy.description')">
-    <x-slot name="header">
+    <x-slot:header>
         <h1 class="font-bold text-xl text-slate-800 dark:text-slate-200 leading-tight">{{ request()->routeIs('terms') ? __('meta.terms.header') : __('meta.privacy.header') }}</h1>
-    </x-slot>
+    </x-slot:header>
 
     <x-block.base-container>
         <div id="doc-wrapper" class="mx-auto px-0 space-y-4" style="max-width:596px"></div>

@@ -1,9 +1,9 @@
 <x-app-layout :title="__('meta.ad.edit_mass.title')" :description="__('meta.ad.edit_mass.description')" noindex="true">
-    <x-slot name="header">
+    <x-slot:header>
         <h1 class="font-bold text-xl text-slate-800 dark:text-slate-200 leading-tight">
             {{ __('meta.ad.edit_mass.header') }}
         </h1>
-    </x-slot>
+    </x-slot:header>
 
     <x-block.base-container>
         <x-block.big-card x-data="{ search: '', changings: [] }">

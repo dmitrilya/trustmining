@@ -16,7 +16,7 @@
                 </div>
             </div>
 
-            @include('database.asic-miners.versions')
+            @include('database.asic-miners.components.versions')
         </div>
 
         <div class="mt-6 md:mt-0">
@@ -40,7 +40,7 @@
                 </x-characteristics.characteristics>
             </div>
 
-            @include('database.asic-miners.rating')
+            @include('database.asic-miners.components.rating')
 
             <div class="flex flex-col mt-4 sm:mt-6 lg:mt-8">
                 @php
@@ -87,5 +87,5 @@
         </div>
     </div>
 
-    @include('database.asic-miners.tabs')
+    @include('database.asic-miners.components.tabs')
 </x-block.big-card>

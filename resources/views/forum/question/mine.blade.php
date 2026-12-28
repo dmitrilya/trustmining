@@ -5,6 +5,10 @@
     </x-breadcrumbs.breadcrumbs>
 
     <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2 gap-2">
+        <div class="col-span-full">
+            @include('banner.components.banner', ['group' => 1, 'number' => 1])
+        </div>
+
         @foreach ($questions as $question)
             @if ($question->published)
                 <a class="group forum-question"
@@ -98,6 +102,41 @@
             @if ($question->published)
                 </a>
             @endif
+
+            @switch($loop->index)
+                @case(5)
+                    <div class="col-span-full lg:hidden flex justify-center gap-2">
+                        @include('banner.components.banner', ['group' => 2, 'number' => 1])
+                        @include('banner.components.banner', ['group' => 2, 'number' => 2])
+                    </div>
+                @break
+
+                @case(11)
+                    <div class="col-span-full">
+                        @include('banner.components.banner', ['group' => 1, 'number' => 2])
+                    </div>
+                @break
+
+                @case(17)
+                    <div class="col-span-full lg:hidden flex justify-center gap-2">
+                        @include('banner.components.banner', ['group' => 3, 'number' => 1])
+                        @include('banner.components.banner', ['group' => 3, 'number' => 2])
+                    </div>
+                @break
+
+                @case(23)
+                    <div class="col-span-full">
+                        @include('banner.components.banner', ['group' => 1, 'number' => 3])
+                    </div>
+                @break
+
+                @case(29)
+                    <div class="col-span-full lg:hidden flex justify-center gap-2">
+                        @include('banner.components.banner', ['group' => 2, 'number' => 3])
+                        @include('banner.components.banner', ['group' => 2, 'number' => 4])
+                    </div>
+                @break
+            @endswitch
         @endforeach
     </div>
 </x-forum-layout>

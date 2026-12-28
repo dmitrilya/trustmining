@@ -11,12 +11,12 @@
             ? 'Is under moderation'
             : null))">
     @if ($canCreateHosting)
-        <x-slot name="i">
+        <x-slot:i>
             <a href="{{ route('hosting.create') }}"
                 class="min-w-7 h-7 rounded-full shadow-lg shadow-logo-color bg-secondary-gradient opacity-80 hover:opacity-100 text-white text-3xl flex items-center justify-center">
                 +
             </a>
-        </x-slot>
+        </x-slot:i>
 
         <div class="text-slate-500 text-sm">
             <span class="text-slate-800 dark:text-slate-200 text-xl sm:text-2xl font-bold">

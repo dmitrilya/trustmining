@@ -1,5 +1,5 @@
 <x-app-layout :title="__('meta.hosting.shop.title', ['name' => $user->name])" :description="__('meta.hosting.shop.description', ['name' => $user->name])" itemtype="https://schema.org/ProfilePage" :itemname="__('Company') . ' ' . $user->name">
-    <x-slot name="og">
+    <x-slot:og>
         <meta property="og:title" content="{{ $user->company && !$user->company->moderation ? __('Company') : __('Seller') }} {{ $user->name }}">
         <meta property="og:description" content="{{ __('meta.hosting.shop.description', ['name' => $user->name]) }}">
         @if ($user->company && !$user->company->moderation)
@@ -7,7 +7,7 @@
         @endif
         <meta property="og:url" content="{{ url()->current() }}">
         <meta property="og:type" content="website">
-    </x-slot>
+    </x-slot:og>
 
     <x-block.base-container>
         @if ($user->company && !$user->company->moderation)

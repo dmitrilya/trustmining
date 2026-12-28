@@ -71,7 +71,7 @@
         @endphp
 
         @if ($previousContent)
-            <x-slot name="leftSidebar">
+            <x-slot:leftSidebar>
                 <div>
                     <p class="ml-2 mb-2 sm:mb-4 text-base text-slate-600 dark:text-slate-400 font-bold ">
                         {{ __('Previous in series') }}</p>
@@ -80,7 +80,7 @@
                         $previousContent->getMorphClass() => $previousContent,
                     ])
                 </div>
-            </x-slot>
+            </x-slot:leftSidebar>
         @endif
 
         <div itemprop="isPartOf" itemscope itemtype="https://schema.org/CreativeWorkSeries">

@@ -5,7 +5,7 @@
         durationPresets: @js($durationPresets)
     })" x-init="setGroup(selectedBannerGroup);
     $watch('selectedBannerGroup', value => setGroup(value));"
-        @submit="if (!canSubmit()) $event.preventDefault()" class="space-y-4 sm:space-y-6">
+        @submit.prevent="submitForm($event)" class="space-y-4 sm:space-y-6">
         @csrf
 
         <input type="hidden" name="banner_group_id" :value="groupId">
@@ -127,6 +127,28 @@
         <section x-show="step === 4" x-cloak class="space-y-4 sm:space-y-6" x-transition:enter="transition ease-out duration-300"
             x-transition:enter-start="opacity-0 scale-95" x-transition:enter-end="opacity-100 scale-100">
             <div>
+                <h3 class="text-lg text-slate-800 dark:text-slate-200">{{ __('Advertising campaign') }}</h3>
+                <p class="mt-2 text-xs text-slate-600 dark:text-slate-400">
+                    {{ __('Specify the name of the advertising campaign and the link the banner should lead to') }}
+                </p>
+            </div>
+
+            <div>
+                <x-inputs.input-label for="banner_name" :value="__('Campaign name')" />
+                <x-inputs.text-input id="banner_name" name="name" x-model="name" type="text" autocomplete="off" />
+                <x-inputs.input-error :messages="$errors->get('name')" />
+            </div>
+
+            <div>
+                <x-inputs.input-label for="banner_url" :value="__('Banner link')" />
+                <x-inputs.text-input id="banner_url" name="url" x-model="url" type="text" autocomplete="off" placeholder="https://example.com" />
+                <x-inputs.input-error :messages="$errors->get('url')" />
+            </div>
+        </section>
+
+        <section x-show="step === 5" x-cloak class="space-y-4 sm:space-y-6" x-transition:enter="transition ease-out duration-300"
+            x-transition:enter-start="opacity-0 scale-95" x-transition:enter-end="opacity-100 scale-100">
+            <div>
                 <h3 class="text-lg text-slate-800 dark:text-slate-200">{{ __('Payment method') }}</h3>
                 <p class="mt-2 text-xs text-slate-600 dark:text-slate-400">
                     {{ __('Choose a convenient payment method for your order') }}
@@ -136,8 +158,9 @@
             <div class="flex flex-col gap-2">
                 <template x-for="payment in payments" :key="payment.value">
                     <label>
-                        <x-block.card class="cursor-pointer transition-all duration-300" x-bind:class="methodId === payment.value ? 'border-indigo-500!' : ''">
-                            <input type="radio" name="start_date_choice" :value="payment.value" x-model.number="methodId" class="sr-only">
+                        <x-block.card class="cursor-pointer transition-all duration-300"
+                            x-bind:class="methodId === payment.value ? 'border-indigo-500!' : ''">
+                            <input type="radio" :value="payment.value" x-model.number="methodId" class="sr-only">
 
                             <div class="min-w-0 flex-1">
                                 <div class="text-slate-800 dark:text-slate-200" x-text="payment.label"></div>
@@ -179,13 +202,13 @@
                 {{ __('Back') }}
             </button>
 
-            <button type="button" x-show="step > 0 && step < 4" @click="nextStep()" :disabled="!canContinue()"
+            <button type="button" x-show="step > 0 && step < steps.length - 1" @click="nextStep()" :disabled="!canContinue()"
                 class="ml-auto text-sm disabled:cursor-not-allowed"
                 :class="canContinue() ? 'text-slate-800 dark:text-slate-200 hover:text-indigo-600 dark:hover:text-emerald-400 transition' : 'text-slate-500'">
                 {{ __('Next') }}
             </button>
 
-            <button type="submit" x-show="step === 4" :disabled="!canSubmit()" class="ml-auto text-sm disabled:cursor-not-allowed"
+            <button type="submit" x-show="step === steps.length - 1" :disabled="!canSubmit()" class="ml-auto text-sm disabled:cursor-not-allowed"
                 :class="canSubmit() ? 'text-slate-800 dark:text-slate-200 hover:text-indigo-600 dark:hover:text-emerald-400 transition' : 'text-slate-500'">
                 {{ __('Proceed to payment') }}
             </button>

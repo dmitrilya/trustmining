@@ -1,5 +1,5 @@
 <x-app-layout :title="__('meta.office.show.title', ['name' => $office->user->name, 'city' => $office->cityWhere])" :description="__('meta.office.show.description', ['name' => $office->user->name, 'city' => $office->cityWhere])">
-    <x-slot name="header">
+    <x-slot:header>
         <div class="flex items-center">
             <x-buttons.back-link :href="route('company', ['user' => $office->user->slug])"></x-buttons.back-link>
 
@@ -7,7 +7,7 @@
                 {{ __('meta.office.show.header', ['name' => $office->user->name]) }}
             </h1>
         </div>
-    </x-slot>
+    </x-slot:header>
 
     @php
         $auth = Auth::user();

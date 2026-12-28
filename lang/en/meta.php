@@ -603,6 +603,12 @@ return [
         ]
     ],
 
+    'banner' => [
+        'title' => 'Banner Ad Placement on TrustMining',
+        'description' => 'Set up your ad display in dedicated spaces across the website',
+        'header' => 'Banner Ad Placement'
+    ],
+
     'roulette' => [
         'prizes' => [
             'title' => 'List of All Giveaways',

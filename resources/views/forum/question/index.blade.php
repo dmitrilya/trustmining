@@ -1,8 +1,10 @@
 <x-forum-layout :title="__('meta.forum.question.index.title')" :description="__('meta.forum.question.index.description')">
     <x-breadcrumbs.breadcrumbs>
         <x-breadcrumbs.breadcrumb position="1" :href="route('forum')" :name="__('Forum')" />
-        <x-breadcrumbs.breadcrumb position="2" :name="__('Questions')" />
+        <x-breadcrumbs.breadcrumb position="2" :name="__('All questions')" />
     </x-breadcrumbs.breadcrumbs>
+
+    @include('banner.components.banner', ['group' => 1, 'number' => 1])
 
     <x-block.titled-section x-data="{ tab: 'new' }" :title="__('meta.forum.question.index.header')">
         <x-slot:head>

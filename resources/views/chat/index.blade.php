@@ -1,9 +1,9 @@
 <x-app-layout :title="__('meta.chat.title')" :description="__('meta.chat.description')">
-    <x-slot name="header">
+    <x-slot:header>
         <h1 class="font-bold text-xl text-slate-800 dark:text-slate-200 leading-tight">
             {{ __('Chats') }}
         </h1>
-    </x-slot>
+    </x-slot:header>
 
     <x-block.base-container>
         <x-block.big-card>

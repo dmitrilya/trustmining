@@ -3,6 +3,8 @@
         <x-breadcrumbs.breadcrumb position="1" :name="__('Metrics')" />
     </x-breadcrumbs.breadcrumbs>
 
+    @include('banner.components.banner', ['group' => 1, 'number' => 1])
+
     <x-block.titled-section :title="__('Cryptonetwork')">
         <div class="grid grid-cols-1 md:grid-cols-2 gap-2 sm:gap-4">
             <x-block.big-card :title="'⚙️ ' . __('Network difficulty')">
@@ -44,4 +46,10 @@
             </div>
         </x-block.big-card>
     </x-block.titled-section>
+
+    @include('banner.components.banner', ['group' => 1, 'number' => 2])
+    <div class="lg:hidden flex justify-center gap-2 sm:gap-4">
+        @include('banner.components.banner', ['group' => 2, 'number' => 1])
+        @include('banner.components.banner', ['group' => 2, 'number' => 2])
+    </div>
 </x-home-layout>

@@ -15,6 +15,8 @@
         <x-breadcrumbs.breadcrumb position="4" :name="str($question->theme)->limit(20)" />
     </x-breadcrumbs.breadcrumbs>
 
+    @include('banner.components.banner', ['group' => 1, 'number' => 1])
+
     @if ($similarQuestions->count())
         <x-slot:sidebar>
             <x-block.card name="Similar posts">
@@ -140,8 +142,37 @@
             @endif
         </x-block.card>
 
+        <div class="lg:hidden flex justify-center gap-2 sm:gap-4">
+            @include('banner.components.banner', ['group' => 2, 'number' => 1])
+            @include('banner.components.banner', ['group' => 2, 'number' => 2])
+        </div>
+
         @foreach ($question->moderatedForumAnswers as $i => $answer)
             @include('forum.answer.show')
+
+            @switch($i)
+                @case(1)
+                    @include('banner.components.banner', ['group' => 1, 'number' => 2])
+                @break
+
+                @case(3)
+                    <div class="lg:hidden flex justify-center gap-2 sm:gap-4">
+                        @include('banner.components.banner', ['group' => 3, 'number' => 1])
+                        @include('banner.components.banner', ['group' => 3, 'number' => 2])
+                    </div>
+                @break
+
+                @case(5)
+                    @include('banner.components.banner', ['group' => 1, 'number' => 3])
+                @break
+
+                @case(7)
+                    <div class="lg:hidden flex justify-center gap-2 sm:gap-4">
+                        @include('banner.components.banner', ['group' => 2, 'number' => 3])
+                        @include('banner.components.banner', ['group' => 2, 'number' => 4])
+                    </div>
+                @break
+            @endswitch
         @endforeach
 
         <x-modal name="delete-modal" focusable>

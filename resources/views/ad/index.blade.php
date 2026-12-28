@@ -41,7 +41,7 @@
 @endphp
 
 <x-app-layout :title="$adCategory->title . $addParams" :description="$adCategory->description . $addParams" :canonical="$canonicalUrl">
-    <x-slot name="header">
+    <x-slot:header>
         <div class="flex items-center justify-between">
             <h1 class="font-bold text-xl text-slate-800 dark:text-slate-200 leading-tight">
                 {{ $header }}
@@ -53,7 +53,7 @@
             @endphp
 
             <x-filters.header-filters>
-                <x-slot name="sort">
+                <x-slot:sort>
                     <x-dropdown-link ::class="{ 'bg-slate-200 dark:bg-slate-700': {{ $sort && $sort == 'price_low_to_high' ? 'true' : 'false' }} }" :href="route(
                         request()->route()->getName(),
                         array_merge(request()->route()->originalParameters(), [
@@ -73,10 +73,10 @@
                     )">
                         {{ __('Price: High to Low') }}
                     </x-dropdown-link>
-                </x-slot>
+                </x-slot:sort>
             </x-filters.header-filters>
         </div>
-    </x-slot>
+    </x-slot:header>
 
     <x-block.base-container>
         @include('ad.components.filter')

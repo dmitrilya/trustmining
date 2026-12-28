@@ -1,9 +1,9 @@
 <x-app-layout :title="__('meta.office.edit.title')" :description="__('meta.office.edit.description')" noindex="true">
-    <x-slot name="header">
+    <x-slot:header>
         <h1 class="font-bold text-xl text-slate-800 dark:text-slate-200 leading-tight">
             {{ __('meta.office.edit.header') }}
         </h1>
-    </x-slot>
+    </x-slot:header>
 
     <x-block.container class="max-w-3xl">
         <x-block.big-card>

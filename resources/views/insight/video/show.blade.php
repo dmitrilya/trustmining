@@ -4,7 +4,7 @@
         if (isset($moderation)) $channel = $video->channel;
     @endphp
 
-    <x-slot name="og">
+    <x-slot:og>
         <meta property="og:title" content="{{ $video->title }}">
         <meta property="og:description" content="{{ __('Video') . ' | ' . $channel->name }}">
         <meta property="og:image" content="{{ Storage::disk('public')->url($video->preview) }}">
@@ -12,7 +12,7 @@
         <meta property="og:type" content="video">
         <meta property="og:video" content="{{ $video->url }}">
         <meta property="video:author" content="{{ route('insight.channel.show', ['channel' => $channel->slug]) }}">
-    </x-slot>
+    </x-slot:og>
 
     @if (isset($moderation))
         @include('moderation.components.buttons')

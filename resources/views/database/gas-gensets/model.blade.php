@@ -1,193 +1,198 @@
-<x-app-layout :title="__('meta.database.genset.model.title', ['brand' => $brand->name, 'name' => $model->name, 'power' => $model->max_power])" :description="__('meta.database.genset.model.description', ['brand' => $brand->name, 'name' => $model->name, 'power' => $model->max_power])">
+<x-metrics-layout :title="__('meta.database.genset.model.title', ['brand' => $brand->name, 'name' => $model->name, 'power' => $model->max_power])" :description="__('meta.database.genset.model.description', ['brand' => $brand->name, 'name' => $model->name, 'power' => $model->max_power])">
     <link href="https://cdn.jsdelivr.net/npm/quill@2.0.3/dist/quill.snow.css" rel="stylesheet">
 
-    <x-block.base-container>
-        <x-breadcrumbs.breadcrumbs>
-            <x-breadcrumbs.breadcrumb position="1" :href="route('database.gas-gensets')" :name="__('Gas generators')" />
-            <x-breadcrumbs.breadcrumb position="2" :href="route('database.gas-gensets.brand', ['gpuBrand' => $brand->slug])" :name="$brand->name" />
-            <x-breadcrumbs.breadcrumb position="3" :name="$model->name" />
-        </x-breadcrumbs.breadcrumbs>
+    <x-breadcrumbs.breadcrumbs>
+        <x-breadcrumbs.breadcrumb position="1" :href="route('database.gas-gensets')" :name="__('Gas generators')" />
+        <x-breadcrumbs.breadcrumb position="2" :href="route('database.gas-gensets.brand', ['gpuBrand' => $brand->slug])" :name="$brand->name" />
+        <x-breadcrumbs.breadcrumb position="3" :name="$model->name" />
+    </x-breadcrumbs.breadcrumbs>
 
-        @if (session('from_deleted_ad'))
-            <div class="bg-amber-500/10 border-l-4 border-amber-500/30 p-4 rounded-r-2xl mb-2 sm:mb-4">
-                <div class="flex">
-                    <div class="shrink-0">⚠️</div>
-                    <div class="ml-3">
-                        <p class="text-sm sm:text-base text-amber-800 dark:text-amber-200 font-bold">{{ __('The ad has been removed') }}</p>
-                        <p class="text-xs sm:text-sm text-amber-600 dark:text-amber-400 mt-1">
-                            {{ __('We invite you to check out other offers for sale of') }} {{ $brand->name }} {{ $model->name }}
-                        </p>
-                    </div>
+    @include('banner.components.banner', ['group' => 1, 'number' => 1])
+
+    @if (session('from_deleted_ad'))
+        <div class="bg-amber-500/10 border-l-4 border-amber-500/30 p-4 rounded-r-2xl mb-2 sm:mb-4">
+            <div class="flex">
+                <div class="shrink-0">⚠️</div>
+                <div class="ml-3">
+                    <p class="text-sm sm:text-base text-amber-800 dark:text-amber-200 font-bold">{{ __('The ad has been removed') }}</p>
+                    <p class="text-xs sm:text-sm text-amber-600 dark:text-amber-400 mt-1">
+                        {{ __('We invite you to check out other offers for sale of') }} {{ $brand->name }} {{ $model->name }}
+                    </p>
                 </div>
             </div>
-        @endif
+        </div>
+    @endif
 
-        <x-block.big-card>
-            <div class="mb-6 md:mb-12">
-                @include('database.components.gpu-model-images')
-            </div>
+    <x-block.big-card>
+        <div class="mb-6 md:mb-12">
+            @include('database.gas-gensets.components.images')
+        </div>
 
-            <div itemscope itemtype="https://schema.org/Product" class="md:grid md:grid-cols-3 md:grid-rows-[auto,auto,1fr] md:gap-x-4 lg:gap-x-6"
-                x-data={} x-init="addView('gpu-model', {{ $model->id }})">
-                <div class="md:col-span-2 md:border-r border-slate-300 dark:border-slate-700 md:pr-4 lg:pr-6">
-                    <h1 itemprop="name"
-                        class="text-xl font-bold tracking-tight text-slate-800 dark:text-slate-200 sm:text-2xl md:text-3xl mb-4 sm:mb-6 lg:mb-8">
-                        {{ $model->name }}</h1>
+        <div itemscope itemtype="https://schema.org/Product" class="md:grid md:grid-cols-3 md:grid-rows-[auto,auto,1fr] md:gap-x-4 lg:gap-x-6" x-data={}
+            x-init="addView('gpu-model', {{ $model->id }})">
+            <div class="md:col-span-2 md:border-r border-slate-300 dark:border-slate-700 md:pr-4 lg:pr-6">
+                <h1 itemprop="name" class="text-xl font-bold tracking-tight text-slate-800 dark:text-slate-200 sm:text-2xl md:text-3xl mb-4 sm:mb-6 lg:mb-8">
+                    {{ $model->name }}</h1>
 
-                    @php
-                        $momentRating = $model->moderatedReviews->count() ? $model->moderatedReviews->avg('rating') : 0;
-                        $modelAds = $model->ads;
-                        $hasAds = $model->ads->count();
-                        $modelAdWithMinPrice = $modelAds->where('price', '!=', 0)->sortBy('price')->first();
-                        $reviewsCount = $model->moderatedReviews->count();
-                    @endphp
+                @php
+                    $momentRating = $model->moderatedReviews->count() ? $model->moderatedReviews->avg('rating') : 0;
+                    $modelAds = $model->ads;
+                    $hasAds = $model->ads->count();
+                    $modelAdWithMinPrice = $modelAds->where('price', '!=', 0)->sortBy('price')->first();
+                    $reviewsCount = $model->moderatedReviews->count();
+                @endphp
 
-                    <x-characteristics.characteristics class="lg:grid grid-cols-2 gap-x-4 my-2">
-                        <x-characteristics.characteristic name="Manufacturer" :value="$brand->name" />
-                        <x-characteristics.characteristic name="Country" :value="$brand->country" />
-                        <x-characteristics.characteristic name="Power" :value="$model->max_power" itemprop="additionalProperty" :unit="['prop' => 'unitText', 'content' => 'kW·h']" />
-                        <x-characteristics.characteristic name="Phases" :value="$model->phases" itemprop="additionalProperty" />
-                        <x-characteristics.characteristic name="Gas type" :value="__('Natural')" itemprop="additionalProperty" />
-                        <x-characteristics.characteristic name="Gas consumption" :value="$model->fuel_consumption" itemprop="additionalProperty" :unit="['prop' => 'unitText', 'content' => 'm³/h']" />
-                    </x-characteristics.characteristics>
+                <x-characteristics.characteristics class="lg:grid grid-cols-2 gap-x-4 my-2">
+                    <x-characteristics.characteristic name="Manufacturer" :value="$brand->name" />
+                    <x-characteristics.characteristic name="Country" :value="$brand->country" />
+                    <x-characteristics.characteristic name="Power" :value="$model->max_power" itemprop="additionalProperty" :unit="['prop' => 'unitText', 'content' => 'kW·h']" />
+                    <x-characteristics.characteristic name="Phases" :value="$model->phases" itemprop="additionalProperty" />
+                    <x-characteristics.characteristic name="Gas type" :value="__('Natural')" itemprop="additionalProperty" />
+                    <x-characteristics.characteristic name="Gas consumption" :value="$model->fuel_consumption" itemprop="additionalProperty" :unit="['prop' => 'unitText', 'content' => 'm³/h']" />
+                </x-characteristics.characteristics>
 
-                    <div itemprop="manufacturer" itemscope itemtype="http://schema.org/Organization">
-                        <meta itemprop="name" content="{{ $brand->name }}" />
-                        <div itemprop="location" itemscope itemtype="http://schema.org/Country">
-                            <meta itemprop="name" content="{{ $brand->country }}" />
-                        </div>
+                <div itemprop="manufacturer" itemscope itemtype="http://schema.org/Organization">
+                    <meta itemprop="name" content="{{ $brand->name }}" />
+                    <div itemprop="location" itemscope itemtype="http://schema.org/Country">
+                        <meta itemprop="name" content="{{ $brand->country }}" />
                     </div>
+                </div>
 
-                    <meta itemprop="description"
-                        content="{{ __('meta.database.genset.model.title', ['brand' => $brand->name, 'name' => $model->name, 'power' => $model->max_power]) }}" />
-                    {{-- <div>
+                <meta itemprop="description"
+                    content="{{ __('meta.database.genset.model.title', ['brand' => $brand->name, 'name' => $model->name, 'power' => $model->max_power]) }}" />
+                {{-- <div>
                         <h3 class="sr-only">{{ __('Description') }}</h3>
 
                         <p class="text-sm sm:text-base text-slate-800">{{ $model->description }}</p>
                     </div> --}}
 
-                    <div itemprop="hasPart" itemscope itemtype="https://schema.org/Product" class="mt-4 md:mt-6">
-                        <h3 itemprop="name" class="mb-1 sm:mb-2 sm:text-lg text-slate-800 dark:text-slate-200">
-                            {{ __('Engine') }}
-                        </h3>
+                <div itemprop="hasPart" itemscope itemtype="https://schema.org/Product" class="mt-4 md:mt-6">
+                    <h3 itemprop="name" class="mb-1 sm:mb-2 sm:text-lg text-slate-800 dark:text-slate-200">
+                        {{ __('Engine') }}
+                    </h3>
 
-                        <x-characteristics.characteristics class="lg:grid grid-cols-2 gap-x-4 my-2">
-                            <x-characteristics.characteristic name="Model" :value="$model->gpuEngineModel->name" />
-                            <x-characteristics.characteristic name="Manufacturer" :value="$model->gpuEngineModel->gpuEngineBrand->name" />
-                            <x-characteristics.characteristic name="Country" :value="$model->gpuEngineModel->gpuEngineBrand->country" />
-                            <x-characteristics.characteristic name="Volume" :value="$model->gpuEngineModel->volume" itemprop="additionalProperty" :unit="['prop' => 'unitCode', 'content' => 'LTR']" />
-                            <x-characteristics.characteristic name="Cylinders" :value="$model->gpuEngineModel->cylinders" itemprop="additionalProperty" />
-                            <x-characteristics.characteristic name="RPM" :value="$model->gpuEngineModel->rpm" itemprop="additionalProperty" />
-                            <x-characteristics.characteristic name="Cooling type" :value="__('Liquid')" itemprop="additionalProperty" />
-                        </x-characteristics.characteristics>
+                    <x-characteristics.characteristics class="lg:grid grid-cols-2 gap-x-4 my-2">
+                        <x-characteristics.characteristic name="Model" :value="$model->gpuEngineModel->name" />
+                        <x-characteristics.characteristic name="Manufacturer" :value="$model->gpuEngineModel->gpuEngineBrand->name" />
+                        <x-characteristics.characteristic name="Country" :value="$model->gpuEngineModel->gpuEngineBrand->country" />
+                        <x-characteristics.characteristic name="Volume" :value="$model->gpuEngineModel->volume" itemprop="additionalProperty" :unit="['prop' => 'unitCode', 'content' => 'LTR']" />
+                        <x-characteristics.characteristic name="Cylinders" :value="$model->gpuEngineModel->cylinders" itemprop="additionalProperty" />
+                        <x-characteristics.characteristic name="RPM" :value="$model->gpuEngineModel->rpm" itemprop="additionalProperty" />
+                        <x-characteristics.characteristic name="Cooling type" :value="__('Liquid')" itemprop="additionalProperty" />
+                    </x-characteristics.characteristics>
 
-                        <meta itemprop="model" content="{{ $model->gpuEngineModel->name }}" />
-                        <div itemprop="manufacturer" itemscope itemtype="http://schema.org/Organization">
-                            <meta itemprop="name" content="{{ $model->gpuEngineModel->gpuEngineBrand->name }}" />
-                            <div itemprop="location" itemscope itemtype="http://schema.org/Country">
-                                <meta itemprop="name" content="{{ $model->gpuEngineModel->gpuEngineBrand->ncountrye }}" />
-                            </div>
+                    <meta itemprop="model" content="{{ $model->gpuEngineModel->name }}" />
+                    <div itemprop="manufacturer" itemscope itemtype="http://schema.org/Organization">
+                        <meta itemprop="name" content="{{ $model->gpuEngineModel->gpuEngineBrand->name }}" />
+                        <div itemprop="location" itemscope itemtype="http://schema.org/Country">
+                            <meta itemprop="name" content="{{ $model->gpuEngineModel->gpuEngineBrand->ncountrye }}" />
                         </div>
-                    </div>
-
-                    <div class="mt-4 md:mt-6">
-                        <h3 class="mb-1 sm:mb-2 sm:text-lg text-slate-800 dark:text-slate-200">
-                            {{ __('Dimensions') }}
-                        </h3>
-
-                        <x-characteristics.characteristics class="lg:grid grid-cols-2 gap-x-4 my-2">
-                            <x-characteristics.characteristic name="Length" :value="$model->length" itemprop="additionalProperty" :unit="['prop' => 'unitCode', 'content' => 'mm']" />
-                            <x-characteristics.characteristic name="Width" :value="$model->width" itemprop="additionalProperty" :unit="['prop' => 'unitCode', 'content' => 'mm']" />
-                            <x-characteristics.characteristic name="Height" :value="$model->height" itemprop="additionalProperty" :unit="['prop' => 'unitCode', 'content' => 'mm']" />
-                            <x-characteristics.characteristic name="Weight" :value="$model->weight" itemprop="additionalProperty" :unit="['prop' => 'unitCode', 'content' => 'mm']" />
-                        </x-characteristics.characteristics>
                     </div>
                 </div>
 
-                <div class="mt-4 md:mt-0">
-                    <h2 class="sr-only">{{ __('Information') }}</h2>
+                <div class="mt-4 md:mt-6">
+                    <h3 class="mb-1 sm:mb-2 sm:text-lg text-slate-800 dark:text-slate-200">
+                        {{ __('Dimensions') }}
+                    </h3>
 
-                    <x-characteristics.characteristics class="mb-4 md:mb-6">
-                        @if ($ads->where('price', '!=', 0)->count())
-                            @php
-                                $minPrice = $ads->where('price', '!=', 0)->sortBy('price')->first();
-                            @endphp
-
-                            <x-characteristics.characteristic name="The best price" :value="$minPrice->price . ' ' . $minPrice->coin" />
-                        @endif
-
-                        <x-characteristics.characteristic name="Offers count" :value="$ads->count()" />
+                    <x-characteristics.characteristics class="lg:grid grid-cols-2 gap-x-4 my-2">
+                        <x-characteristics.characteristic name="Length" :value="$model->length" itemprop="additionalProperty" :unit="['prop' => 'unitCode', 'content' => 'mm']" />
+                        <x-characteristics.characteristic name="Width" :value="$model->width" itemprop="additionalProperty" :unit="['prop' => 'unitCode', 'content' => 'mm']" />
+                        <x-characteristics.characteristic name="Height" :value="$model->height" itemprop="additionalProperty" :unit="['prop' => 'unitCode', 'content' => 'mm']" />
+                        <x-characteristics.characteristic name="Weight" :value="$model->weight" itemprop="additionalProperty" :unit="['prop' => 'unitCode', 'content' => 'mm']" />
                     </x-characteristics.characteristics>
+                </div>
+            </div>
 
-                    @if ($reviewsCount)
-                        <div itemprop="aggregateRating" itemscope itemtype="https://schema.org/AggregateRating">
-                            <h3 class="sr-only">{{ __('Reviews') }}</h3>
-                            <div class="flex items-center" x-data="{ momentRating: {{ $momentRating }} }">
-                                <x-reviews.rating />
-                                <meta itemprop="ratingValue" content="{{ $momentRating }}" />
-                                <meta itemprop="worstRating" content="1" />
-                                <meta itemprop="bestRating" content="5" />
+            <div class="mt-4 md:mt-0">
+                <h2 class="sr-only">{{ __('Information') }}</h2>
 
-                                <a itemprop="url"
-                                    href="{{ route('database.gas-gensets.reviews', [
-                                        'gpuBrand' => $brand->name,
-                                        'gpuModel' => $model->name,
-                                    ]) }}"
-                                    class="ml-3 text-sm text-indigo-500 hover:text-indigo-600">
-                                    <span itemprop="reviewCount">{{ $reviewsCount }}</span>
-                                    {{ trans_choice('navigation.reviews', $reviewsCount) }}
-                                </a>
-                            </div>
-                        </div>
-                    @else
-                        <div>
-                            <h3 class="sr-only">{{ __('Reviews') }}</h3>
-                            <div class="flex items-center" x-data="{ momentRating: {{ $momentRating }} }">
-                                <x-reviews.rating />
+                <x-characteristics.characteristics class="mb-4 md:mb-6">
+                    @if ($ads->where('price', '!=', 0)->count())
+                        @php
+                            $minPrice = $ads->where('price', '!=', 0)->sortBy('price')->first();
+                        @endphp
 
-                                <a href="{{ route('database.gas-gensets.reviews', [
+                        <x-characteristics.characteristic name="The best price" :value="$minPrice->price . ' ' . $minPrice->coin" />
+                    @endif
+
+                    <x-characteristics.characteristic name="Offers count" :value="$ads->count()" />
+                </x-characteristics.characteristics>
+
+                @if ($reviewsCount)
+                    <div itemprop="aggregateRating" itemscope itemtype="https://schema.org/AggregateRating">
+                        <h3 class="sr-only">{{ __('Reviews') }}</h3>
+                        <div class="flex items-center" x-data="{ momentRating: {{ $momentRating }} }">
+                            <x-reviews.rating />
+                            <meta itemprop="ratingValue" content="{{ $momentRating }}" />
+                            <meta itemprop="worstRating" content="1" />
+                            <meta itemprop="bestRating" content="5" />
+
+                            <a itemprop="url"
+                                href="{{ route('database.gas-gensets.reviews', [
                                     'gpuBrand' => $brand->name,
                                     'gpuModel' => $model->name,
                                 ]) }}"
-                                    class="ml-3 text-sm text-indigo-500 hover:text-indigo-600">{{ $reviewsCount }}
-                                    {{ trans_choice('navigation.reviews', $reviewsCount) }}
-                                </a>
-                            </div>
+                                class="ml-3 text-sm text-indigo-500 hover:text-indigo-600">
+                                <span itemprop="reviewCount">{{ $reviewsCount }}</span>
+                                {{ trans_choice('navigation.reviews', $reviewsCount) }}
+                            </a>
                         </div>
+                    </div>
+                @else
+                    <div>
+                        <h3 class="sr-only">{{ __('Reviews') }}</h3>
+                        <div class="flex items-center" x-data="{ momentRating: {{ $momentRating }} }">
+                            <x-reviews.rating />
+
+                            <a href="{{ route('database.gas-gensets.reviews', [
+                                'gpuBrand' => $brand->name,
+                                'gpuModel' => $model->name,
+                            ]) }}"
+                                class="ml-3 text-sm text-indigo-500 hover:text-indigo-600">{{ $reviewsCount }}
+                                {{ trans_choice('navigation.reviews', $reviewsCount) }}
+                            </a>
+                        </div>
+                    </div>
+                @endif
+
+                <div class="flex flex-col gap-2 sm:gap-3 mt-4 sm:mt-6 lg:mt-8">
+                    <div itemprop="offers" itemscope itemtype="https://schema.org/AggregateOffer">
+                        <meta itemprop="lowPrice" content="{{ $modelAdWithMinPrice ? $modelAdWithMinPrice->price : 0 }}" />
+                        <meta itemprop="priceCurrency"
+                            content="{{ $modelAdWithMinPrice ? ($modelAdWithMinPrice->coin->abbreviation == 'USDT' ? 'USD' : $modelAdWithMinPrice->coin->abbreviation) : 'RUB' }}" />
+                        <link itemprop="url" href="{{ route('ads', ['adCategory' => 'gpus', 'gpu_model' => $model->slug]) }}" />
+                    </div>
+
+                    @if ($modelAds->count())
+                        <x-buttons.primary-button class="w-full h-full"
+                            @click="document.querySelector('#infinite-loader').previousElementSibling.scrollIntoView({behavior: 'smooth'})">{{ __('Buy') }}</x-buttons.primary-button>
+                    @else
+                        <x-buttons.primary-button class="w-full h-full cursor-default opacity-50">{{ __('No ads') }}</x-buttons.primary-button>
                     @endif
 
-                    <div class="flex flex-col gap-2 sm:gap-3 mt-4 sm:mt-6 lg:mt-8">
-                        <div itemprop="offers" itemscope itemtype="https://schema.org/AggregateOffer">
-                            <meta itemprop="lowPrice" content="{{ $modelAdWithMinPrice ? $modelAdWithMinPrice->price : 0 }}" />
-                            <meta itemprop="priceCurrency"
-                                content="{{ $modelAdWithMinPrice ? ($modelAdWithMinPrice->coin->abbreviation == 'USDT' ? 'USD' : $modelAdWithMinPrice->coin->abbreviation) : 'RUB' }}" />
-                            <link itemprop="url" href="{{ route('ads', ['adCategory' => 'gpus', 'gpu_model' => $model->slug]) }}" />
-                        </div>
-
-                        @if ($modelAds->count())
-                            <x-buttons.primary-button class="w-full h-full"
-                                @click="document.querySelector('#infinite-loader').previousElementSibling.scrollIntoView({behavior: 'smooth'})">{{ __('Buy') }}</x-buttons.primary-button>
-                        @else
-                            <x-buttons.primary-button class="w-full h-full cursor-default opacity-50">{{ __('No ads') }}</x-buttons.primary-button>
-                        @endif
-
-                        <a href="{{ route('ads', ['adCategory' => 'gpus']) }}">
-                            <x-buttons.secondary-button class="w-full text-center">{{ __('View all ads') }}</x-buttons.secondary-button>
-                        </a>
-                    </div>
+                    <a href="{{ route('ads', ['adCategory' => 'gpus']) }}">
+                        <x-buttons.secondary-button class="w-full text-center">{{ __('View all ads') }}</x-buttons.secondary-button>
+                    </a>
                 </div>
             </div>
+        </div>
 
-            <div class="mt-4 sm:mt-8">
-                @include('database.gas-gensets.description')
-            </div>
-        </x-block.big-card>
+        <div class="mt-4 sm:mt-8">
+            @include('database.gas-gensets.components.description')
+        </div>
+    </x-block.big-card>
 
-        <x-block.titled-section title="{{ __('Offers') }} {{ $brand->name }} {{ $model->name }}">
-            <div class="grid gap-2 grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5" id="infinite-loader" x-data="{}"
-                x-init="new InfiniteLoader({ endpoint: '{{ route('database.gas-gensets.model.get-ads', ['gpuBrand' => $brand->slug, 'gpuModel' => $model->slug]) }}', page: {{ $ads->currentPage() }}, lastPage: {{ $ads->lastPage() }} });">
-                @include('ad.components.list', ['owner' => false])
-            </div>
-        </x-block.titled-section>
-    </x-block.base-container>
-</x-app-layout>
+    @include('banner.components.banner', ['group' => 1, 'number' => 2])
+    <div class="lg:hidden flex justify-center gap-2 sm:gap-4">
+        @include('banner.components.banner', ['group' => 2, 'number' => 1])
+        @include('banner.components.banner', ['group' => 2, 'number' => 2])
+    </div>
+
+    <x-block.titled-section title="{{ __('Offers') }} {{ $brand->name }} {{ $model->name }}">
+        <div class="grid gap-2 grid-cols-2 sm:grid-cols-3 xl:grid-cols-4" id="infinite-loader" x-data="{}"
+            x-init="new InfiniteLoader({ endpoint: '{{ route('database.gas-gensets.model.get-ads', ['gpuBrand' => $brand->slug, 'gpuModel' => $model->slug]) }}', page: {{ $ads->currentPage() }}, lastPage: {{ $ads->lastPage() }} });">
+            @include('ad.components.list', ['owner' => false])
+        </div>
+    </x-block.titled-section>
+</x-metrics-layout>

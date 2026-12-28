@@ -17,7 +17,7 @@ class ExtendBannerRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'months' => ['required', 'integer', 'min:1', 'max:24'],
+            'duration_months' => ['required', 'integer', 'min:1', 'max:24'],
             'method_id' => ['required', 'integer', Rule::enum(PaymentMethod::class)],
         ];
     }

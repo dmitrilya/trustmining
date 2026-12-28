@@ -5,6 +5,8 @@
         <x-breadcrumbs.breadcrumb position="3" :name="__($subcategory->name)" />
     </x-breadcrumbs.breadcrumbs>
 
+    @include('banner.components.banner', ['group' => 1, 'number' => 1])
+
     <x-block.titled-section x-data="{ tab: 'new' }" :title="__($subcategory->name)">
         <x-slot:head>
             <div class="flex text-xs s m:text-sm">

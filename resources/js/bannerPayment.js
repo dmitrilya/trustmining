@@ -1,5 +1,5 @@
 export var bannerPayment = (config) => ({
-    steps: ['banner', 'date', 'duration', 'images', 'peyment'],
+    steps: ['banner', 'date', 'duration', 'images', 'campaign', 'payment'],
     step: 0,
 
     bannerGroups: config.bannerGroups || {},
@@ -17,6 +17,10 @@ export var bannerPayment = (config) => ({
     ],
     startsAt: '',
     durationMonths: 3,
+    name: '',
+    url: '',
+
+    isSubmitting: false,
 
     setGroup(id) {
         if (!id || this.groupId === String(id)) return;
@@ -101,7 +105,7 @@ export var bannerPayment = (config) => ({
         }
 
         if (file.size > 5 * 1024 * 1024) {
-            alert('Размер изображения не должен превышать 5 МБ.');
+            window.pushToastAlert('Размер изображения не должен превышать 5 МБ.', 'error');
             event.target.value = '';
             delete this.files[formatId];
             return;
@@ -113,6 +117,7 @@ export var bannerPayment = (config) => ({
     canContinue() {
         if (this.step === 3) return this.formats.length > 0
             && this.formats.every(format => !!this.files[format.id]);
+        else if (this.step === 4) return this.name.length && this.url.length;
 
         return true;
     },
@@ -123,6 +128,31 @@ export var bannerPayment = (config) => ({
             && Number.isInteger(Number(this.durationMonths))
             && this.formats.every(format => !!this.files[format.id])
             && this.payments.some(payment => payment.value === Number(this.methodId));
+    },
+
+    async submitForm(event) {
+        if (!this.canSubmit() || this.isSubmitting) return;
+
+        this.isSubmitting = true;
+        const form = event.target;
+        const formData = new FormData(form);
+
+        try {
+            const response = await window.axios.post(form.action, formData, {
+                headers: {
+                    'Accept': 'application/json',
+                },
+            });
+
+            if (response.data?.redirect_url) window.location.href = response.data.redirect_url;
+        } catch (error) {
+            if (error.response?.status === 422 && error.response.data?.errors) {
+                const messages = Object.values(error.response.data.errors).flat();
+                messages.forEach(message => window.pushToastAlert(message, 'error'));
+            } else window.pushToastAlert('An error occurred while submitting the form', 'error');
+        } finally {
+            this.isSubmitting = false;
+        }
     },
 
     nextStep() {

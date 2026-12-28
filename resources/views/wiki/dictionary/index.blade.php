@@ -4,8 +4,10 @@
         <x-breadcrumbs.breadcrumb position="2" :name="__('Crypto dictionary')" />
     </x-breadcrumbs.breadcrumbs>
 
+    @include('banner.components.banner', ['group' => 1, 'number' => 1])
+
     @foreach ($categories as $category)
-        <section class="mb-6 sm:mb-8 lg:mb-10">
+        <section>
             <a href="{{ route('dictionary.category', ['dictionaryCategory' => $category->name]) }}">
                 <h2 class="font-extrabold text-2xl sm:text-3xl text-slate-800 dark:text-slate-200 mb-2">
                     {{ __("dictionary.$category->name.name") }}
@@ -23,8 +25,37 @@
                             aria-label="{{ __('Learn more about') }} {{ $term->name }}"
                             href="{{ route('dictionary.term', ['dictionaryCategory' => $category->name, 'dictionaryTerm' => $term->name]) }}">{{ __('Details') }}</a>
                     </x-block.card>
+
+                    @if ($loop->index == 5)
+                        @if ($loop->parent->index == 0)
+                            <div class="col-span-full lg:hidden flex justify-center gap-2 sm:gap-4">
+                                @include('banner.components.banner', ['group' => 2, 'number' => 1])
+                                @include('banner.components.banner', ['group' => 2, 'number' => 2])
+                            </div>
+                        @elseif ($loop->parent->index == 1)
+                            <div class="col-span-full lg:hidden flex justify-center gap-2 sm:gap-4">
+                                @include('banner.components.banner', ['group' => 3, 'number' => 1])
+                                @include('banner.components.banner', ['group' => 3, 'number' => 2])
+                            </div>
+                        @elseif ($loop->parent->index == 2)
+                            <div class="col-span-full lg:hidden flex justify-center gap-2 sm:gap-4">
+                                @include('banner.components.banner', ['group' => 2, 'number' => 3])
+                                @include('banner.components.banner', ['group' => 2, 'number' => 4])
+                            </div>
+                        @endif
+                    @endif
                 @endforeach
             </div>
         </section>
+
+        @switch($loop->index)
+            @case(0)
+                @include('banner.components.banner', ['group' => 1, 'number' => 2])
+            @break
+
+            @case(1)
+                @include('banner.components.banner', ['group' => 1, 'number' => 3])
+            @break
+        @endswitch
     @endforeach
 </x-home-layout>

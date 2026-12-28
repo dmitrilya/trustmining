@@ -1,5 +1,5 @@
 <x-app-layout :title="__('meta.hosting.show.title', ['name' => $hosting->user->name])" :description="__('meta.hosting.show.description', ['name' => $hosting->user->name, 'tariff' => collect($hosting->tariffs)->min('t')])">
-    <x-slot name="og">
+    <x-slot:og>
         <meta property="og:title" content="{{ __('meta.hosting.show.title', ['name' => $hosting->user->name]) }}">
         <meta property="og:description"
             content="{{ __('meta.hosting.show.description', ['name' => $hosting->user->name, 'tariff' => collect($hosting->tariffs)->min('t')]) }}">
@@ -7,7 +7,7 @@
             content="{{ $hosting->user->company?->logo ? Storage::disk('public')->url($hosting->user->company->logo) : request()->getSchemeAndHttpHost() . '/img/icon.png' }}">
         <meta property="og:url" content="{{ url()->current() }}">
         <meta property="og:type" content="product">
-    </x-slot>
+    </x-slot:og>
 
     <script src="https://api-maps.yandex.ru/v3/?apikey=edbdf37c-6677-43bf-8434-455e393b7362&lang=ru_RU"></script>
     <link href="https://cdn.jsdelivr.net/npm/quill@2.0.3/dist/quill.snow.css" rel="stylesheet">

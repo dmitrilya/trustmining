@@ -37,7 +37,7 @@ enum BannerGroupFormat: string
     public function aspectWidth(): int
     {
         return match ($this) {
-            self::LARGE_DESKTOP => 11,
+            self::LARGE_DESKTOP => 10,
             self::LARGE_TABLET => 8,
             self::LARGE_MOBILE => 5,
             self::MEDIUM => 2,

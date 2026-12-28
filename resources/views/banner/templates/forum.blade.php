@@ -15,6 +15,8 @@
         <x-breadcrumbs.breadcrumb position="4" :name="str($question->theme)->limit(20)" />
     </x-breadcrumbs.breadcrumbs>
 
+    @include('banner.components.preview-responsive')
+
     @if ($similarQuestions->count())
         <x-slot:sidebar>
             <x-block.card name="Similar posts">
@@ -32,8 +34,6 @@
         answer.scrollIntoView({ behavior: 'smooth' });
         answer.classList.add('animate-scrolling-highlight')
     }">
-        @include('banner.components.preview-responsive')
-
         <x-block.card x-data="{ open: false }">
             <meta itemprop="about" content="{{ __($category->name) }}. {{ __($subcategory->name) }}">
 
@@ -142,25 +142,34 @@
             @endif
         </x-block.card>
 
-        @include('banner.components.preview-responsive')
+        <div class="lg:hidden flex justify-center gap-2 sm:gap-4">
+            @include('banner.components.preview', ['size' => 'md'])
+            @include('banner.components.preview', ['size' => 'md'])
+        </div>
 
         @foreach ($question->moderatedForumAnswers as $i => $answer)
             @include('forum.answer.show')
 
             @switch($i)
                 @case(1)
-                @case(5)
-                    <div class="lg:hidden flex justify-center gap-2 sm:gap-4">
-                        @include('banner.components.preview', ['size' => 'md'])
-                        @include('banner.components.preview', ['size' => 'md'])
-                    </div>
+                    @include('banner.components.preview-responsive')
                 @break
 
                 @case(3)
-                    @include('banner.components.preview-responsive')
                     <div class="lg:hidden flex justify-center gap-2 sm:gap-4">
                         @include('banner.components.preview', ['size' => 'sm'])
                         @include('banner.components.preview', ['size' => 'sm'])
+                    </div>
+                @break
+
+                @case(5)
+                    @include('banner.components.preview-responsive')
+                @break
+
+                @case(7)
+                    <div class="lg:hidden flex justify-center gap-2 sm:gap-4">
+                        @include('banner.components.preview', ['size' => 'md'])
+                        @include('banner.components.preview', ['size' => 'md'])
                     </div>
                 @break
             @endswitch

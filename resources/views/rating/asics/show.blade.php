@@ -12,6 +12,8 @@
         @endif
     </x-breadcrumbs.breadcrumbs>
 
+    @include('banner.components.banner', ['group' => 1, 'number' => 1])
+
     <div class="space-y-2 sm:space-y-4" x-data="{
         tariff: 5,
         currency: 'RUB',
@@ -187,6 +189,11 @@
             </x-block.big-card>
         </template>
 
+        <div class="lg:hidden flex justify-center gap-2 sm:gap-4">
+            @include('banner.components.banner', ['group' => 2, 'number' => 1])
+            @include('banner.components.banner', ['group' => 2, 'number' => 2])
+        </div>
+
         <div class="flex justify-center">
             <div class="bg-white/40 dark:bg-slate-900/40 border border-slate-300 dark:border-slate-700 rounded-full p-0.5 space-x-2 flex">
                 <div class="relative z-0 group">
@@ -276,13 +283,22 @@
             </template>
         </x-block.big-card>
 
+        @include('banner.components.banner', ['group' => 1, 'number' => 2])
+
         <section>
             @include('rating.asics.components.filters')
         </section>
 
+        <div class="lg:hidden flex justify-center gap-2 sm:gap-4">
+            @include('banner.components.banner', ['group' => 3, 'number' => 1])
+            @include('banner.components.banner', ['group' => 3, 'number' => 2])
+        </div>
+
         <x-block.titled-section :title="__('Offers')">
             <x-carousel.carousel :items="$ads" blade="ad.components.card" model="ad" />
         </x-block.titled-section>
+
+        @include('banner.components.banner', ['group' => 1, 'number' => 3])
 
         {{-- @include('profitable.components.faq') --}}
     </div>

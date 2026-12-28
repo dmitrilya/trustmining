@@ -1,5 +1,5 @@
 <x-app-layout noindex="true" :title='__("errors.forum.$code.question.title")'>
-    <x-slot name="header">
+    <x-slot:header>
         <div class="flex justify-end">
             <a class="mr-1 xs:mr-2" href="{{ route('forum.question.mine') }}">
                 <x-buttons.secondary-button class="bg-secondary-gradient dark:text-slate-800">{{ __('My questions') }}</x-buttons.secondary-button>
@@ -10,7 +10,7 @@
                 </x-buttons.primary-button>
             </a>
         </div>
-    </x-slot>
+    </x-slot:header>
 
     @php
         $authId = null;

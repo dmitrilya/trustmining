@@ -1,5 +1,5 @@
 <div id="head"
-    class="sticky top-0 left-0 z-50 {{ !isset($header) ? 'h-11 lg:h-13' : 'h-[calc(5.25rem+var(--header-extra,0px))] sm:h-[calc(5.75rem+var(--header-extra,0px))] lg:h-[calc(6.25rem+var(--header-extra,0px))]' }}"
+    class="sticky top-0 left-0 z-50 {{ !isset($header) ? 'h-13 lg:h-15' : 'h-[calc(5.25rem+var(--header-extra,0px))] sm:h-[calc(5.75rem+var(--header-extra,0px))] lg:h-[calc(6.25rem+var(--header-extra,0px))]' }}"
     x-data="{
         open: false,
         openAds: false,

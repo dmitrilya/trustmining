@@ -1,5 +1,7 @@
 <x-home-layout :title="$category->name() . '| TRUSTMINING'" :description="$category->caption() . '. ' . __('meta.voting.show.description')">
-    <div class="flex flex-col sm:flex-row items-start justify-between gap-2 sm:gap-4 mb-4">
+    @include('banner.components.banner', ['group' => 1, 'number' => 1])
+
+    <div class="flex flex-col sm:flex-row items-start justify-between gap-2 sm:gap-4">
         <h1 class="font-extrabold text-2xl sm:text-3xl text-slate-800 dark:text-slate-200">
             {{ $category->name() }}
         </h1>
@@ -8,7 +10,7 @@
             {{ now()->translatedFormat('F') }}</div>
     </div>
 
-    <h2 class="text-xs xs:text-sm text-slate-600 dark:text-slate-400 mt-2">{{ $category->caption() }}</h2>
+    <h2 class="text-xs xs:text-sm text-slate-600 dark:text-slate-400">{{ $category->caption() }}</h2>
 
     <div class="mt-4 sm:mt-6 grid grid-cols-1 xs:grid-cols-2 md:grid-cols-3 lg:grid-cols-2 xl:grid-cols-3 gap-2 sm:gap-4" x-data="votingWidget('{{ route('voting.vote', $category->slug()) }}', {{ collect(['Vote' => __('Vote'), 'Growth' => __('Growth'), 'Depreciation' => __('Depreciation'), 'Vote counted' => __('Vote counted'), 'Network error. Please try again' => __('Network error. Please try again')]) }})">
         @foreach ($candidates as $candidate)
@@ -35,5 +37,11 @@
                 </div>
             </x-block.card>
         @endforeach
+    </div>
+
+    @include('banner.components.banner', ['group' => 1, 'number' => 2])
+    <div class="lg:hidden flex justify-center gap-2 sm:gap-4">
+        @include('banner.components.banner', ['group' => 2, 'number' => 1])
+        @include('banner.components.banner', ['group' => 2, 'number' => 2])
     </div>
 </x-home-layout>

@@ -6,12 +6,12 @@
     ? 'You can also launch a roulette draw. To do this, you need to add a company, verify it, and submit a request to our support team'
     : null">
     @if ($hasModeratedCompany)
-        <x-slot name="i">
+        <x-slot:i>
             <a
                 href="{{ route('support', ['tab' => 'chat', 'message' => __('Hello! Our company is offering a roulette prize draw. We are giving away... conditions are...')]) }}">
                 <x-buttons.secondary-button class="bg-secondary-gradient dark:text-slate-800">{{ __('Start draw') }}</x-buttons.secondary-button>
             </a>
-        </x-slot>
+        </x-slot:i>
     @endif
 
     <div class="space-y-2">

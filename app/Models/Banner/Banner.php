@@ -6,8 +6,19 @@ use Illuminate\Database\Eloquent\Model;
 
 class Banner extends Model
 {
-    protected $fillable = ['banner_group_id', 'user_id', 'name', 'url', 'starts_at', 'ends_at'];
-    protected $dates = ['starts_at', 'ends_at'];
+    protected $fillable = [
+        'banner_group_id',
+        'user_id',
+        'name',
+        'url',
+        'starts_at',
+        'ends_at'
+    ];
+
+    protected $casts = [
+        'starts_at' => 'date',
+        'ends_at' => 'date',
+    ];
 
     public function user()
     {

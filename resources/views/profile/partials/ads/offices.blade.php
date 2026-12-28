@@ -8,10 +8,10 @@
         ? 'Add information about open offices and points of sale'
         : null">
     @if ($moreOfficesAvailable)
-        <x-slot name="i">
+        <x-slot:i>
             <a href="{{ route('office.create') }}"
-                class="min-w-7 h-7 rounded-full shadow-lg shadow-logo-color bg-secondary-gradient opacity-80 hover:opacity-100 hover:shadow-lg shadow-logo-color text-white text-3xl flex items-center justify-center">+</a>
-        </x-slot>
+                class="min-w-7 h-7 rounded-full shadow-lg shadow-logo-color bg-secondary-gradient opacity-80 hover:opacity-100 text-white text-3xl flex items-center justify-center">+</a>
+        </x-slot:i>
     @endif
 
     @if ($officesCount)

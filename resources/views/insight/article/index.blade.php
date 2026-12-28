@@ -12,9 +12,9 @@
 ])"
     header="{{ __('Articles') }}{{ $tagsCount === 1 ? ' ' . __('meta.insight.content.article.index.header_tag', ['tag' => $selectedTags[0]]) : '' }}"
     itemtype="https://schema.org/CollectionPage" :itemname="__('Articles')" :noindex="$tagsCount > 1 ? 'true' : null">
-    <x-slot name="sort">
+    <x-slot:sort>
         <x-filters.header-filters>
-            <x-slot name="sort">
+            <x-slot:sort>
                 <x-dropdown-link ::class="{ 'bg-slate-200 dark:bg-slate-700': {{ $sort && $sort == 'newest' ? 'true' : 'false' }} }" :href="route(
                     request()->route()->getName(),
                     array_merge(request()->route()->originalParameters(), [
@@ -74,9 +74,9 @@
                 )">
                     {{ __('Less views') }}
                 </x-dropdown-link>
-            </x-slot>
+            </x-slot:sort>
         </x-filters.header-filters>
-    </x-slot>
+    </x-slot:sort>
 
     <x-filters.filter>@include('insight.article.components.filter')</x-filters.filter>
 

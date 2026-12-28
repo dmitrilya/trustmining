@@ -22,7 +22,7 @@
         <meta itemprop="name" content="{{ __('Comparing with') . ' ' . __('Similar') }}" />
         <meta itemprop="itemListOrder" content="https://schema.org/ItemListOrderDescending" />
 
-        @include('database.asic-miners.compare-carousel', [
+        @include('database.asic-miners.components.compare-carousel', [
             'asicModels' => $comparing['same_algo'],
             'characteristics' => [
                 [
@@ -37,7 +37,7 @@
         <meta itemprop="name" content="{{ __('Comparing with') . ' ' . __('Popular') }}" />
         <meta itemprop="itemListOrder" content="https://schema.org/ItemListOrderDescending" />
 
-        @include('database.asic-miners.compare-carousel', [
+        @include('database.asic-miners.components.compare-carousel', [
             'asicModels' => $comparing['diff_algo'],
             'characteristics' => [
                 [

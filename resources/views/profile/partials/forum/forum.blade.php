@@ -1,10 +1,10 @@
 <x-profile.section h="Forum profile" p="Update your email address">
-    <x-slot name="i">
+    <x-slot:i>
         <a href="{{ route('forum.question.mine') }}">
             <x-buttons.secondary-button
                 class="bg-secondary-gradient dark:text-slate-800">{{ __('My questions') }}</x-buttons.secondary-button>
         </a>
-    </x-slot>
+    </x-slot:i>
 
     @php
         $ranks = config('forum.ranks');

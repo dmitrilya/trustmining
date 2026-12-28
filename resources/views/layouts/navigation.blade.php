@@ -1,5 +1,5 @@
 <nav>
-    <div class="flex justify-between h-11 lg:h-13 pt-1 lg:pt-2">
+    <div class="flex justify-between {{ !isset($header) ? 'h-13 lg:h-15' : 'h-11 lg:h-13 pt-1 lg:pt-2' }}">
         <div class="w-full flex">
             <div class="shrink-0 flex items-center">
                 <a href="{{ route('home') }}">
@@ -81,7 +81,7 @@
             <div class="hidden lg:flex items-center ml-3">
                 @auth
                     <x-dropdown align="right" width="48" contentClasses="bg-slate-100/95 dark:bg-slate-900/95 border border-slate-300 dark:border-slate-700">
-                        <x-slot name="trigger">
+                        <x-slot:trigger>
                             <button
                                 class="inline-flex items-center border border-transparent text-sm leading-4 rounded-2xl text-slate-600 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-200 focus:outline-none transition ease-in-out duration-100">
                                 <div class="w-max">{{ $auth->name }}</div>
@@ -93,9 +93,9 @@
                                     </svg>
                                 </div>
                             </button>
-                        </x-slot>
+                        </x-slot:trigger>
 
-                        <x-slot name="content">
+                        <x-slot:content>
                             <x-dropdown-link :href="route('profile')">{{ __('Profile') }}</x-dropdown-link>
 
                             @if ($auth->passport || $auth->company)
@@ -121,7 +121,7 @@
                                     {{ __('Logout') }}
                                 </x-dropdown-link>
                             </form>
-                        </x-slot>
+                        </x-slot:content>
                     </x-dropdown>
                 @else
                     <button

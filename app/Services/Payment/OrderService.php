@@ -81,7 +81,7 @@ class OrderService
         $description = $this->getDescription($order);
 
         try {
-            if ($order->method === PaymentMethod::INVOICE) {
+            if ($order->method_id === PaymentMethod::INVOICE) {
                 $response = $this->tinkoff->sendInvoice($order, $description);
                 if (empty($response->invoiceId)) throw new RuntimeException('В ответе банка отсутствует invoiceId.');
 
@@ -122,13 +122,13 @@ class OrderService
                 'status' => $response->Status ?? 'NEW',
             ]);
 
-            if ($order->method === PaymentMethod::CARD) {
+            if ($order->method_id === PaymentMethod::CARD) {
                 if (empty($response->PaymentURL)) throw new RuntimeException('В ответе банка отсутствует PaymentURL.');
 
                 return redirect()->away($response->PaymentURL);
             }
 
-            if ($order->method === PaymentMethod::QR) {
+            if ($order->method_id === PaymentMethod::QR) {
                 if (empty($response->PaymentId)) throw new RuntimeException('В ответе банка отсутствует PaymentId.');
 
                 $qr = $this->tinkoff->getQr($response->PaymentId);
@@ -196,10 +196,6 @@ class OrderService
         $orderable = $order->orderable;
 
         if ($orderable instanceof Company) {
-            if ((int) $orderable->user_id !== (int) $user->id) throw new RuntimeException(
-                'Компания не принадлежит пользователю заказа.'
-            );
-
             $orderable->update(['moderation' => false]);
 
             return;
@@ -217,10 +213,6 @@ class OrderService
         }
 
         if ($orderable instanceof Banner) {
-            if ((int) $orderable->user_id !== (int) $user->id) throw new RuntimeException(
-                'Баннер не принадлежит пользователю заказа.'
-            );
-
             $this->fulfillBanner($order);
 
             return;
@@ -239,25 +231,7 @@ class OrderService
     {
         $banner = Banner::query()->lockForUpdate()->findOrFail($order->orderable_id);
 
-        if (!$order->months || $order->months < 1) throw new RuntimeException(
-            'У заказа баннера некорректный период.'
-        );
-
-        $today = today();
-
-        if ($banner->ends_at) {
-            $currentEnd = Carbon::parse($banner->ends_at)->startOfDay();
-
-            $start = $currentEnd->gt($today) ? $currentEnd : $today;
-        } else {
-            $start = Carbon::parse($banner->starts_at)->startOfDay();
-
-            if ($start->lt($today)) throw new RuntimeException(
-                'Дата начала размещения уже прошла. ' . 'Необходимо согласовать новую дату начала.'
-            );
-        }
-
-        $banner->ends_at = $start->copy()->addMonthsNoOverflow((int) $order->months)->toDateString();
+        $banner->ends_at = ($banner->ends_at ?? $banner->starts_at)->addMonths($order->months);
         $banner->save();
     }
 
@@ -351,7 +325,7 @@ class OrderService
 
     public function checkInvoice(Order $order): void
     {
-        if (!$order->invoice_id || $order->paid_at || $order->method !== PaymentMethod::INVOICE) return;
+        if (!$order->invoice_id || $order->paid_at || $order->method_id !== PaymentMethod::INVOICE) return;
 
         $invoice = $this->tinkoff->getInvoice($order->invoice_id);
         if (($invoice->status ?? null) !== 'EXECUTED') return;

@@ -1,8 +1,8 @@
 <x-profile.section h="Spins history" p="To activate your prizes, you need to log in through your Telegram account">
     @if ($roulettePrizesExist)
-        <x-slot name="i">
+        <x-slot:i>
             @include('roulette.roulette-icon')
-        </x-slot>
+        </x-slot:i>
     @endif
 
     @php

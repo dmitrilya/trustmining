@@ -4,6 +4,8 @@
         <x-breadcrumbs.breadcrumb position="2" :name="__('Coins')" />
     </x-breadcrumbs.breadcrumbs>
 
+    @include('banner.components.banner', ['group' => 1, 'number' => 1])
+
     <div x-data="{ search: '' }">
         <div class="relative z-0 max-w-xs group mb-6 ml-auto">
             <input type="text" id="coin-search" placeholder=" " @input="search = $el.value" autocomplete="off" :value="search"
@@ -17,7 +19,7 @@
             </label>
         </div>
 
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2 xxxl:grid-cols-3 gap-2">
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2 gap-2">
             @foreach ($coins as $coin)
                 <x-block.card x-show="search === '' || '{{ $coin->name . ' ' . $coin->abbreviation }}'.toLowerCase().indexOf(search.toLowerCase()) !== -1"
                     class="justify-between">
@@ -52,6 +54,41 @@
                         aria-label="{{ __('Learn more about') }} {{ $coin->name }}"
                         href="{{ route('coin.show', ['coin' => $coin->slug]) }}">{{ __('Details') }}</a>
                 </x-block.card>
+
+                @switch($loop->index)
+                    @case(7)
+                        <div class="col-span-full lg:hidden flex justify-center gap-2 sm:gap-4">
+                            @include('banner.components.banner', ['group' => 2, 'number' => 1])
+                            @include('banner.components.banner', ['group' => 2, 'number' => 2])
+                        </div>
+                    @break
+
+                    @case(15)
+                        <div class="col-span-full">
+                            @include('banner.components.banner', ['group' => 1, 'number' => 2])
+                        </div>
+                    @break
+
+                    @case(23)
+                        <div class="col-span-full lg:hidden flex justify-center gap-2 sm:gap-4">
+                            @include('banner.components.banner', ['group' => 3, 'number' => 1])
+                            @include('banner.components.banner', ['group' => 3, 'number' => 2])
+                        </div>
+                    @break
+                    
+                    @case(31)
+                        <div class="col-span-full">
+                            @include('banner.components.banner', ['group' => 1, 'number' => 3])
+                        </div>
+                    @break
+                    
+                    @case(41)
+                        <div class="col-span-full lg:hidden flex justify-center gap-2 sm:gap-4">
+                            @include('banner.components.banner', ['group' => 2, 'number' => 3])
+                            @include('banner.components.banner', ['group' => 2, 'number' => 4])
+                        </div>
+                    @break
+                @endswitch
             @endforeach
         </div>
     </div>

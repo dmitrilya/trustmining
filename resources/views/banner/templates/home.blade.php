@@ -1,63 +1,61 @@
 <x-home-layout :preview="true">
-    <div class="space-y-2 sm:space-y-4">
-        @include('banner.components.preview-responsive')
+    @include('banner.components.preview-responsive')
 
+    <div class="lg:hidden">
+        @include('home.components.asic-brands')
+    </div>
+
+    <x-block.titled-section :title="__('Miners')">
+        <x-carousel.carousel :items="$miners" blade="ad.components.card" model="ad" :sm="true" />
+    </x-block.titled-section>
+
+    @include('banner.components.preview-responsive')
+
+    @if ($btc = App\Models\Database\Coin::where('abbreviation', 'btc')->first())
         <div class="lg:hidden">
-            @include('home.components.asic-brands')
+            <x-widjets.voting :category="\App\Enums\VotingCategory::coin_rate_prediction" :candidate="$btc" type="widjet" />
         </div>
+    @endif
 
-        <x-block.titled-section :title="__('Miners')">
-            <x-carousel.carousel :items="$miners" blade="ad.components.card" model="ad" :sm="true" />
-        </x-block.titled-section>
+    <div class="lg:hidden flex justify-center gap-2 sm:gap-4">
+        @include('banner.components.preview', ['size' => 'md'])
+        @include('banner.components.preview', ['size' => 'md'])
+    </div>
 
-        @include('banner.components.preview-responsive')
+    <x-block.titled-section :title="__('Hostings')">
+        <x-carousel.carousel :items="$hostings" blade="hosting.components.card" model="hosting" sm="true" />
+    </x-block.titled-section>
 
-        @if ($btc = App\Models\Database\Coin::where('abbreviation', 'btc')->first())
-            <div class="lg:hidden">
-                <x-widjets.voting :category="\App\Enums\VotingCategory::coin_rate_prediction" :candidate="$btc" type="widjet" />
-            </div>
-        @endif
+    <div class="lg:hidden">
+        <x-widjets.voting :category="\App\Enums\VotingCategory::best_hosting" type="widjet" />
+    </div>
 
-        <div class="lg:hidden flex justify-center gap-2 sm:gap-4">
-            @include('banner.components.preview', ['size' => 'md'])
-            @include('banner.components.preview', ['size' => 'md'])
-        </div>
+    @include('banner.components.preview-responsive')
 
-        <x-block.titled-section :title="__('Hostings')">
-            <x-carousel.carousel :items="$hostings" blade="hosting.components.card" model="hosting" sm="true" />
-        </x-block.titled-section>
+    <x-block.titled-section :title="__('Gas generators')">
+        <x-carousel.carousel :items="$gpuModels" blade="database.gas-gensets.components.card" model="gpu" />
+    </x-block.titled-section>
 
-        <div class="lg:hidden">
-            <x-widjets.voting :category="\App\Enums\VotingCategory::best_hosting" type="widjet" />
-        </div>
+    <div class="lg:hidden">
+        @include('home.components.last-forum-questions')
+    </div>
 
-        @include('banner.components.preview-responsive')
+    <div class="lg:hidden flex justify-center gap-2 sm:gap-4">
+        @include('banner.components.preview', ['size' => 'sm'])
+        @include('banner.components.preview', ['size' => 'sm'])
+    </div>
 
-        <x-block.titled-section :title="__('Gas generators')">
-            <x-carousel.carousel :items="$gpuModels" blade="database.components.gpu-card" model="gpu" />
-        </x-block.titled-section>
+    <x-block.titled-section :title="__('Articles')">
+        <x-carousel.carousel :items="$articles" blade="insight.article.components.card" model="article" />
+    </x-block.titled-section>
 
-        <div class="lg:hidden">
-            @include('home.components.last-forum-questions')
-        </div>
+    <div class="lg:hidden">
+        @include('home.components.top-channels')
+    </div>
 
-        <div class="lg:hidden flex justify-center gap-2 sm:gap-4">
-            @include('banner.components.preview', ['size' => 'sm'])
-            @include('banner.components.preview', ['size' => 'sm'])
-        </div>
-
-        <x-block.titled-section :title="__('Articles')">
-            <x-carousel.carousel :items="$articles" blade="insight.article.components.card" model="article" />
-        </x-block.titled-section>
-
-        <div class="lg:hidden">
-            @include('home.components.top-channels')
-        </div>
-
-        <div class="lg:hidden flex justify-center gap-2 sm:gap-4">
-            @include('banner.components.preview', ['size' => 'md'])
-            @include('banner.components.preview', ['size' => 'md'])
-        </div>
+    <div class="lg:hidden flex justify-center gap-2 sm:gap-4">
+        @include('banner.components.preview', ['size' => 'md'])
+        @include('banner.components.preview', ['size' => 'md'])
     </div>
 
     @include('banner.components.template-script')

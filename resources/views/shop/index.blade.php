@@ -1,5 +1,5 @@
 <x-app-layout :title="__('meta.company.index.title')" :description="__('meta.company.index.description')">
-    <x-slot name="header">
+    <x-slot:header>
         <div class="flex items-center justify-between">
             <h1 class="font-bold text-xl text-slate-800 dark:text-slate-200 leading-tight">
                 {{ __('Companies') }} @if (request()->get('city')){{ __('in the city') }} "{{ request()->get('city') }}" @endif
@@ -10,7 +10,7 @@
             @endphp
 
             <x-filters.header-filters>
-                <x-slot name="sort">
+                <x-slot:sort>
                     <x-dropdown-link ::class="{ 'bg-slate-200 dark:bg-slate-700': {{ $sort && $sort == 'tf_high_to_low' ? 'true' : 'false' }} }" :href="route(
                         request()->route()->getName(),
                         array_merge(request()->route()->originalParameters(), [
@@ -30,10 +30,10 @@
                     )">
                         {{ __('TF: Low to High') }}
                     </x-dropdown-link>
-                </x-slot>
+                </x-slot:sort>
             </x-filters.header-filters>
         </div>
-    </x-slot>
+    </x-slot:header>
 
     <x-block.base-container>
         @include('shop.components.list')

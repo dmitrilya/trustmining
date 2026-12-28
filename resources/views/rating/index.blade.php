@@ -3,6 +3,8 @@
         <x-breadcrumbs.breadcrumb position="1" :name="__('meta.rating.breadcrumb')" />
     </x-breadcrumbs.breadcrumbs>
 
+    @include('banner.components.banner', ['group' => 1, 'number' => 1])
+
     <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
         <a href="{{ route('rating.hostings.show', ['type' => 'best']) }}"
             class="group relative flex flex-col justify-between p-2 sm:p-4 lg:p-6 rounded-2xl bg-amber-500/10 border border-amber-500/30 shadow-md transition-all duration-300">
@@ -63,5 +65,11 @@
                 <span class="transform group-hover:translate-x-1 transition-transform">➔</span>
             </div>
         </a>
+    </div>
+
+    @include('banner.components.banner', ['group' => 1, 'number' => 2])
+    <div class="lg:hidden flex justify-center gap-2 sm:gap-4">
+        @include('banner.components.banner', ['group' => 2, 'number' => 1])
+        @include('banner.components.banner', ['group' => 2, 'number' => 2])
     </div>
 </x-home-layout>

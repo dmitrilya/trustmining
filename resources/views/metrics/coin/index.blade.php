@@ -4,6 +4,8 @@
         <x-breadcrumbs.breadcrumb position="2" :name="__('Coin')" />
     </x-breadcrumbs.breadcrumbs>
 
+    @include('banner.components.banner', ['group' => 1, 'number' => 1])
+
     <x-block.titled-section :title="__('Coin')">
         <x-block.big-card :title="'📈 ' . __('Coin rate')">
             <div class="grid grid-cols-2 xs:grid-cols-3 sm:grid-cols-4 md:grid-cols-5 lg:grid-cols-4 xl:grid-cols-5 gap-1">
@@ -17,4 +19,10 @@
             </div>
         </x-block.big-card>
     </x-block.titled-section>
+
+    @include('banner.components.banner', ['group' => 1, 'number' => 2])
+    <div class="lg:hidden flex justify-center gap-2 sm:gap-4">
+        @include('banner.components.banner', ['group' => 2, 'number' => 1])
+        @include('banner.components.banner', ['group' => 2, 'number' => 2])
+    </div>
 </x-home-layout>

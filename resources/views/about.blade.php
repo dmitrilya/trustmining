@@ -1,7 +1,7 @@
 <x-app-layout :title="__('meta.about.title')" :description="__('meta.about.description')">
-    <x-slot name="header">
+    <x-slot:header>
         <h1 class="font-bold text-xl text-slate-800 dark:text-slate-200 leading-tight">{{ __('meta.about.header') }}</h1>
-    </x-slot>
+    </x-slot:header>
 
     <x-block.base-container class="space-y-8 lg:space-y-12">
         <div class="max-w-xs lg:max-w-xl mx-auto mt-4 md:mt-8">

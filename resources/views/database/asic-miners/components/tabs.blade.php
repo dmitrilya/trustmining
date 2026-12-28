@@ -51,7 +51,7 @@
     </div>
 
     <div x-show="selectedTab == 'description'" style="display: none">
-        @include('database.asic-miners.description')
+        @include('database.asic-miners.components.description')
     </div>
 
     <div class="space-y-6" x-show="selectedTab == 'reviews'" style="display: none">

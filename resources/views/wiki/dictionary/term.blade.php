@@ -6,6 +6,8 @@
         <x-breadcrumbs.breadcrumb position="4" :name="__('dictionary.' . $category->name . '.terms.' . $term->name . '.name')" />
     </x-breadcrumbs.breadcrumbs>
 
+    @include('banner.components.banner', ['group' => 1, 'number' => 1])
+
     <x-block.big-card x-data={} x-init="addView('term', {{ $term->id }})">
         <div class="text-sm text-slate-600 dark:text-slate-400 space-y-4 html-description">
             {!! __('dictionary.' . $category->name . '.terms.' . $term->name . '.definition') !!}

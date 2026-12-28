@@ -1,148 +1,147 @@
-<x-app-layout :title="__('meta.database.asic.brand.title', ['brand' => $brand->name])" :description="__('meta.database.asic.brand.description', ['brand' => $brand->name])">
-    <x-block.base-container>
-        <x-breadcrumbs.breadcrumbs>
-            <x-breadcrumbs.breadcrumb position="1" :href="route('database.asic-miners')" :name="__('ASIC-miners')" />
-            <x-breadcrumbs.breadcrumb position="2" :name="$brand->name" />
-        </x-breadcrumbs.breadcrumbs>
+<x-metrics-layout :title="__('meta.database.asic.brand.title', ['brand' => $brand->name])" :description="__('meta.database.asic.brand.description', ['brand' => $brand->name])">
+    <x-breadcrumbs.breadcrumbs>
+        <x-breadcrumbs.breadcrumb position="1" :href="route('database.asic-miners')" :name="__('ASIC-miners')" />
+        <x-breadcrumbs.breadcrumb position="2" :name="$brand->name" />
+    </x-breadcrumbs.breadcrumbs>
 
-        <x-block.big-card x-data="modelsData" x-init="addView('asic-brand', {{ $brand->id }})">
-            <div class="grid grid-cols-2 xs:grid-cols-3 sm:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 gap-1 sm:gap-2 md:mr-8">
-                @foreach ($algos as $algo)
-                    <div @click="algo && algo == '{{ $algo->id }}' ? filter(null, search) : filter('{{ $algo->id }}', search)"
-                        class="flex items-center cursor-pointer px-2 py-1 xs:px-2 md:px-3 md:py-2 group border rounded-2xl"
+    @include('banner.components.banner', ['group' => 1, 'number' => 1])
+
+    <x-block.big-card x-data="modelsData" x-init="addView('asic-brand', {{ $brand->id }})">
+        <div class="grid grid-cols-2 xs:grid-cols-3 sm:grid-cols-4 xl:grid-cols-5 gap-1 sm:gap-2">
+            @foreach ($algos as $algo)
+                <div @click="algo && algo == '{{ $algo->id }}' ? filter(null, search) : filter('{{ $algo->id }}', search)"
+                    class="flex items-center cursor-pointer px-2 py-1 xs:px-2 md:px-3 md:py-2 group border rounded-2xl"
+                    :class="{
+                        'bg-indigo-200 dark:bg-indigo-600 border-indigo-500 dark:border-indigo-700': algo ==
+                            '{{ $algo->id }}',
+                        'border-slate-300 dark:border-slate-700 hover:border-indigo-500 dark:hover:border-indigo-700': algo !=
+                            '{{ $algo->id }}'
+                    }">
+                    <img src="{{ Storage::url('public/coins/' . $algo->coins->first()->abbreviation . '.webp') }}" alt="{{ $algo->coins->first()->abbreviation }}"
+                        class="w-4 sm:w-5 mr-2">
+                    <h5 class="font-semibold text-xxs sm:text-xs lg:text-sm"
                         :class="{
-                            'bg-indigo-200 dark:bg-indigo-600 border-indigo-500 dark:border-indigo-700': algo ==
+                            'text-indigo-500 dark:text-slate-200': algo ==
                                 '{{ $algo->id }}',
-                            'border-slate-300 dark:border-slate-700 hover:border-indigo-500 dark:hover:border-indigo-700': algo !=
+                            'text-slate-600 dark:text-slate-400 group-hover:text-indigo-600 dark:group-hover:text-slate-200': algo !=
                                 '{{ $algo->id }}'
                         }">
-                        <img src="{{ Storage::url('public/coins/' . $algo->coins->first()->abbreviation . '.webp') }}"
-                            alt="{{ $algo->coins->first()->abbreviation }}" class="w-4 sm:w-5 mr-2">
-                        <h5 class="font-semibold text-xxs sm:text-xs lg:text-sm"
-                            :class="{
-                                'text-indigo-500 dark:text-slate-200': algo ==
-                                    '{{ $algo->id }}',
-                                'text-slate-600 dark:text-slate-400 group-hover:text-indigo-600 dark:group-hover:text-slate-200': algo !=
-                                    '{{ $algo->id }}'
-                            }">
-                            {{ $algo->name }}
-                        </h5>
-                    </div>
-                @endforeach
-            </div>
-
-            <div class="relative z-0 max-w-xs group ml-auto my-6">
-                <input type="text" id="asic-model_input" placeholder=" " @input="filter(algo, $el.value)" autocomplete="off" :value="search"
-                    class="py-2.5 px-0 w-full text-slate-800 bg-transparent border-0 border-b-2 border-slate-300 appearance-none dark:text-slate-200 dark:border-slate-700 dark:focus:border-indigo-500 focus:outline-none focus:ring-0 focus:border-indigo-500 peer" />
-                <label for="asic-model_input"
-                    class="flex items-center absolute text-sm text-slate-600 dark:text-slate-400 duration-300 transform -translate-y-6 scale-75 top-3 -z-10 origin-left peer-focus:inset-s-0 peer-focus:text-indigo-600 peer-placeholder-shown:scale-100 peer-placeholder-shown:translate-y-0 peer-focus:scale-75 peer-focus:-translate-y-6">
-                    <svg class="w-3 h-3 mr-2" width="24" height="24" fill="none" viewBox="0 0 24 24">
-                        <path stroke="currentColor" stroke-linecap="round" stroke-width="2" d="m21 21-3.5-3.5M17 10a7 7 0 1 1-14 0 7 7 0 0 1 14 0Z" />
-                    </svg>
-                    {{ __('Model') }}
-                </label>
-            </div>
-
-            <div
-                class="py-2 mb-2 grid grid-cols-5 sm:grid-cols-6 md:grid-cols-7 lg:grid-cols-8 xl:grid-cols-9 gap-1 xs:gap-2 border-b border-slate-300 dark:border-slate-700">
-                <div class="flex items-center cursor-pointer text-slate-600 dark:text-slate-400 text-xxs sm:text-xs hover:text-slate-800 dark:hover:text-slate-200 col-span-2"
-                    @click="sort('n')">
-                    {{ __('Model') }}
-                    <svg width="15" height="15" viewBox="0 0 15 15" fill="none"class="ml-1 h-4 w-4">
-                        <path
-                            d="M4.93179 5.43179C4.75605 5.60753 4.75605 5.89245 4.93179 6.06819C5.10753 6.24392 5.39245 6.24392 5.56819 6.06819L7.49999 4.13638L9.43179 6.06819C9.60753 6.24392 9.89245 6.24392 10.0682 6.06819C10.2439 5.89245 10.2439 5.60753 10.0682 5.43179L7.81819 3.18179C7.73379 3.0974 7.61933 3.04999 7.49999 3.04999C7.38064 3.04999 7.26618 3.0974 7.18179 3.18179L4.93179 5.43179ZM10.0682 9.56819C10.2439 9.39245 10.2439 9.10753 10.0682 8.93179C9.89245 8.75606 9.60753 8.75606 9.43179 8.93179L7.49999 10.8636L5.56819 8.93179C5.39245 8.75606 5.10753 8.75606 4.93179 8.93179C4.75605 9.10753 4.75605 9.39245 4.93179 9.56819L7.18179 11.8182C7.35753 11.9939 7.64245 11.9939 7.81819 11.8182L10.0682 9.56819Z"
-                            fill="currentColor" fill-rule="evenodd" clip-rule="evenodd"></path>
-                    </svg>
-                </div>
-                <div class="flex items-center cursor-pointer text-slate-600 dark:text-slate-400 text-xxs sm:text-xs hover:text-slate-800 dark:hover:text-slate-200"
-                    @click="sort('oh')">
-                    {{ __('Hashrate') }}
-                    <svg width="15" height="15" viewBox="0 0 15 15" fill="none"class="ml-1 h-4 w-4">
-                        <path
-                            d="M4.93179 5.43179C4.75605 5.60753 4.75605 5.89245 4.93179 6.06819C5.10753 6.24392 5.39245 6.24392 5.56819 6.06819L7.49999 4.13638L9.43179 6.06819C9.60753 6.24392 9.89245 6.24392 10.0682 6.06819C10.2439 5.89245 10.2439 5.60753 10.0682 5.43179L7.81819 3.18179C7.73379 3.0974 7.61933 3.04999 7.49999 3.04999C7.38064 3.04999 7.26618 3.0974 7.18179 3.18179L4.93179 5.43179ZM10.0682 9.56819C10.2439 9.39245 10.2439 9.10753 10.0682 8.93179C9.89245 8.75606 9.60753 8.75606 9.43179 8.93179L7.49999 10.8636L5.56819 8.93179C5.39245 8.75606 5.10753 8.75606 4.93179 8.93179C4.75605 9.10753 4.75605 9.39245 4.93179 9.56819L7.18179 11.8182C7.35753 11.9939 7.64245 11.9939 7.81819 11.8182L10.0682 9.56819Z"
-                            fill="currentColor" fill-rule="evenodd" clip-rule="evenodd"></path>
-                    </svg>
-                </div>
-                <div class="hidden sm:flex items-center cursor-pointer text-slate-600 dark:text-slate-400 text-xxs sm:text-xs hover:text-slate-800 dark:hover:text-slate-200"
-                    @click="sort('po')">
-                    {{ __('Power') }}
-                    <svg width="15" height="15" viewBox="0 0 15 15" fill="none"class="ml-1 h-4 w-4">
-                        <path
-                            d="M4.93179 5.43179C4.75605 5.60753 4.75605 5.89245 4.93179 6.06819C5.10753 6.24392 5.39245 6.24392 5.56819 6.06819L7.49999 4.13638L9.43179 6.06819C9.60753 6.24392 9.89245 6.24392 10.0682 6.06819C10.2439 5.89245 10.2439 5.60753 10.0682 5.43179L7.81819 3.18179C7.73379 3.0974 7.61933 3.04999 7.49999 3.04999C7.38064 3.04999 7.26618 3.0974 7.18179 3.18179L4.93179 5.43179ZM10.0682 9.56819C10.2439 9.39245 10.2439 9.10753 10.0682 8.93179C9.89245 8.75606 9.60753 8.75606 9.43179 8.93179L7.49999 10.8636L5.56819 8.93179C5.39245 8.75606 5.10753 8.75606 4.93179 8.93179C4.75605 9.10753 4.75605 9.39245 4.93179 9.56819L7.18179 11.8182C7.35753 11.9939 7.64245 11.9939 7.81819 11.8182L10.0682 9.56819Z"
-                            fill="currentColor" fill-rule="evenodd" clip-rule="evenodd"></path>
-                    </svg>
-                </div>
-                <div class="hidden md:flex items-center cursor-pointer text-slate-600 dark:text-slate-400 text-xxs sm:text-xs hover:text-slate-800 dark:hover:text-slate-200"
-                    @click="sort('r')">
-                    {{ __('Release') }}
-                    <svg width="15" height="15" viewBox="0 0 15 15" fill="none"class="ml-1 h-4 w-4">
-                        <path
-                            d="M4.93179 5.43179C4.75605 5.60753 4.75605 5.89245 4.93179 6.06819C5.10753 6.24392 5.39245 6.24392 5.56819 6.06819L7.49999 4.13638L9.43179 6.06819C9.60753 6.24392 9.89245 6.24392 10.0682 6.06819C10.2439 5.89245 10.2439 5.60753 10.0682 5.43179L7.81819 3.18179C7.73379 3.0974 7.61933 3.04999 7.49999 3.04999C7.38064 3.04999 7.26618 3.0974 7.18179 3.18179L4.93179 5.43179ZM10.0682 9.56819C10.2439 9.39245 10.2439 9.10753 10.0682 8.93179C9.89245 8.75606 9.60753 8.75606 9.43179 8.93179L7.49999 10.8636L5.56819 8.93179C5.39245 8.75606 5.10753 8.75606 4.93179 8.93179C4.75605 9.10753 4.75605 9.39245 4.93179 9.56819L7.18179 11.8182C7.35753 11.9939 7.64245 11.9939 7.81819 11.8182L10.0682 9.56819Z"
-                            fill="currentColor" fill-rule="evenodd" clip-rule="evenodd"></path>
-                    </svg>
-                </div>
-                <div class="hidden lg:flex items-center cursor-pointer text-slate-600 dark:text-slate-400 text-xxs sm:text-xs hover:text-slate-800 dark:hover:text-slate-200"
-                    @click="sort('a')">
-                    {{ __('Algorithm') }}
-                    <svg width="15" height="15" viewBox="0 0 15 15" fill="none"class="ml-1 h-4 w-4">
-                        <path
-                            d="M4.93179 5.43179C4.75605 5.60753 4.75605 5.89245 4.93179 6.06819C5.10753 6.24392 5.39245 6.24392 5.56819 6.06819L7.49999 4.13638L9.43179 6.06819C9.60753 6.24392 9.89245 6.24392 10.0682 6.06819C10.2439 5.89245 10.2439 5.60753 10.0682 5.43179L7.81819 3.18179C7.73379 3.0974 7.61933 3.04999 7.49999 3.04999C7.38064 3.04999 7.26618 3.0974 7.18179 3.18179L4.93179 5.43179ZM10.0682 9.56819C10.2439 9.39245 10.2439 9.10753 10.0682 8.93179C9.89245 8.75606 9.60753 8.75606 9.43179 8.93179L7.49999 10.8636L5.56819 8.93179C5.39245 8.75606 5.10753 8.75606 4.93179 8.93179C4.75605 9.10753 4.75605 9.39245 4.93179 9.56819L7.18179 11.8182C7.35753 11.9939 7.64245 11.9939 7.81819 11.8182L10.0682 9.56819Z"
-                            fill="currentColor" fill-rule="evenodd" clip-rule="evenodd"></path>
-                    </svg>
-                </div>
-                <div class="hidden xl:flex items-center cursor-pointer text-slate-600 dark:text-slate-400 text-xxs sm:text-xs hover:text-slate-800 dark:hover:text-slate-200"
-                    @click="sort('oe', false)">j
-                    <svg width="15" height="15" viewBox="0 0 15 15" fill="none"class="ml-1 h-4 w-4">
-                        <path
-                            d="M4.93179 5.43179C4.75605 5.60753 4.75605 5.89245 4.93179 6.06819C5.10753 6.24392 5.39245 6.24392 5.56819 6.06819L7.49999 4.13638L9.43179 6.06819C9.60753 6.24392 9.89245 6.24392 10.0682 6.06819C10.2439 5.89245 10.2439 5.60753 10.0682 5.43179L7.81819 3.18179C7.73379 3.0974 7.61933 3.04999 7.49999 3.04999C7.38064 3.04999 7.26618 3.0974 7.18179 3.18179L4.93179 5.43179ZM10.0682 9.56819C10.2439 9.39245 10.2439 9.10753 10.0682 8.93179C9.89245 8.75606 9.60753 8.75606 9.43179 8.93179L7.49999 10.8636L5.56819 8.93179C5.39245 8.75606 5.10753 8.75606 4.93179 8.93179C4.75605 9.10753 4.75605 9.39245 4.93179 9.56819L7.18179 11.8182C7.35753 11.9939 7.64245 11.9939 7.81819 11.8182L10.0682 9.56819Z"
-                            fill="currentColor" fill-rule="evenodd" clip-rule="evenodd"></path>
-                    </svg>
-                </div>
-                <div class="flex items-center cursor-pointer text-slate-600 dark:text-slate-400 text-xxs sm:text-xs hover:text-slate-800 dark:hover:text-slate-200"
-                    @click="sort('p')">
-                    {{ __('Profit') }}
-                    <svg width="15" height="15" viewBox="0 0 15 15" fill="none"class="ml-1 h-4 w-4">
-                        <path
-                            d="M4.93179 5.43179C4.75605 5.60753 4.75605 5.89245 4.93179 6.06819C5.10753 6.24392 5.39245 6.24392 5.56819 6.06819L7.49999 4.13638L9.43179 6.06819C9.60753 6.24392 9.89245 6.24392 10.0682 6.06819C10.2439 5.89245 10.2439 5.60753 10.0682 5.43179L7.81819 3.18179C7.73379 3.0974 7.61933 3.04999 7.49999 3.04999C7.38064 3.04999 7.26618 3.0974 7.18179 3.18179L4.93179 5.43179ZM10.0682 9.56819C10.2439 9.39245 10.2439 9.10753 10.0682 8.93179C9.89245 8.75606 9.60753 8.75606 9.43179 8.93179L7.49999 10.8636L5.56819 8.93179C5.39245 8.75606 5.10753 8.75606 4.93179 8.93179C4.75605 9.10753 4.75605 9.39245 4.93179 9.56819L7.18179 11.8182C7.35753 11.9939 7.64245 11.9939 7.81819 11.8182L10.0682 9.56819Z"
-                            fill="currentColor" fill-rule="evenodd" clip-rule="evenodd"></path>
-                    </svg>
-                </div>
-            </div>
-
-            <template x-for="model in models.slice(0, pageCount * page)" :key="model.b + '_' + model.n">
-                <a :href="'/asic-miners/' + model.b + '/' + model.s"
-                    class="model py-1 sm:py-2 group rounded-2xl grid grid-cols-5 sm:grid-cols-6 md:grid-cols-7 lg:grid-cols-8 xl:grid-cols-9 gap-1 xs:gap-2 items-center">
-                    <h5 class="font-semibold text-slate-600 dark:text-slate-400 text-xxs sm:text-xs group-hover:text-slate-800 dark:group-hover:text-slate-200 col-span-2"
-                        x-text="model.n">
+                        {{ $algo->name }}
                     </h5>
-                    <div class="text-slate-600 dark:text-slate-400 text-xxs sm:text-xs group-hover:text-slate-800 dark:group-hover:text-slate-200"
-                        x-text="(Math.round(model.h * 1000) / 1000) + model.m + '/s'"></div>
-                    <div class="hidden sm:block text-slate-600 dark:text-slate-400 text-xxs sm:text-xs group-hover:text-slate-800 dark:group-hover:text-slate-200"
-                        x-text="Math.round(model.po) + ' {{ __('W') }}'"></div>
-                    <div class="hidden md:block text-slate-600 dark:text-slate-400 text-xxs sm:text-xs group-hover:text-slate-800 dark:group-hover:text-slate-200"
-                        x-text="new Date(model.r).toLocaleDateString(window.locale, {month: 'short', year: 'numeric'})">
-                    </div>
-                    <div class="hidden lg:block text-slate-600 dark:text-slate-400 text-xxs sm:text-xs group-hover:text-slate-800 dark:group-hover:text-slate-200"
-                        x-text="algorithms[model.a].n"></div>
-                    <div class="hidden xl:block text-slate-600 dark:text-slate-400 text-xxs sm:text-xs group-hover:text-slate-800 dark:group-hover:text-slate-200"
-                        x-text="(Math.round(model.oe * 10000) / 10000) + 'j/' + model.om">
-                    </div>
-                    <div class="text-slate-600 dark:text-slate-400 text-xxs sm:text-xs group-hover:text-slate-800 dark:group-hover:text-slate-200"
-                        x-text="model.p + ' USDT'">
-                    </div>
-                    <div class="pl-1.5 sm:pl-2">
-                        <template x-for="coin in algorithms[model.a].c" :key="model.n + coin + 'img'">
-                            <img class="min-w-3 h-3 sm:min-w-4 sm:h-4 -ml-1.5 sm:-ml-2 inline" :src="'/storage/coins/' + coin + '.webp'"
-                                :alt="coin">
-                        </template>
-                    </div>
-                </a>
-            </template>
-        </x-block.big-card>
+                </div>
+            @endforeach
+        </div>
 
-        @foreach ($brand->asicModels as $asicModel)
-            <a aria-label="{{ $brand->name }} {{ $asicModel->name }}"
-                href="{{ route('database.asic-miners.model', ['asicBrand' => $brand->slug, 'asicModel' => $asicModel->slug]) }}"></a>
-        @endforeach
-    </x-block.base-container>
-</x-app-layout>
+        <div class="relative z-0 max-w-xs group ml-auto my-6">
+            <input type="text" id="asic-model_input" placeholder=" " @input="filter(algo, $el.value)" autocomplete="off" :value="search"
+                class="py-2.5 px-0 w-full text-slate-800 bg-transparent border-0 border-b-2 border-slate-300 appearance-none dark:text-slate-200 dark:border-slate-700 dark:focus:border-indigo-500 focus:outline-none focus:ring-0 focus:border-indigo-500 peer" />
+            <label for="asic-model_input"
+                class="flex items-center absolute text-sm text-slate-600 dark:text-slate-400 duration-300 transform -translate-y-6 scale-75 top-3 -z-10 origin-left peer-focus:inset-s-0 peer-focus:text-indigo-600 peer-placeholder-shown:scale-100 peer-placeholder-shown:translate-y-0 peer-focus:scale-75 peer-focus:-translate-y-6">
+                <svg class="w-3 h-3 mr-2" width="24" height="24" fill="none" viewBox="0 0 24 24">
+                    <path stroke="currentColor" stroke-linecap="round" stroke-width="2" d="m21 21-3.5-3.5M17 10a7 7 0 1 1-14 0 7 7 0 0 1 14 0Z" />
+                </svg>
+                {{ __('Model') }}
+            </label>
+        </div>
+
+        <div
+            class="py-2 mb-2 grid grid-cols-5 sm:grid-cols-6 md:grid-cols-7 xl:grid-cols-9 gap-1 xs:gap-2 border-b border-slate-300 dark:border-slate-700">
+            <div class="flex items-center cursor-pointer text-slate-600 dark:text-slate-400 text-xxs sm:text-xs hover:text-slate-800 dark:hover:text-slate-200 col-span-2"
+                @click="sort('n')">
+                {{ __('Model') }}
+                <svg width="15" height="15" viewBox="0 0 15 15" fill="none"class="ml-1 h-4 w-4">
+                    <path
+                        d="M4.93179 5.43179C4.75605 5.60753 4.75605 5.89245 4.93179 6.06819C5.10753 6.24392 5.39245 6.24392 5.56819 6.06819L7.49999 4.13638L9.43179 6.06819C9.60753 6.24392 9.89245 6.24392 10.0682 6.06819C10.2439 5.89245 10.2439 5.60753 10.0682 5.43179L7.81819 3.18179C7.73379 3.0974 7.61933 3.04999 7.49999 3.04999C7.38064 3.04999 7.26618 3.0974 7.18179 3.18179L4.93179 5.43179ZM10.0682 9.56819C10.2439 9.39245 10.2439 9.10753 10.0682 8.93179C9.89245 8.75606 9.60753 8.75606 9.43179 8.93179L7.49999 10.8636L5.56819 8.93179C5.39245 8.75606 5.10753 8.75606 4.93179 8.93179C4.75605 9.10753 4.75605 9.39245 4.93179 9.56819L7.18179 11.8182C7.35753 11.9939 7.64245 11.9939 7.81819 11.8182L10.0682 9.56819Z"
+                        fill="currentColor" fill-rule="evenodd" clip-rule="evenodd"></path>
+                </svg>
+            </div>
+            <div class="flex items-center cursor-pointer text-slate-600 dark:text-slate-400 text-xxs sm:text-xs hover:text-slate-800 dark:hover:text-slate-200"
+                @click="sort('oh')">
+                {{ __('Hashrate') }}
+                <svg width="15" height="15" viewBox="0 0 15 15" fill="none"class="ml-1 h-4 w-4">
+                    <path
+                        d="M4.93179 5.43179C4.75605 5.60753 4.75605 5.89245 4.93179 6.06819C5.10753 6.24392 5.39245 6.24392 5.56819 6.06819L7.49999 4.13638L9.43179 6.06819C9.60753 6.24392 9.89245 6.24392 10.0682 6.06819C10.2439 5.89245 10.2439 5.60753 10.0682 5.43179L7.81819 3.18179C7.73379 3.0974 7.61933 3.04999 7.49999 3.04999C7.38064 3.04999 7.26618 3.0974 7.18179 3.18179L4.93179 5.43179ZM10.0682 9.56819C10.2439 9.39245 10.2439 9.10753 10.0682 8.93179C9.89245 8.75606 9.60753 8.75606 9.43179 8.93179L7.49999 10.8636L5.56819 8.93179C5.39245 8.75606 5.10753 8.75606 4.93179 8.93179C4.75605 9.10753 4.75605 9.39245 4.93179 9.56819L7.18179 11.8182C7.35753 11.9939 7.64245 11.9939 7.81819 11.8182L10.0682 9.56819Z"
+                        fill="currentColor" fill-rule="evenodd" clip-rule="evenodd"></path>
+                </svg>
+            </div>
+            <div class="hidden sm:flex items-center cursor-pointer text-slate-600 dark:text-slate-400 text-xxs sm:text-xs hover:text-slate-800 dark:hover:text-slate-200"
+                @click="sort('po')">
+                {{ __('Power') }}
+                <svg width="15" height="15" viewBox="0 0 15 15" fill="none"class="ml-1 h-4 w-4">
+                    <path
+                        d="M4.93179 5.43179C4.75605 5.60753 4.75605 5.89245 4.93179 6.06819C5.10753 6.24392 5.39245 6.24392 5.56819 6.06819L7.49999 4.13638L9.43179 6.06819C9.60753 6.24392 9.89245 6.24392 10.0682 6.06819C10.2439 5.89245 10.2439 5.60753 10.0682 5.43179L7.81819 3.18179C7.73379 3.0974 7.61933 3.04999 7.49999 3.04999C7.38064 3.04999 7.26618 3.0974 7.18179 3.18179L4.93179 5.43179ZM10.0682 9.56819C10.2439 9.39245 10.2439 9.10753 10.0682 8.93179C9.89245 8.75606 9.60753 8.75606 9.43179 8.93179L7.49999 10.8636L5.56819 8.93179C5.39245 8.75606 5.10753 8.75606 4.93179 8.93179C4.75605 9.10753 4.75605 9.39245 4.93179 9.56819L7.18179 11.8182C7.35753 11.9939 7.64245 11.9939 7.81819 11.8182L10.0682 9.56819Z"
+                        fill="currentColor" fill-rule="evenodd" clip-rule="evenodd"></path>
+                </svg>
+            </div>
+            <div class="hidden md:flex items-center cursor-pointer text-slate-600 dark:text-slate-400 text-xxs sm:text-xs hover:text-slate-800 dark:hover:text-slate-200"
+                @click="sort('r')">
+                {{ __('Release') }}
+                <svg width="15" height="15" viewBox="0 0 15 15" fill="none"class="ml-1 h-4 w-4">
+                    <path
+                        d="M4.93179 5.43179C4.75605 5.60753 4.75605 5.89245 4.93179 6.06819C5.10753 6.24392 5.39245 6.24392 5.56819 6.06819L7.49999 4.13638L9.43179 6.06819C9.60753 6.24392 9.89245 6.24392 10.0682 6.06819C10.2439 5.89245 10.2439 5.60753 10.0682 5.43179L7.81819 3.18179C7.73379 3.0974 7.61933 3.04999 7.49999 3.04999C7.38064 3.04999 7.26618 3.0974 7.18179 3.18179L4.93179 5.43179ZM10.0682 9.56819C10.2439 9.39245 10.2439 9.10753 10.0682 8.93179C9.89245 8.75606 9.60753 8.75606 9.43179 8.93179L7.49999 10.8636L5.56819 8.93179C5.39245 8.75606 5.10753 8.75606 4.93179 8.93179C4.75605 9.10753 4.75605 9.39245 4.93179 9.56819L7.18179 11.8182C7.35753 11.9939 7.64245 11.9939 7.81819 11.8182L10.0682 9.56819Z"
+                        fill="currentColor" fill-rule="evenodd" clip-rule="evenodd"></path>
+                </svg>
+            </div>
+            <div class="hidden xl:flex items-center cursor-pointer text-slate-600 dark:text-slate-400 text-xxs sm:text-xs hover:text-slate-800 dark:hover:text-slate-200"
+                @click="sort('a')">
+                {{ __('Algorithm') }}
+                <svg width="15" height="15" viewBox="0 0 15 15" fill="none"class="ml-1 h-4 w-4">
+                    <path
+                        d="M4.93179 5.43179C4.75605 5.60753 4.75605 5.89245 4.93179 6.06819C5.10753 6.24392 5.39245 6.24392 5.56819 6.06819L7.49999 4.13638L9.43179 6.06819C9.60753 6.24392 9.89245 6.24392 10.0682 6.06819C10.2439 5.89245 10.2439 5.60753 10.0682 5.43179L7.81819 3.18179C7.73379 3.0974 7.61933 3.04999 7.49999 3.04999C7.38064 3.04999 7.26618 3.0974 7.18179 3.18179L4.93179 5.43179ZM10.0682 9.56819C10.2439 9.39245 10.2439 9.10753 10.0682 8.93179C9.89245 8.75606 9.60753 8.75606 9.43179 8.93179L7.49999 10.8636L5.56819 8.93179C5.39245 8.75606 5.10753 8.75606 4.93179 8.93179C4.75605 9.10753 4.75605 9.39245 4.93179 9.56819L7.18179 11.8182C7.35753 11.9939 7.64245 11.9939 7.81819 11.8182L10.0682 9.56819Z"
+                        fill="currentColor" fill-rule="evenodd" clip-rule="evenodd"></path>
+                </svg>
+            </div>
+            <div class="hidden xl:flex items-center cursor-pointer text-slate-600 dark:text-slate-400 text-xxs sm:text-xs hover:text-slate-800 dark:hover:text-slate-200"
+                @click="sort('oe', false)">j
+                <svg width="15" height="15" viewBox="0 0 15 15" fill="none"class="ml-1 h-4 w-4">
+                    <path
+                        d="M4.93179 5.43179C4.75605 5.60753 4.75605 5.89245 4.93179 6.06819C5.10753 6.24392 5.39245 6.24392 5.56819 6.06819L7.49999 4.13638L9.43179 6.06819C9.60753 6.24392 9.89245 6.24392 10.0682 6.06819C10.2439 5.89245 10.2439 5.60753 10.0682 5.43179L7.81819 3.18179C7.73379 3.0974 7.61933 3.04999 7.49999 3.04999C7.38064 3.04999 7.26618 3.0974 7.18179 3.18179L4.93179 5.43179ZM10.0682 9.56819C10.2439 9.39245 10.2439 9.10753 10.0682 8.93179C9.89245 8.75606 9.60753 8.75606 9.43179 8.93179L7.49999 10.8636L5.56819 8.93179C5.39245 8.75606 5.10753 8.75606 4.93179 8.93179C4.75605 9.10753 4.75605 9.39245 4.93179 9.56819L7.18179 11.8182C7.35753 11.9939 7.64245 11.9939 7.81819 11.8182L10.0682 9.56819Z"
+                        fill="currentColor" fill-rule="evenodd" clip-rule="evenodd"></path>
+                </svg>
+            </div>
+            <div class="flex items-center cursor-pointer text-slate-600 dark:text-slate-400 text-xxs sm:text-xs hover:text-slate-800 dark:hover:text-slate-200"
+                @click="sort('p')">
+                {{ __('Profit') }}
+                <svg width="15" height="15" viewBox="0 0 15 15" fill="none"class="ml-1 h-4 w-4">
+                    <path
+                        d="M4.93179 5.43179C4.75605 5.60753 4.75605 5.89245 4.93179 6.06819C5.10753 6.24392 5.39245 6.24392 5.56819 6.06819L7.49999 4.13638L9.43179 6.06819C9.60753 6.24392 9.89245 6.24392 10.0682 6.06819C10.2439 5.89245 10.2439 5.60753 10.0682 5.43179L7.81819 3.18179C7.73379 3.0974 7.61933 3.04999 7.49999 3.04999C7.38064 3.04999 7.26618 3.0974 7.18179 3.18179L4.93179 5.43179ZM10.0682 9.56819C10.2439 9.39245 10.2439 9.10753 10.0682 8.93179C9.89245 8.75606 9.60753 8.75606 9.43179 8.93179L7.49999 10.8636L5.56819 8.93179C5.39245 8.75606 5.10753 8.75606 4.93179 8.93179C4.75605 9.10753 4.75605 9.39245 4.93179 9.56819L7.18179 11.8182C7.35753 11.9939 7.64245 11.9939 7.81819 11.8182L10.0682 9.56819Z"
+                        fill="currentColor" fill-rule="evenodd" clip-rule="evenodd"></path>
+                </svg>
+            </div>
+        </div>
+
+        <template x-for="model in models.slice(0, pageCount * page)" :key="model.b + '_' + model.n">
+            <a :href="'/asic-miners/' + model.b + '/' + model.s"
+                class="model py-1 sm:py-2 group rounded-2xl grid grid-cols-5 sm:grid-cols-6 md:grid-cols-7 xl:grid-cols-9 gap-1 xs:gap-2 items-center">
+                <h5 class="font-semibold text-slate-600 dark:text-slate-400 text-xxs sm:text-xs group-hover:text-slate-800 dark:group-hover:text-slate-200 col-span-2"
+                    x-text="model.n">
+                </h5>
+                <div class="text-slate-600 dark:text-slate-400 text-xxs sm:text-xs group-hover:text-slate-800 dark:group-hover:text-slate-200"
+                    x-text="(Math.round(model.h * 1000) / 1000) + model.m + '/s'"></div>
+                <div class="hidden sm:block text-slate-600 dark:text-slate-400 text-xxs sm:text-xs group-hover:text-slate-800 dark:group-hover:text-slate-200"
+                    x-text="Math.round(model.po) + ' {{ __('W') }}'"></div>
+                <div class="hidden md:block text-slate-600 dark:text-slate-400 text-xxs sm:text-xs group-hover:text-slate-800 dark:group-hover:text-slate-200"
+                    x-text="new Date(model.r).toLocaleDateString(window.locale, {month: 'short', year: 'numeric'})">
+                </div>
+                <div class="hidden xl:block text-slate-600 dark:text-slate-400 text-xxs sm:text-xs group-hover:text-slate-800 dark:group-hover:text-slate-200"
+                    x-text="algorithms[model.a].n"></div>
+                <div class="hidden xl:block text-slate-600 dark:text-slate-400 text-xxs sm:text-xs group-hover:text-slate-800 dark:group-hover:text-slate-200"
+                    x-text="(Math.round(model.oe * 10000) / 10000) + 'j/' + model.om">
+                </div>
+                <div class="text-slate-600 dark:text-slate-400 text-xxs sm:text-xs group-hover:text-slate-800 dark:group-hover:text-slate-200"
+                    x-text="model.p + ' USDT'">
+                </div>
+                <div class="pl-1.5 sm:pl-2">
+                    <template x-for="coin in algorithms[model.a].c" :key="model.n + coin + 'img'">
+                        <img class="min-w-3 h-3 sm:min-w-4 sm:h-4 -ml-1.5 sm:-ml-2 inline" :src="'/storage/coins/' + coin + '.webp'" :alt="coin">
+                    </template>
+                </div>
+            </a>
+        </template>
+    </x-block.big-card>
+
+    @foreach ($brand->asicModels as $asicModel)
+        <a aria-label="{{ $brand->name }} {{ $asicModel->name }}"
+            href="{{ route('database.asic-miners.model', ['asicBrand' => $brand->slug, 'asicModel' => $asicModel->slug]) }}"></a>
+    @endforeach
+</x-metrics-layout>

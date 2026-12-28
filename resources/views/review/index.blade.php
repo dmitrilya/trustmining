@@ -18,7 +18,7 @@
 @endphp
 
 <x-app-layout :title="$title" :description="$description">
-    <x-slot name="header">
+    <x-slot:header>
         <div class="flex items-center">
             <x-buttons.back-link :href="$href"></x-buttons.back-link>
 
@@ -26,7 +26,7 @@
                 {{ __('Reviews') }} {{ $name }}
             </h1>
         </div>
-    </x-slot>
+    </x-slot:header>
 
     <x-block.base-container>
         <div class="space-y-6">

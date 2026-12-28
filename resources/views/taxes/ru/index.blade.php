@@ -1,5 +1,5 @@
 <x-app-layout :title="__('meta.taxes.title')" :description="__('meta.taxes.description')">
-    <x-slot name="header">
+    <x-slot:header>
         <div class="flex items-end justify-between gap-4">
             <h1 class="font-bold text-lg sm:text-xl text-slate-800 dark:text-slate-200 leading-tight transition duration-100 ease-in-out">
                 {{ __('Taxes on cryptocurrency mining and circulation in Russia') }}
@@ -16,7 +16,7 @@
         <div id="header-toc-dropdown" class="xl:hidden max-h-0 overflow-y-auto transition duration-300 ease-in-out">
             <div id="toc-container" class="pt-2 mt-2 border-t border-slate-300 dark:border-slate-700"></div>
         </div>
-    </x-slot>
+    </x-slot:header>
 
     <script>
         document.addEventListener('DOMContentLoaded', () => {

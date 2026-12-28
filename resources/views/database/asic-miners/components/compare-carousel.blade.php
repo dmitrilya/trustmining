@@ -9,7 +9,7 @@
                 class="shrink-0 snap-start mr-2 sm:mr-4 w-[calc(100%-1.4rem)] xs:w-[calc(50%-1rem)] sm:w-[calc(50%-1.6rem)] md:w-[calc(33.333%-1.5rem)] xl:w-[calc(25%-1.5rem)]">
                 <meta itemprop="position" content="{{ $loop->iteration }}" />
 
-                @include('database.asic-miners.card', [
+                @include('database.asic-miners.components.card', [
                     'model' => $asicModel,
                     'href' => route('database.asic-miners.compare', [
                         'compareRequest' =>

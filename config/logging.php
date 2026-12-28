@@ -105,6 +105,12 @@ return [
             'level' => 'info',
         ],
 
+        'banner' => [
+            'driver' => 'single',
+            'path' => storage_path('logs/banner.log'),
+            'level' => 'info',
+        ],
+
         'unknownalgo' => [
             'driver' => 'single',
             'path' => storage_path('logs/unknownalgo.log'),
