@@ -48,7 +48,6 @@
                 <div class="text-xxs sm:text-xs text-slate-500 whitespace-nowrap ml-1 xs:ml-2">
                     {{ now()->diffForHumans() }}
                 </div>
-                <meta itemprop="dateCreated" content="{{ $question->created_at }}">
             </div>
             <div class="flex items-center gap-2 sm:gap-4">
                 <div class="flex items-center">
