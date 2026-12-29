@@ -42,7 +42,7 @@
                                     ->first();
                             }
 
-                            $version = $attributes->get('version') ?? $model->asicVersions()->value('hashrate');
+                            $version = $attributes->get('version') ?? $model?->asicVersions()->value('hashrate');
                         @endphp
 
                         @if ($model)
